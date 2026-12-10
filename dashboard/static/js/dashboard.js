@@ -31,6 +31,14 @@
     lastAutoLoggedScanId: null,
     calibrationSessions: [],
     activeCalibration: null,
+
+    // India Spice Intelligence state
+    indiaOptionsLoaded: false,
+    indiaLastEvaluatedRowId: null,
+    indiaCatalog: null,
+    indiaLastScanResult: null,
+    indiaCatalogSeq: 0,
+    indiaCatalogController: null,
   };
 
   function formatChannelVal(val) {
@@ -110,7 +118,7 @@
   }
 
   function switchView(viewName) {
-    const valid = ["turmeric", "calibration", "recognition"];
+    const valid = ["turmeric", "calibration", "recognition", "india"];
     const target = valid.includes(viewName) ? viewName : "turmeric";
     state.activeView = target;
 
@@ -118,7 +126,10 @@
       const section = document.getElementById(`view-${v}`);
       const tab = document.getElementById(`tab-${v}`);
       if (section) section.hidden = v !== target;
-      if (tab) tab.classList.toggle("is-active", v === target);
+      if (tab) {
+        tab.classList.toggle("is-active", v === target);
+        tab.setAttribute("aria-selected", v === target ? "true" : "false");
+      }
     });
 
     if (target === "turmeric") {
@@ -128,12 +139,13 @@
       refreshCalibrationView();
     } else if (target === "recognition") {
       refreshRecognitionView();
+    } else if (target === "india") {
+      refreshIndiaView();
     }
   }
 
   function renderStatus(data) {
     setTextIfChanged(document.getElementById("overview-total-scans"), String(data.total_scans ?? 0));
-    setTextIfChanged(document.getElementById("overview-latest-time"), formatDateOnly(data.latest_scan_time));
 
     const c = data.components || {};
     const esp32 = c.esp32 || {};
@@ -1166,6 +1178,470 @@
   }
 
   // =====================================================================
+  // INDIA SPICE INTELLIGENCE (STATE -> SPICE -> SCAN -> COMPARE -> RESULT)
+  // =====================================================================
+  function setWorkflowStep(activeId) {
+    const order = ["wf-step-state", "wf-step-spice", "wf-step-scan", "wf-step-compare", "wf-step-result"];
+    const activeIdx = order.indexOf(activeId);
+    order.forEach((id, idx) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("is-active", idx <= activeIdx);
+    });
+  }
+
+  function updateIndiaReadyHint() {
+    const hintEl = document.getElementById("india-live-ready-hint");
+    if (!hintEl) return;
+    const scan = state.latestScan;
+    if (!scan) {
+      setTextIfChanged(hintEl, "No ESP32 reading yet — press ESP32 push button (GPIO 32), then click SCAN SAMPLE.");
+      return;
+    }
+    if (state.indiaLastEvaluatedRowId !== null && Number(scan.id) <= Number(state.indiaLastEvaluatedRowId)) {
+      setTextIfChanged(hintEl, `Scan ${scan.scan_id} already evaluated — press ESP32 GPIO 32 for a fresh sample.`);
+      return;
+    }
+    const parsed = scan.received_at ? new Date(scan.received_at) : null;
+    const ageSec = parsed && !Number.isNaN(parsed.getTime())
+      ? Math.max(0, Math.round((Date.now() - parsed.getTime()) / 1000))
+      : null;
+    if (ageSec !== null && ageSec > 45) {
+      setTextIfChanged(hintEl, `Latest scan (${scan.scan_id}) is ${ageSec}s old (stale) — press ESP32 GPIO 32 for a fresh scan.`);
+    } else {
+      setTextIfChanged(hintEl, `Fresh ESP32 scan ready (${scan.scan_id}) — click SCAN SAMPLE.`);
+    }
+  }
+
+  function formatDatasetSummary(summary) {
+    if (!summary) return "Dataset unavailable";
+    return (
+      `${summary.total_records} records · ${summary.state_ut_count} States/UTs · ` +
+      `${summary.spice_count} spices · ${summary.regional_gi_count} Regional/GI · ` +
+      `${summary.generic_count} Generic`
+    );
+  }
+
+  function renderIndiaOptions(data) {
+    const stateSel = document.getElementById("india-state-select");
+    const spiceSel = document.getElementById("india-spice-select");
+    const summaryEl = document.getElementById("india-dataset-summary");
+    if (summaryEl) {
+      summaryEl.textContent = data?.dataset_available
+        ? formatDatasetSummary(data.summary)
+        : (data?.error || "Regional dataset CSV missing or invalid.");
+    }
+    if (stateSel && Array.isArray(data?.states)) {
+      const prev = stateSel.value;
+      stateSel.innerHTML = "";
+      const ph = document.createElement("option");
+      ph.value = "";
+      ph.textContent = "Select Indian State / UT...";
+      stateSel.appendChild(ph);
+      data.states.forEach((st) => {
+        const opt = document.createElement("option");
+        opt.value = st.name;
+        opt.textContent = st.type === "Union Territory" ? `${st.name} (UT)` : st.name;
+        stateSel.appendChild(opt);
+      });
+      stateSel.value = data.states.some((s) => s.name === prev) ? prev : "";
+    }
+    if (spiceSel && Array.isArray(data?.spices)) {
+      const prev = spiceSel.value || "Turmeric Powder";
+      spiceSel.innerHTML = "";
+      data.spices.forEach((sp) => {
+        const opt = document.createElement("option");
+        opt.value = sp.name;
+        opt.textContent = sp.name;
+        spiceSel.appendChild(opt);
+      });
+      spiceSel.disabled = false;
+      spiceSel.value = data.spices.some((s) => s.name === prev) ? prev : (data.spices[0]?.name || "Turmeric Powder");
+    }
+  }
+
+  function renderIndiaCatalog(catalog) {
+    state.indiaCatalog = catalog || null;
+    const badge = document.getElementById("india-dataset-badge");
+    const summaryEl = document.getElementById("india-dataset-summary");
+    const swatchEl = document.getElementById("india-ds-swatch");
+    const selEl = document.getElementById("india-ds-selection");
+    const varietyEl = document.getElementById("india-ds-variety");
+    const srcTypeEl = document.getElementById("india-ds-source-type");
+    const rgbEl = document.getElementById("india-ds-rgb");
+    const hexEl = document.getElementById("india-ds-hex");
+    const compatEl = document.getElementById("india-ds-compat");
+    const expEl = document.getElementById("india-ds-explanation");
+    const refSwatchEl = document.getElementById("india-ref-swatch");
+    const refHexEl = document.getElementById("india-ref-hex");
+    const refPropsEl = document.getElementById("india-ref-props");
+
+    if (summaryEl && catalog?.summary) {
+      summaryEl.textContent = formatDatasetSummary(catalog.summary);
+    }
+    if (!badge || !selEl || !varietyEl || !srcTypeEl || !rgbEl || !hexEl || !expEl) return;
+
+    if (!catalog || !catalog.dataset_available || !catalog.found || !catalog.reference) {
+      badge.className = catalog && !catalog.dataset_available ? "badge badge-danger" : "badge badge-neutral";
+      badge.textContent = catalog && !catalog.dataset_available
+        ? "CSV UNAVAILABLE"
+        : (catalog ? "NOT FOUND IN CSV" : "SELECT STATE & SPICE");
+      if (swatchEl) swatchEl.style.background = "#18181B";
+      selEl.textContent = catalog ? `${catalog.state} · ${catalog.spice}` : "—";
+      varietyEl.textContent = "—";
+      srcTypeEl.textContent = "—";
+      rgbEl.textContent = "—";
+      hexEl.textContent = "—";
+      if (compatEl) compatEl.textContent = "8-bit sRGB (0–255) vs TCS3200 Hz";
+      expEl.textContent = catalog?.explanation || "Choose a state and spice to inspect its exact reference RGB colour and regional/GI variety basis.";
+      if (refSwatchEl) refSwatchEl.style.background = "#18181B";
+      if (refHexEl) refHexEl.textContent = "—";
+      if (refPropsEl) refPropsEl.textContent = "CSV proportions: —";
+      return;
+    }
+
+    const ref = catalog.reference;
+    const isRegional = ref.reference_category === "Regional/GI";
+    badge.className = isRegional ? "badge badge-ok" : "badge badge-warn";
+    badge.textContent = ref.reference_category;
+
+    if (swatchEl) swatchEl.style.background = ref.hex;
+    selEl.textContent = `${ref.state_ut} (${ref.type}) · ${ref.spice}`;
+    varietyEl.textContent = ref.variety_or_basis;
+    srcTypeEl.textContent = `${ref.reference_category} (${ref.source_type})`;
+    rgbEl.textContent = `R:${ref.r} / G:${ref.g} / B:${ref.b}`;
+    hexEl.textContent = ref.hex;
+    if (compatEl) compatEl.textContent = "8-bit sRGB (0–255) · Exploratory proportion comparison";
+    expEl.textContent = catalog.explanation || "";
+
+    if (refSwatchEl) refSwatchEl.style.background = ref.hex;
+    if (refHexEl) refHexEl.textContent = `${ref.hex} (R:${ref.r} G:${ref.g} B:${ref.b})`;
+    if (refPropsEl && Array.isArray(ref.proportions)) {
+      refPropsEl.textContent = `CSV proportions: R:${ref.proportions[0].toFixed(3)} G:${ref.proportions[1].toFixed(3)} B:${ref.proportions[2].toFixed(3)}`;
+    }
+  }
+
+  function renderIndiaPieChart(cmp, opts = {}) {
+    const arc = document.getElementById("india-pie-match-arc");
+    const gapArc = document.getElementById("india-pie-gap-arc");
+    const pctEl = document.getElementById("india-pie-percent");
+    const subEl = document.getElementById("india-pie-sublabel");
+    const titleEl = document.getElementById("india-match-level-label");
+    const badgeEl = document.getElementById("india-match-level-badge");
+    const descEl = document.getElementById("india-match-level-desc");
+    const dotEl = document.getElementById("india-legend-match-dot");
+    const legMatchEl = document.getElementById("india-legend-match");
+    const legGapEl = document.getElementById("india-legend-gap");
+    const chips = document.querySelectorAll("#india-level-scale .level-chip");
+
+    const r = 72;
+    const circumference = 2 * Math.PI * r;
+
+    if (!arc || !pctEl || !subEl || !titleEl || !badgeEl || !descEl) return;
+
+    if (!cmp) {
+      arc.style.strokeDasharray = `0 ${circumference.toFixed(2)}`;
+      if (gapArc) gapArc.style.strokeDasharray = `${circumference.toFixed(2)} ${circumference.toFixed(2)}`;
+      pctEl.textContent = "—";
+      subEl.textContent = opts.emptySublabel || "AWAITING SCAN";
+      titleEl.textContent = opts.emptyTitle || "Level: Pending Scan";
+      badgeEl.className = "badge badge-neutral";
+      badgeEl.textContent = opts.emptyBadge || "NOT SCANNED";
+      descEl.textContent = opts.emptyDesc || "Select a state and spice, then click SCAN SAMPLE to plot channel-proportion similarity out of 100%.";
+      if (dotEl) dotEl.style.background = "#52525B";
+      if (legMatchEl) legMatchEl.textContent = "—";
+      if (legGapEl) legGapEl.textContent = "—";
+      chips.forEach((chip) => chip.classList.remove("is-active"));
+      return;
+    }
+
+    const score = Math.max(0, Math.min(100, Number(cmp.approximate_reference_similarity_percent || 0)));
+    const gap = Math.max(0, Math.round((100 - score) * 10) / 10);
+    const fillLen = (score / 100) * circumference;
+    const color = cmp.match_color || "#F59E0B";
+
+    arc.style.stroke = color;
+    arc.style.strokeDasharray = `${fillLen.toFixed(2)} ${circumference.toFixed(2)}`;
+    if (gapArc) {
+      gapArc.style.strokeDasharray = `${circumference.toFixed(2)} ${circumference.toFixed(2)}`;
+    }
+
+    pctEl.textContent = `${score.toFixed(1)}%`;
+    subEl.textContent = opts.isFresh ? "FRESH SCAN" : "STORED SCAN";
+    titleEl.textContent = cmp.match_level || "Optical Match Score";
+    badgeEl.className = cmp.match_tier === "high"
+      ? "badge badge-ok"
+      : (cmp.match_tier === "divergent" ? "badge badge-danger" : "badge badge-warn");
+    badgeEl.textContent = `${cmp.match_short_level || "SCORED"} · ${score.toFixed(1)}%`;
+    descEl.textContent = `${cmp.match_level_description || ""} (${opts.isFresh ? "Live hardware scan" : "Latest stored scan preview"} · NOT_LAB_VALIDATED).`;
+
+    if (dotEl) dotEl.style.background = color;
+    if (legMatchEl) legMatchEl.textContent = `${score.toFixed(1)}%`;
+    if (legGapEl) legGapEl.textContent = `${gap.toFixed(1)}%`;
+
+    chips.forEach((chip) => {
+      chip.classList.toggle("is-active", chip.getAttribute("data-tier") === cmp.match_tier);
+    });
+  }
+
+  function renderIndiaScanResult(res) {
+    state.indiaLastScanResult = res || null;
+    if (!res) return;
+
+    if (res.selection) renderIndiaCatalog(res.selection);
+
+    const freshBadge = document.getElementById("india-freshness-badge");
+    const scanMeta = document.getElementById("india-scan-meta");
+    const valR = document.getElementById("india-val-red");
+    const valG = document.getElementById("india-val-green");
+    const valB = document.getElementById("india-val-blue");
+    const normR = document.getElementById("india-norm-red");
+    const normG = document.getElementById("india-norm-green");
+    const normB = document.getElementById("india-norm-blue");
+    const baseSummary = document.getElementById("india-baseline-summary");
+    const liveSwatch = document.getElementById("india-live-swatch");
+    const liveHexEl = document.getElementById("india-live-hex");
+    const livePropsEl = document.getElementById("india-live-props");
+
+    if (res.scan) {
+      const s = res.scan;
+      freshBadge.className = res.is_fresh_scan ? "badge badge-ok" : "badge badge-warn";
+      freshBadge.textContent = res.is_fresh_scan ? "FRESH SCAN" : "STORED SCAN";
+      scanMeta.textContent = `Scan ID: ${s.scan_id} | Device: ${s.device_id} | Received: ${formatTimestamp(s.received_at)}${s.age_seconds !== null && s.age_seconds !== undefined ? ` (${s.age_seconds}s ago)` : ""}`;
+      valR.textContent = formatChannelVal(s.raw_rgb.red);
+      valG.textContent = formatChannelVal(s.raw_rgb.green);
+      valB.textContent = formatChannelVal(s.raw_rgb.blue);
+      normR.textContent = `Norm: ${Number(s.normalized_rgb.red).toFixed(3)} (${s.deviation_percent.red >= 0 ? "+" : ""}${Number(s.deviation_percent.red).toFixed(1)}%)`;
+      normG.textContent = `Norm: ${Number(s.normalized_rgb.green).toFixed(3)} (${s.deviation_percent.green >= 0 ? "+" : ""}${Number(s.deviation_percent.green).toFixed(1)}%)`;
+      normB.textContent = `Norm: ${Number(s.normalized_rgb.blue).toFixed(3)} (${s.deviation_percent.blue >= 0 ? "+" : ""}${Number(s.deviation_percent.blue).toFixed(1)}%)`;
+      if (liveSwatch && s.preview_hex) liveSwatch.style.background = s.preview_hex;
+      if (liveHexEl) liveHexEl.textContent = `${s.preview_hex || "—"} (Normalized TCS3200 preview)`;
+      if (livePropsEl && s.channel_proportions) {
+        livePropsEl.textContent = `Live proportions: R:${s.channel_proportions.red.toFixed(3)} G:${s.channel_proportions.green.toFixed(3)} B:${s.channel_proportions.blue.toFixed(3)}`;
+      }
+      const base = res.baseline_evaluation?.baseline;
+      if (base && baseSummary) {
+        const tol = res.baseline_evaluation?.tolerance_percent ?? 5.0;
+        baseSummary.textContent = `Active baseline: ${base.red} / ${base.green} / ${base.blue} (±${tol}%) · Stability: ${s.stability_status}`;
+      }
+    } else {
+      freshBadge.className = "badge badge-danger";
+      freshBadge.textContent = res.scan_status || "NO SCAN";
+      scanMeta.textContent = res.freshness_message || "No ESP32 scan available.";
+      valR.textContent = "—";
+      valG.textContent = "—";
+      valB.textContent = "—";
+      normR.textContent = "Normalized: —";
+      normG.textContent = "Normalized: —";
+      normB.textContent = "Normalized: —";
+      if (liveSwatch) liveSwatch.style.background = "#18181B";
+      if (liveHexEl) liveHexEl.textContent = "—";
+      if (livePropsEl) livePropsEl.textContent = "Channel proportions: —";
+    }
+
+    const resBadge = document.getElementById("india-result-badge");
+    const banner = document.getElementById("india-result-banner");
+    const headline = document.getElementById("india-result-headline");
+    const expl = document.getElementById("india-result-explanation");
+    const selEl = document.getElementById("india-result-selection");
+    const simEl = document.getElementById("india-similarity");
+    const varEl = document.getElementById("india-res-variety");
+    const catEl = document.getElementById("india-res-category");
+    const closestEl = document.getElementById("india-closest-match");
+    const calEl = document.getElementById("india-cal-status");
+
+    if (selEl) selEl.textContent = `${res.state || "—"} · ${res.spice || "—"}`;
+    const ref = res.selection?.reference;
+    if (varEl) varEl.textContent = ref ? ref.variety_or_basis : "—";
+    if (catEl) catEl.textContent = ref ? `${ref.reference_category} (${ref.source_type})` : "—";
+
+    const activeCmp = res.comparison || res.stored_preview || null;
+    banner.classList.remove("is-unavailable", "is-stale", "is-compatible");
+
+    if (res.comparison_status === "APPROXIMATE_COMPARISON_COMPLETE" && activeCmp) {
+      resBadge.className = activeCmp.outside_baseline_tolerance ? "badge badge-warn" : "badge badge-ok";
+      resBadge.textContent = activeCmp.outside_baseline_tolerance ? "OUTSIDE TOLERANCE" : "COMPARED";
+      banner.classList.add(activeCmp.outside_baseline_tolerance ? "is-unavailable" : "is-compatible");
+      renderIndiaPieChart(activeCmp, { isFresh: true });
+      simEl.textContent = `${activeCmp.approximate_reference_similarity_percent}% · ${activeCmp.match_short_level}`;
+      const co = activeCmp.closest_overall_reference;
+      closestEl.textContent = co
+        ? `${co.state_ut} · ${co.spice} (${co.variety_or_basis}, ${co.approximate_reference_similarity_percent}%)`
+        : "—";
+      calEl.textContent = activeCmp.outside_baseline_tolerance
+        ? `Baseline warning: ${res.scan?.stability_status} (deviation > ±5% default baseline)`
+        : "Within ±5% baseline tolerance (Unvalidated exploratory)";
+      setWorkflowStep("wf-step-result");
+    } else if (!res.is_fresh_scan && activeCmp) {
+      resBadge.className = "badge badge-warn";
+      resBadge.textContent = "STORED SCAN SCORE";
+      banner.classList.add("is-unavailable");
+      renderIndiaPieChart(activeCmp, { isFresh: false });
+      simEl.textContent = `${activeCmp.approximate_reference_similarity_percent}% · ${activeCmp.match_short_level} (Stored scan)`;
+      const co = activeCmp.closest_overall_reference;
+      closestEl.textContent = co
+        ? `${co.state_ut} · ${co.spice} (${co.variety_or_basis}, ${co.approximate_reference_similarity_percent}%)`
+        : "—";
+      calEl.textContent = activeCmp.outside_baseline_tolerance
+        ? `Stored scan · ${res.scan?.stability_status} (> ±5% default baseline)`
+        : "Stored scan · Within ±5% baseline tolerance";
+      setWorkflowStep("wf-step-result");
+    } else if (res.comparison_status === "INCONCLUSIVE" || res.stored_preview_blocked_reason) {
+      resBadge.className = "badge badge-danger";
+      resBadge.textContent = "INCONCLUSIVE";
+      banner.classList.add("is-stale");
+      renderIndiaPieChart(null, {
+        emptySublabel: "INCONCLUSIVE",
+        emptyTitle: "Level: Calibration Required",
+        emptyBadge: "INCONCLUSIVE",
+        emptyDesc: res.stored_preview_blocked_reason || res.explanation || "Sensor calibration limits exceeded.",
+      });
+      simEl.textContent = "Omitted — Sensor calibration required";
+      closestEl.textContent = "Inconclusive";
+      calEl.textContent = res.scan?.stability_status || "CALIBRATION_LIMIT_EXCEEDED";
+      setWorkflowStep("wf-step-result");
+    } else if (!res.is_fresh_scan) {
+      resBadge.className = "badge badge-danger";
+      resBadge.textContent = res.scan_status === "NO_SCAN_AVAILABLE" ? "NO SCAN" : "UNAVAILABLE";
+      banner.classList.add("is-stale");
+      renderIndiaPieChart(null, {
+        emptySublabel: "NO SCAN",
+        emptyTitle: "Level: Waiting for Sensor Scan",
+        emptyBadge: "NO SCAN",
+        emptyDesc: res.freshness_message || "Press ESP32 push button (GPIO 32) to capture a sample.",
+      });
+      simEl.textContent = "— (Scan required)";
+      closestEl.textContent = "—";
+      calEl.textContent = res.scan?.stability_status || "WAITING_FOR_FRESH_SCAN";
+      setWorkflowStep("wf-step-scan");
+    } else {
+      resBadge.className = "badge badge-danger";
+      resBadge.textContent = "UNAVAILABLE";
+      banner.classList.add("is-stale");
+      renderIndiaPieChart(null, {
+        emptySublabel: "UNAVAILABLE",
+        emptyTitle: "Level: Reference Unavailable",
+        emptyBadge: "MISSING",
+        emptyDesc: res.explanation || "Selected state/spice combination not available in CSV.",
+      });
+      simEl.textContent = "N/A";
+      closestEl.textContent = "—";
+      calEl.textContent = res.scan?.stability_status || "REFERENCE_MISSING";
+      setWorkflowStep("wf-step-result");
+    }
+
+    headline.textContent = res.headline || "READY";
+    expl.textContent = res.explanation || "";
+  }
+
+  async function refreshIndiaCatalog(signal) {
+    const stateVal = document.getElementById("india-state-select")?.value || "";
+    const spiceVal = document.getElementById("india-spice-select")?.value || "";
+    const seq = ++state.indiaCatalogSeq;
+    if (state.indiaCatalogController) {
+      state.indiaCatalogController.abort();
+      state.indiaCatalogController = null;
+    }
+
+    if (!stateVal || !spiceVal) {
+      renderIndiaCatalog(null);
+      setWorkflowStep(stateVal ? "wf-step-spice" : "wf-step-state");
+      return;
+    }
+
+    const controller = new AbortController();
+    state.indiaCatalogController = controller;
+    if (signal) {
+      if (signal.aborted) controller.abort();
+      else signal.addEventListener("abort", () => controller.abort(), { once: true });
+    }
+
+    setWorkflowStep("wf-step-scan");
+    try {
+      const qs = new URLSearchParams({ state: stateVal, spice: spiceVal });
+      const catalog = await fetchJsonNoStore(`/api/spice-intelligence/catalog?${qs.toString()}`, controller.signal);
+      if (seq !== state.indiaCatalogSeq) return;
+      renderIndiaCatalog(catalog);
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      if (seq !== state.indiaCatalogSeq) return;
+      renderIndiaCatalog(null);
+      const expEl = document.getElementById("india-ds-explanation");
+      if (expEl) expEl.textContent = `Failed to inspect dataset catalog: ${err.message}`;
+    } finally {
+      if (state.indiaCatalogController === controller) {
+        state.indiaCatalogController = null;
+      }
+    }
+  }
+
+  async function refreshIndiaView(signal) {
+    if (!state.indiaOptionsLoaded) {
+      try {
+        const opts = await fetchJsonNoStore("/api/spice-intelligence/options", signal);
+        renderIndiaOptions(opts);
+        state.indiaOptionsLoaded = true;
+      } catch (err) {
+        console.error("Failed to load India Spice Intelligence options:", err);
+      }
+    }
+    await refreshIndiaCatalog(signal);
+    updateIndiaReadyHint();
+  }
+
+  async function triggerIndiaSpiceScan() {
+    const stateVal = document.getElementById("india-state-select")?.value || "";
+    const spiceVal = document.getElementById("india-spice-select")?.value || "";
+    const btn = document.getElementById("india-scan-btn");
+    const btnLabel = document.getElementById("india-scan-btn-label");
+
+    if (!stateVal || !spiceVal) {
+      const banner = document.getElementById("india-result-banner");
+      const headline = document.getElementById("india-result-headline");
+      const expl = document.getElementById("india-result-explanation");
+      if (banner && headline && expl) {
+        banner.classList.remove("is-compatible", "is-stale");
+        banner.classList.add("is-unavailable");
+        headline.textContent = "SELECT STATE AND SPICE FIRST";
+        expl.textContent = "Choose an Indian State/UT and Spice above before clicking SCAN SAMPLE.";
+      }
+      setWorkflowStep("wf-step-state");
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    if (btnLabel) btnLabel.textContent = "SCANNING...";
+    setWorkflowStep("wf-step-compare");
+    try {
+      const res = await fetch("/api/spice-intelligence/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          state: stateVal,
+          spice: spiceVal,
+          last_consumed_row_id: state.indiaLastEvaluatedRowId,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      if (data.is_fresh_scan && data.scan?.row_id) {
+        state.indiaLastEvaluatedRowId = data.scan.row_id;
+      }
+      renderIndiaScanResult(data);
+      updateIndiaReadyHint();
+    } catch (err) {
+      const headline = document.getElementById("india-result-headline");
+      const expl = document.getElementById("india-result-explanation");
+      if (headline) headline.textContent = "SCAN REQUEST FAILED";
+      if (expl) expl.textContent = err.message || "Unable to evaluate scan.";
+    } finally {
+      if (btn) btn.disabled = false;
+      if (btnLabel) btnLabel.textContent = "SCAN SAMPLE";
+    }
+  }
+
+  // =====================================================================
   // POLLING & REFRESH LIFECYCLE
   // =====================================================================
   function scheduleNextPoll() {
@@ -1249,6 +1725,11 @@
         await refreshCalibrationView(controller.signal);
       } else if (state.activeView === "recognition") {
         await refreshRecognitionView(controller.signal);
+      } else if (state.activeView === "india") {
+        updateIndiaReadyHint();
+        if (trigger === "manual") {
+          await refreshIndiaView(controller.signal);
+        }
       }
 
       state.lastRefreshedAt = new Date();
@@ -1296,21 +1777,65 @@
     refreshAll({ trigger: "filter" });
   }
 
+  function toggleHistoryPanel() {
+    const panel = document.getElementById("history-panel");
+    const tableWrap = document.getElementById("history-table-wrap");
+    const btn = document.getElementById("history-toggle-btn");
+    if (!panel || !tableWrap || !btn) return;
+    const nextCollapsed = !tableWrap.hidden;
+    tableWrap.hidden = nextCollapsed;
+    panel.classList.toggle("is-collapsed", nextCollapsed);
+    btn.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+    const actionLabel = nextCollapsed ? "Expand Scan History" : "Collapse Scan History";
+    btn.setAttribute("aria-label", actionLabel);
+    btn.setAttribute("title", actionLabel);
+  }
+
   // Wire listeners
   document.getElementById("refresh-btn").addEventListener("click", () => refreshAll({ trigger: "manual" }));
   document.getElementById("error-retry-btn").addEventListener("click", () => refreshAll({ trigger: "manual" }));
   document.getElementById("auto-poll-btn").addEventListener("click", toggleAutoPolling);
   document.getElementById("clear-filters-btn").addEventListener("click", clearFilters);
+  document.getElementById("history-toggle-btn")?.addEventListener("click", toggleHistoryPanel);
   document.getElementById("dist-filter").addEventListener("change", () => refreshAll({ trigger: "filter" }));
   document.getElementById("search-input").addEventListener("input", () => {
     if (state.searchTimerId) clearTimeout(state.searchTimerId);
     state.searchTimerId = setTimeout(() => refreshAll({ trigger: "filter" }), SEARCH_DEBOUNCE_MS);
   });
 
-  // View tab listeners
-  ["turmeric", "calibration", "recognition"].forEach((view) => {
+  // View tab listeners (tab-turmeric, tab-calibration, tab-recognition, tab-india)
+  ["turmeric", "calibration", "recognition", "india"].forEach((view) => {
     const btn = document.getElementById(`tab-${view}`);
     if (btn) btn.addEventListener("click", () => switchView(view));
+  });
+
+  // India Spice Intelligence listeners
+  async function handleIndiaSelectionChange() {
+    await refreshIndiaCatalog();
+    const stateVal = document.getElementById("india-state-select")?.value || "";
+    const spiceVal = document.getElementById("india-spice-select")?.value || "";
+    if (stateVal && spiceVal && state.indiaLastScanResult) {
+      await triggerIndiaSpiceScan();
+    }
+  }
+  document.getElementById("india-state-select")?.addEventListener("change", handleIndiaSelectionChange);
+  document.getElementById("india-spice-select")?.addEventListener("change", handleIndiaSelectionChange);
+  document.getElementById("india-scan-btn")?.addEventListener("click", triggerIndiaSpiceScan);
+  document.getElementById("india-restore-baseline-btn")?.addEventListener("click", async () => {
+    try {
+      const res = await fetch("/api/calibration/baseline/reset", { method: "POST" });
+      if (res.ok) {
+        const data = await res.json();
+        const b = data.baseline;
+        const baseSummary = document.getElementById("india-baseline-summary");
+        if (b && baseSummary) {
+          baseSummary.textContent = `Active baseline restored: ${b.red_baseline} / ${b.green_baseline} / ${b.blue_baseline} (±${b.tolerance_percent}%)`;
+        }
+        await refreshCalibrationView();
+      }
+    } catch (err) {
+      console.error("Failed to restore default baseline:", err);
+    }
   });
 
   // Baseline Calibration UI listeners
@@ -1386,10 +1911,11 @@
     }),
   };
 
-  // Detect URL path /calibration or /colour-recognition
+  // Detect URL path /calibration, /colour-recognition, or /india
   const path = window.location.pathname.toLowerCase();
   if (path.includes("calibration")) state.activeView = "calibration";
   else if (path.includes("colour") || path.includes("recognition")) state.activeView = "recognition";
+  else if (path.includes("india")) state.activeView = "india";
 
   const initialAutoBtn = document.getElementById("auto-poll-btn");
   if (initialAutoBtn) {

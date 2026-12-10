@@ -1,0 +1,84 @@
+d:\SpectraSafe\data_external\dataful_district\inspect_download_js.py:5: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+  for kw in ['mande-server','public/download','downloads/datasets','downloadDataset','/download','fetch','axios','\.get\(','createObjectURL','Blob','user_not_logged_in','require_subscription']:
+len 16826
+
+=== mande-server count=0 ===
+
+=== public/download count=0 ===
+
+=== downloads/datasets count=0 ===
+
+=== downloadDataset count=0 ===
+
+=== /download count=0 ===
+
+=== fetch count=3 ===
+e contact your administrator to get access.`;case"require_subscription":return"You need to have an active plan to download the Dataset";case"collection_datasheet_paywall":return"To download a DataSheet, you must have an active subscription or purchase a dataset from this collection. The DataSheet is included in the dataset download.";case"format_not_found":return`Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading in another format.`;case"something_went_wrong":return"Something went wrong. Please try again later.";case"invalid_session":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset";case"daily_limit_exceeded":return j?"Your institution has reached its daily download limit. Please try again tomorrow.":"You have reached your daily download limit. Please try again tomorrow.";case"session_limit_exceeded":return"You have reached the download limit for this session. Please try again after some time.";case"subscripti
+
+---CTX---
+
+61959);let m=(0,e.i(56420).f)("download",[["path",{d:"M12 15V3",key:"m9g1x1"}],["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["path",{d:"m7 10 5 5 5-5",key:"brsn70"}]]);e.s(["f",0,m],62368);let _=e=>{let t=[e?.dm_price,e?.int_price].filter(e=>null!=e);return t.length>0&&t.every(e=>0===e)};e.s(["f",0,_],39930);let y=({showIcon:e,dataset:n,setModalStage:i,purchasedDatasets:s,fetchSignedURL:o,setFormat:r,disabled:d,variant:c})=>{let[u,p]=(0,a.useState)(!1),{user:y,plan_id:w,is_member:b,renewal_failed:x,selectedOrganisation:g}=(0,l.H)(({user:e,subscription:{plan_id:t,is_member:a,active:n,renewal_failed:i},organisations:s})=>({user:e,plan_id:t,is_member:a,active:n,renewal_failed:i,selectedOrganisation:s.details[s.selected]})),f=async e=>{if(n.deleted_at&&n.replaced_id>0)return void i("dataset_deleted");if(r(e),y.email||"ip"===y.mode||"university"===y.mode){let t;(t=new Date().toISOString(),y.expires_at&&!(t>y.expires_at)&&1)?x&&0===w&&"email"===y.mode&&!_(n)?i("subscripti
+
+---CTX---
+
+"network_error"):f("something_went_wrong")}(0,h.T)("Download Dataset",{id:s?.id,name:s?.title,format:e,email:O?.email,organisation_id:N?.id||"",organisation_name:N?.title||O.university})}catch(e){f("something_went_wrong")}},M=()=>f(null),A="user_not_logged_in"===w;return(0,t.jsxs)(t.Fragment,{children:["Dataset"===o?(0,t.jsx)(y,{showIcon:e,dataset:s,setModalStage:f,purchasedDatasets:I,setFormat:k,fetchSignedURL:z,disabled:$,variant:_}):(0,t.jsx)(g,{dataset:s,setModalStage:f,collection:d,DatasheetDownloadComponent:u,datasetSheets:m}),(0,t.jsx)(n.default,{isOpen:null!==w,onRequestClose:M,shouldCloseOnOverlayClick:!1,ariaHideApp:!1,...A?{className:"signin-modal-shell",overlayElement:(e,a)=>(0,t.jsxs)("div",{...e,id:"df-modal",className:"df-modal",style:{},children:[(0,t.jsx)("div",{className:"df-overlay","aria-hidden":"true"}),a]})}:{style:i.f},children:"order_payment"==w?(0,t.jsx)(S,{onClose:M,dataset:s,email:O?.email,organisation_name:N?.title,format:j}):"user_not_logged_in"==w?(0,t.jsx)(E.f
+
+---CTX---
+
+
+=== axios count=0 ===
+
+=== \.get\( count=0 ===
+
+=== createObjectURL count=0 ===
+
+=== Blob count=0 ===
+
+=== user_not_logged_in count=7 ===
+u must have an active subscription or purchase a dataset from this collection. The DataSheet is included in the dataset download.";case"format_not_found":return`Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading in another format.`;case"something_went_wrong":return"Something went wrong. Please try again later.";case"invalid_session":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset";case"daily_limit_exceeded":return j?"Your institution has reached its daily download limit. Please try again tomorrow.":"You have reached your daily download limit. Please try again tomorrow.";case"session_limit_exceeded":return"You have reached the download limit for this session. Please try again after some time.";case"subscription_paused":if(g)return g;return v?"Your subscription is paused because the renewal payment failed. Pay now to renew it.":"Your subscription is paused because the renewal payment failed. Ask your organisation owner to p
+
+---CTX---
+
+ase"collection_datasheet_paywall":return{btnOne:"Cancel",btnTwo:"Explore Plans",handleBtnOneClick:i,handleBtnTwoClick:D};case"format_not_found":return{btnOne:"CSV",btnTwo:"XLSX",btnThree:"PARQUET",handleBtnOneClick:()=>{h(null),m("csv"),y("csv")},handleBtnTwoClick:()=>{h(null),m("xlsx"),y("xlsx")},handleBtnThreeClick:()=>{h(null),m("parquet"),y("parquet")},isFormats:!0};case"invalid_session":case"user_not_logged_in":return{btnOne:"Register",btnTwo:"Sign in with e-mail / institution",handleBtnOneClick:()=>{w.push(`https://dataful.in/auth/registration?return_to=${x}`)},handleBtnTwoClick:()=>{w.push(`https://dataful.in/auth/login?return_to=${x}`)},isIpLogin:!0};default:return{}}})(),isIpLogin:"invalid_session"===e||"user_not_logged_in"===e,className:"df-panel-stage"})};var h=e.i(61959);let m=(0,e.i(56420).f)("download",[["path",{d:"M12 15V3",key:"m9g1x1"}],["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["path",{d:"m7 10 5 5 5-5",key:"brsn70"}]]);e.s(["f",0,m],62368);let _=e=>{let t=[
+
+---CTX---
+
+{h(null),m("parquet"),y("parquet")},isFormats:!0};case"invalid_session":case"user_not_logged_in":return{btnOne:"Register",btnTwo:"Sign in with e-mail / institution",handleBtnOneClick:()=>{w.push(`https://dataful.in/auth/registration?return_to=${x}`)},handleBtnTwoClick:()=>{w.push(`https://dataful.in/auth/login?return_to=${x}`)},isIpLogin:!0};default:return{}}})(),isIpLogin:"invalid_session"===e||"user_not_logged_in"===e,className:"df-panel-stage"})};var h=e.i(61959);let m=(0,e.i(56420).f)("download",[["path",{d:"M12 15V3",key:"m9g1x1"}],["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["path",{d:"m7 10 5 5 5-5",key:"brsn70"}]]);e.s(["f",0,m],62368);let _=e=>{let t=[e?.dm_price,e?.int_price].filter(e=>null!=e);return t.length>0&&t.every(e=>0===e)};e.s(["f",0,_],39930);let y=({showIcon:e,dataset:n,setModalStage:i,purchasedDatasets:s,fetchSignedURL:o,setFormat:r,disabled:d,variant:c})=>{let[u,p]=(0,a.useState)(!1),{user:y,plan_id:w,is_member:b,renewal_failed:x,selectedOrganisation:g}=(
+
+---CTX---
+
+=y.mode?b||"ip"===y.mode||"university"===y.mode||_(n)?await o(e):i("not_authorised"):n.dm_price>0||n.int_price>0?((0,h.T)("Individual Dataset Clicked",{id:n?.id,name:n?.title,format:e,email:y?.email,organisation_id:g?.id||"",organisation_name:g?.title||y.university}),!s[n.id]||new Date(s[n.id].end_date)<new Date?i("order_payment"):await o(e)):i("require_subscription"):i("invalid_session")}else i("user_not_logged_in")};if("buybox"===c){let[e,...a]=n.geojson_updated_at?["geojson","parquet"]:["csv","xlsx","parquet"];return(0,t.jsxs)("div",{className:"buyboxDownload",children:[(0,t.jsxs)("button",{className:"download-button",disabled:d,onClick:()=>f(e),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"Download ",e.toUpperCase()]}),(0,t.jsx)("div",{className:"bb-fmt-row",children:a.map(e=>(0,t.jsxs)("button",{className:"download-button",disabled:d,onClick:()=>f(e),children:[(0,t.jsx)(m,{strokeWidth:1.8}),e.toUpperCase()]},e))})]})}return(0,t.jsxs)("div",{className:"downloadButtonMain",onMouseEnter:()=>p(!0),onMouseL
+
+---CTX---
+
+!==g||"ip"===y.mode||"university"===y.mode?f||"ip"===y.mode||"university"===y.mode||_(e)?await O(t):n("not_authorised"):e.dm_price>0||e.int_price>0?((0,h.T)("Individual Dataset Clicked",{id:e?.id,name:e?.title,email:y?.email,organisation_id:C?.id||"",organisation_name:C?.title||y.university}),!k[e.id]||new Date(k[e.id].end_date)<new Date?n("order_payment"):await O(t)):n("require_subscription"):n("user_not_logged_in")};return(0,t.jsx)(t.Fragment,{children:e?(0,t.jsx)(s,{onDownload:T,sheets:o}):!r&&c&&(0,t.jsxs)("button",{className:"primaryButton",onClick:()=>T({entity:"collection",id:i?.id}),children:[(0,t.jsx)(m,{strokeWidth:1.8})," Datasheet"]})})};var f=e.i(22016),v=e.i(36230);let C=null;function j(){return window.Razorpay?Promise.resolve(window.Razorpay):C||(C=new Promise((e,t)=>{let a=document.createElement("script");a.src="https://checkout.razorpay.com/v1/checkout.js",a.async=!0,a.onload=()=>window.Razorpay?e(window.Razorpay):t(Error("Razorpay did not load")),a.onerror=()=>t(Error("Could not load R
+
+---CTX---
+
+gress:0}})),D((0,c.B)());let n=(t.datasheets||[]).map(e=>({name:e.title,url:e.url}));try{await (0,R.f)(s,t.url,e,U+s.id,C,a,n)}catch(e){"TypeError"===e.name?f("network_error"):f("something_went_wrong")}(0,h.T)("Download Dataset",{id:s?.id,name:s?.title,format:e,email:O?.email,organisation_id:N?.id||"",organisation_name:N?.title||O.university})}catch(e){f("something_went_wrong")}},M=()=>f(null),A="user_not_logged_in"===w;return(0,t.jsxs)(t.Fragment,{children:["Dataset"===o?(0,t.jsx)(y,{showIcon:e,dataset:s,setModalStage:f,purchasedDatasets:I,setFormat:k,fetchSignedURL:z,disabled:$,variant:_}):(0,t.jsx)(g,{dataset:s,setModalStage:f,collection:d,DatasheetDownloadComponent:u,datasetSheets:m}),(0,t.jsx)(n.default,{isOpen:null!==w,onRequestClose:M,shouldCloseOnOverlayClick:!1,ariaHideApp:!1,...A?{className:"signin-modal-shell",overlayElement:(e,a)=>(0,t.jsxs)("div",{...e,id:"df-modal",className:"df-modal",style:{},children:[(0,t.jsx)("div",{className:"df-overlay","aria-hidden":"true"}),a]})}:{style:i.f},child
+
+---CTX---
+
+ll!==w,onRequestClose:M,shouldCloseOnOverlayClick:!1,ariaHideApp:!1,...A?{className:"signin-modal-shell",overlayElement:(e,a)=>(0,t.jsxs)("div",{...e,id:"df-modal",className:"df-modal",style:{},children:[(0,t.jsx)("div",{className:"df-overlay","aria-hidden":"true"}),a]})}:{style:i.f},children:"order_payment"==w?(0,t.jsx)(S,{onClose:M,dataset:s,email:O?.email,organisation_name:N?.title,format:j}):"user_not_logged_in"==w?(0,t.jsx)(E.f,{handleCloseModal:M}):(0,t.jsx)(p,{modalStag:w,onClose:M,entity:o,dataset:s,setModalStage:f,onDownload:z,format:j,setFormat:k})})]})}],4920)}]);
+
+---CTX---
+
+
+=== require_subscription count=4 ===
+.")}},D=e=>{e.stopPropagation(),w.push("/plans")};return(0,t.jsx)(s.f,{title:(()=>{switch(e){case"dataset_deleted":return"Dataset you want to download is modified and replaced with a new dataset.";case"limit_exceeded":return"Your plan has reached the maximum number of downloads";case"not_authorised":return`You are not authorized for the ${n}. Please contact your administrator to get access.`;case"require_subscription":return"You need to have an active plan to download the Dataset";case"collection_datasheet_paywall":return"To download a DataSheet, you must have an active subscription or purchase a dataset from this collection. The DataSheet is included in the dataset download.";case"format_not_found":return`Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading in another format.`;case"something_went_wrong":return"Something went wrong. Please try again later.";case"invalid_session":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset
+
+---CTX---
+
+_exceeded":case"network_error":return{btnOne:"Close",handleBtnOneClick:i};case"subscription_paused":return v&&!g?{btnOne:"Cancel",btnTwo:"Pay now",handleBtnOneClick:i,handleBtnTwoClick:k}:{btnOne:"Close",btnTwo:"Explore Plans",handleBtnOneClick:i,handleBtnTwoClick:D};case"limit_exceeded":return{btnOne:"Cancel",btnTwo:"Buy Dataset",handleBtnOneClick:i,handleBtnTwoClick:()=>h("order_payment")};case"require_subscription":case"collection_datasheet_paywall":return{btnOne:"Cancel",btnTwo:"Explore Plans",handleBtnOneClick:i,handleBtnTwoClick:D};case"format_not_found":return{btnOne:"CSV",btnTwo:"XLSX",btnThree:"PARQUET",handleBtnOneClick:()=>{h(null),m("csv"),y("csv")},handleBtnTwoClick:()=>{h(null),m("xlsx"),y("xlsx")},handleBtnThreeClick:()=>{h(null),m("parquet"),y("parquet")},isFormats:!0};case"invalid_session":case"user_not_logged_in":return{btnOne:"Register",btnTwo:"Sign in with e-mail / institution",handleBtnOneClick:()=>{w.push(`https://dataful.in/auth/registration?return_to=${x}`)},handleBtnTwoClick:()=>{
+
+---CTX---
+
+_paused"):_(n)||0!==w||"ip"===y.mode||"university"===y.mode?b||"ip"===y.mode||"university"===y.mode||_(n)?await o(e):i("not_authorised"):n.dm_price>0||n.int_price>0?((0,h.T)("Individual Dataset Clicked",{id:n?.id,name:n?.title,format:e,email:y?.email,organisation_id:g?.id||"",organisation_name:g?.title||y.university}),!s[n.id]||new Date(s[n.id].end_date)<new Date?i("order_payment"):await o(e)):i("require_subscription"):i("invalid_session")}else i("user_not_logged_in")};if("buybox"===c){let[e,...a]=n.geojson_updated_at?["geojson","parquet"]:["csv","xlsx","parquet"];return(0,t.jsxs)("div",{className:"buyboxDownload",children:[(0,t.jsxs)("button",{className:"download-button",disabled:d,onClick:()=>f(e),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"Download ",e.toUpperCase()]}),(0,t.jsx)("div",{className:"bb-fmt-row",children:a.map(e=>(0,t.jsxs)("button",{className:"download-button",disabled:d,onClick:()=>f(e),children:[(0,t.jsx)(m,{strokeWidth:1.8}),e.toUpperCase()]},e))})]})}return(0,t.jsxs)("div",{className:"d
+
+---CTX---
+
+scription_paused"):_(e)||0!==g||"ip"===y.mode||"university"===y.mode?f||"ip"===y.mode||"university"===y.mode||_(e)?await O(t):n("not_authorised"):e.dm_price>0||e.int_price>0?((0,h.T)("Individual Dataset Clicked",{id:e?.id,name:e?.title,email:y?.email,organisation_id:C?.id||"",organisation_name:C?.title||y.university}),!k[e.id]||new Date(k[e.id].end_date)<new Date?n("order_payment"):await O(t)):n("require_subscription"):n("user_not_logged_in")};return(0,t.jsx)(t.Fragment,{children:e?(0,t.jsx)(s,{onDownload:T,sheets:o}):!r&&c&&(0,t.jsxs)("button",{className:"primaryButton",onClick:()=>T({entity:"collection",id:i?.id}),children:[(0,t.jsx)(m,{strokeWidth:1.8})," Datasheet"]})})};var f=e.i(22016),v=e.i(36230);let C=null;function j(){return window.Razorpay?Promise.resolve(window.Razorpay):C||(C=new Promise((e,t)=>{let a=document.createElement("script");a.src="https://checkout.razorpay.com/v1/checkout.js",a.async=!0,a.onload=()=>window.Razorpay?e(window.Razorpay):t(Error("Razorpay did not load")),a.onerror=()=>t
+
+---CTX---
+
+written pretty (raw single line)

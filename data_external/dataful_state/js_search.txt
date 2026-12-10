@@ -1,0 +1,131 @@
+__next_static_chunks_08c92dsmtxgft.js 31239
+__next_static_chunks_08m8zt6-0-u4a.js 3397
+__next_static_chunks_09_0o3ibu86nh.js 39066
+__next_static_chunks_0_523bptw672m.js 159656
+__next_static_chunks_0cz1d0mv5g_q7.js 112594
+__next_static_chunks_0ggqlng0uhktz.js 24749
+__next_static_chunks_0pc2s3f1mmc1o.js 234304
+__next_static_chunks_11p9ao7yxl0q0.js 59174
+__next_static_chunks_13dkwbfm1e3ds.js 1285
+__next_static_chunks_18smun5o2nh1t.js 30643
+__next_static_chunks_1_mql8j91opcg.js 20710
+__next_static_chunks_1rxtofrldop7j.js 31151
+__next_static_chunks_22vxlbg9t76vj.js 1376
+__next_static_chunks_2__gf33gqo7t6.js 198221
+__next_static_chunks_2bdla8q_1vc6v.js 643
+__next_static_chunks_2f2outs1a3ni1.js 9914
+__next_static_chunks_2k5owix0shhmr.js 8388
+__next_static_chunks_2rxjnrlnbn7xa.js 30937
+__next_static_chunks_2wl4_ic6f076g.js 221030
+__next_static_chunks_3nej8h3a0wovr.js 16826
+__next_static_chunks_42nr63f4on_66.js 39845
+__next_static_chunks_turbopack-2u1d16houkiyo.js 9974
+done
+
+=== __next_static_chunks_08c92dsmtxgft.js 31239
+rlKey||t.shiftKey||t.altKey||t.nativeEvent&&2===t.nativeEvent.which)||t.currentTarget.hasAttribute("download"))return;if(!(0,y.isLocalURL)(r)){o&&(t.preventDefault(),location.replace(r));return}if(t.preventDefault(),u){let e=!1;
+
+=== __next_static_chunks_08m8zt6-0-u4a.js 3397
+>{e.q("/_next/static/media/contact-us.0uk-uj85vs_b2.jpg")},94318,e=>{"use strict";e.i(47167);let a="/api/log/";e.s(["f",0,function(e,s={}){try{let t=JSON.stringify({event:e,details:s,path:window.location.pathname});if(navigat
+
+=== __next_static_chunks_09_0o3ibu86nh.js 39066
+r:!1,is_cancelled:!1,is_recurring:!1,renewal_failed:!1,paused_plan_id:0,paused_plan_name:"",type:"",downloads_limit:0,downloads_left:0,account_type:"",organisation_id:0,purchased_datasets:{}},o=(0,a.W)({name:"subscription",initi
+_member:c,is_cancelled:f,is_recurring:p,renewal_failed:h,paused_plan_id:m,paused_plan_name:y,type:g,downloads_limit:v,downloads_left:b,account_type:_,is_admin:j,dataset_ids:x}={}}=t.payload;e.organisation_id=r,e.is_admin=j,e.pla
+ecurring=p??!1,e.renewal_failed=h??!1,e.paused_plan_id=m??0,e.paused_plan_name=y??"",e.type=g??"",e.downloads_limit=v??0,e.downloads_left=b??0,e.account_type=_??"",e.purchased_datasets=a.reduce((e,t)=>(e[t.dataset_id]={end_time:
+["f",0,(e,t)=>{fetch("ip"!==e.mode?"https://kratos.dataful.in/self-service/logout/browser":"https://mande-server.dataful.in/public/sessions/logout",{credentials:"include"}).then(e=>{if(200===e.status)return e.json();throw Err
+
+=== __next_static_chunks_0pc2s3f1mmc1o.js 234304
+n"!=typeof r&&"symbol"!=typeof r?e.setAttribute(n,""):e.removeAttribute(n);break;case"capture":case"download":!0===r?e.setAttribute(n,""):!1!==r&&null!=r&&"function"!=typeof r&&"symbol"!=typeof r?e.setAttribute(n,r):e.removeAttr
+
+=== __next_static_chunks_11p9ao7yxl0q0.js 59174
+typeof document?document.currentScript:void 0,90515,e=>{"use strict";e.i(47167),e.s(["C",0,"https://mande-server.dataful.in/public/address","G",0,"https://mande-server.dataful.in/public/collections","m",0,"https://mande-serve
+r.dataful.in/public/bookmarks/collections","Y",0,"https://mande-server.dataful.in/public/datasets","V",0,"https://mande-server.dataful.in/public/bookmarks/datasets","g",0,"https://man
+de-server.dataful.in/public/downloads","z",0,"https://mande-server.dataful.in/public/filters","j",0,"https://mande-server.dataful.in/public/institution","L",0,"https://mande-serve
+r.dataful.in/public/ip-address","n",0,"https://mande-server.dataful.in/public/memberships","M",0,"https://mande-server.dataful.in/public/members","K",0,"https://mande-serve
+r.dataful.in/public/orders","R",0,"https://mande-server.dataful.in/public/kavach/organisations","u",0,"https://mande-server.dataful.in/public/payments","o",0,"https://m
+ande-server.dataful.in/public/plans","c",0,"https://mande-server.dataful.in/public/kavach/profile","H",0,"https://mande-server.dataful.in/public/university","e",0,"https://mande
+-server.dataful.in/public/subscription","s",0,"https://mande-server.dataful.in/public/kavach/organisations","I",0,"https://mande-server.dataful.in/public/sessions/whoami"])},81949,
+/a:void 0,bytes:l,rate:u||void 0,estimated:u&&a?(a-s)/u:void 0,event:r,lengthComputable:null!=a,[t?"download":"upload"]:!0})},r)},e8=(e,t)=>{let r=null!=e;return[n=>t[0]({lengthComputable:r,total:e,loaded:n}),t[1]]},te=(e,t=ee.a
+thXSRFToken:tc,adapter:tc,responseType:tc,xsrfCookieName:tc,xsrfHeaderName:tc,onUploadProgress:tc,onDownloadProgress:tc,decompress:tc,maxContentLength:tc,maxBodyLength:tc,beforeRedirect:tc,transport:tc,httpAgent:tc,httpsAgent:tc
+=>(o=e,null):void 0),p=d.data,h=ep.from(d.headers).normalize(),{responseType:m,onUploadProgress:b,onDownloadProgress:g}=d;function y(){clearTimeout(a);try{u&&u()}catch(e){setTimeout(()=>{throw e})}try{c&&c()}catch(e){setTimeout(
+rn null==r?y(t):r};return async e=>{let t,{url:r,method:n,data:u,signal:f,cancelToken:p,timeout:O,onDownloadProgress:E,onUploadProgress:R,responseType:S,headers:_,withCredentials:v="same-origin",fetchOptions:P,maxContentLength:A
+
+=== __next_static_chunks_13dkwbfm1e3ds.js 1285
+style:{color:"#0b57d0"},children:"Go to Home"})]})})})}])},94318,e=>{"use strict";e.i(47167);let t="/api/log/";e.s(["f",0,function(e,n={}){try{let i=JSON.stringify({event:e,details:n,path:window.location.pathname});if(navigat
+
+=== __next_static_chunks_18smun5o2nh1t.js 30643
+.reducer;e.s(["U",0,a,"N",0,r,"B",0,n],34081);var s=e.i(81949);let l=async()=>(0,s.f)({url:"https://mande-server.dataful.in/public/kavach/sessions/getActiveSessionsById",method:"get",withCredentials:!0}).then(e=>e.data).catch
+"Not found"}}:{error:{status:500,message:"Something went wrong"}}),i=async e=>(0,s.f)({url:`https://mande-server.dataful.in/public/kavach/sessions/revokeSessionByID/${e}`,method:"delete",withCredentials:!0}).then(e=>e.data).c
+"Not found"}}:{error:{status:500,message:"Something went wrong"}}),u=async()=>(0,s.f)({url:"https://mande-server.dataful.in/public/kavach/sessions/revokeAllSessions",method:"delete",withCredentials:!0}).then(e=>e.data).catch(
+
+=== __next_static_chunks_1_mql8j91opcg.js 20709
+4773),r=e.i(28189),i=e.i(29553),n=e.i(6754),l=e.i(43552);let o=async(e,t=!1,a)=>fetch(`${t?"https://mande-server.dataful.in/ip/ipaddress/downloads/collections/"+e+"/datasheets":"https://mande-server.dataful.in/public/collecti
+c e=>e.ok?{url:await e.json()}:401===e.status?{error:{status:401,message:"You are not authorized to download datasheet. Please contact your organisation admin."}}:404===e.status?{error:{status:404,message:"Not found"}}:{error:{s
+i},headers:{"X-Organisation":n},withCredentials:!0})).data,l=async(e,t,a=!1,s)=>fetch(`${a?"https://mande-server.dataful.in/ip/ipaddress/downloads/datasets/"+e+"?format="+t:"https://mande-server.dataful.in/public/download/"+e
+ource==="session_limit")return{error:{status:403,code:"session_limit",message:"You have reached the download limit for this session. Please try again after some time."}};else if(403===e.status)return{error:{status:403,message:"Y
+our plan has reached the maximum number of downloads"}};else if(404===e.status)return{error:{status:404,message:"Not found"}};else if(422===e.status)return{error:{status:4
+ not found. Try different format."}};else if(429===e.status)return{error:{status:429,message:"Daily download limit reached. Please try again tomorrow."}};else return{error:{status:500,message:"Something went wrong. Please try ag
+or:",e),{error:{status:500,message:"Network error occurred"}})),o=async(e,t,s)=>fetch(`${t?"https://mande-server.dataful.in/ip/ipaddress/downloads/datasets/"+e+"/datasheets":a.Y+"/"+e+"/datasheets"}`,{credentials:"include",he
+c e=>e.ok?{url:await e.json()}:401===e.status?{error:{status:401,message:"You are not authorized to download datasheet. Please contact your organisation admin."}}:404===e.status?{error:{status:404,message:"Not found"}}:{error:{s
+e:y,children:l}),g&&(0,t.jsx)("button",{type:"button",onClick:e=>{e.preventDefault(),fetch("https://mande-server.dataful.in/ip/ipaddress/session",{method:"POST",credentials:"include"}).then(e=>{200===e.status?(b((0,a.R)()),h(
+
+=== __next_static_chunks_1rxtofrldop7j.js 31151
+veEventListener("load",a),i.forEach(e=>window.removeEventListener(e,n))}},[]),null);function v({showDownloadPopup:e,setDownloadPopup:s,downloadItems:a}){if(!e)return null;let i=Object.keys(a).length,n=function(e){let t=0;for(let
+=a.progress)&&t++}return t}(a);return(0,t.jsxs)("div",{className:"b-dl",role:"status","aria-label":"Downloads",children:[(0,t.jsxs)("div",{className:"b-dl-head",children:[(0,t.jsxs)("span",{children:["Downloads",i>0?` — ${n} o
+f ${i}`:""]}),(0,t.jsx)("button",{type:"button",className:"b-dl-x","aria-label":"Close downloads",onClick:()=>s(!1),children:"×"})]}),(0,t.jsx)("div",{className:"b-dl-items",children:Object.entries(a)?.map(([e,s])=
+tatus:n}){let r=((e,t)=>{if(i)return"Failed";switch(e){case"initializing":return"Preparing...";case"downloading":return`${t}%`;case"processing":return"Processing...";case"zipping":return"Creating zip...";case"finalizing":return"
+)(l.U,{children:[(0,t.jsx)(r.f,{}),(0,t.jsx)(s.Fragment,{children:(0,t.jsxs)(y.Provider,{value:{showDownloadPopup:o,setDownloadPopup:d,downloadItems:h,setDownloadItems:u},children:[(0,t.jsx)("main",{className:A,"aria-label":"roo
+t-layout",children:e}),(0,t.jsx)(v,{showDownloadPopup:o,setDownloadPopup:d,setDownloadItems:u,downloadItems:h})]})},"layout-children")]}),(0,t.jsx)(x,{}),(0,t.jsxs)(s.Fragment,{children:[(0,t.jsx)(g,{}),(0,t.jsx)("div",{})
+s"},{href:"/account#users",label:"Users"},{href:"/account#profile",label:"Profile"},{href:"/account#downloads",label:"Downloads"},{href:"/account#bookmarks",label:"Bookmarks"},{href:"/account#invitations",label:"Invitations"},{h
+f:"/account#address",label:"Billing Address"},{href:"/account#users",label:"Users"},{href:"/account#downloads",label:"Downloads"},{href:"/account#memberships",label:"Memberships"},{href:"/account#plans",label:"Plans"},{href:"/ac
+ou need to be within your college's IP range.",handleBTNclick:t=>{t.preventDefault(),fetch("https://mande-server.dataful.in/ip/ipaddress/session",{method:"POST",credentials:"include"}).then(t=>{200===t.status?(a((0,y.R)()),e(
+assList.toggle("has-ipstrip",H||K||q)},[H,K,q]),(0,s.useEffect)(()=>{let e=!0;return fetch("https://mande-server.dataful.in/public/suggestions/collections").then(e=>e.ok?e.json():null).then(t=>{e&&Array.isArray(t)&&A(t)}).cat
+
+=== __next_static_chunks_2__gf33gqo7t6.js 198221
+ "+t.title+" [Data set]. Dataful. "+n+'"'},Object.keys(o).map(t=>t+","+o[t]).join("\n"));u({status:"downloading",progress:0});try{i=await fetch(e,{method:"GET",signal:AbortSignal.timeout(18e5)})}catch(t){console.error(t),"Timeou
+tError"===t.name?f(t,"fetch_timeout","Download timed out. Please check your network connection and try again."):"TypeError"===t.name?f(t,"network_error","Download fai
+r extension may be blocking it. Please disable them and retry."):f(t,"fetch_error","Failed to start download. Please try again.");return}if(!i.ok){let t;switch(i.status){case 403:t="Download request expired. Please try again.";b
+reak;case 404:t="File not found. The download link may have expired.";break;case 500:case 502:case 503:case 504:t="Internal Server error. Please try again later.";br
+eak;default:t="Download failed. Please try again."}f(Error(`HTTP ${i.status}: ${i.statusText}`),"http_error",t);return}let h=i.body?.getReader(
+);if(!h)return void f(Error("Unable to read response stream"),"stream_error","Unable to process download. Please try again.");let d=+i.headers.get("Content-Length"),p=0,y=[],g=Date.now();try{for(;;){let{done:t,value:e}=await
+100:Math.min(p/1048576*2,95);u({progress:Math.round(10*t)/10}),g=r}}}catch(t){console.error(t),f(t,"download_interrupted","Download was interrupted. Please try again.");return}u({status:"processing",progress:100});let m=new Blob
+taful.zip",o.size>0x6400000&&console.warn("Large zip file detected. Consider implementing streaming download for better performance."),e=window.URL.createObjectURL(o),(n=document.createElement("a")).href=e,n.download=l,document.
+mpletedAt:new Date().toISOString()})}catch(t){console.error(t),f(t,"zip_creation","Failed to create download file. Please try again.")}}catch(t){throw console.error(t),t}};t.s(["f",0,u],13756)},27024,(t,e,r)=>{"use strict";var n
+
+=== __next_static_chunks_2rxjnrlnbn7xa.js 30937
+
+=== __next_static_chunks_2wl4_ic6f076g.js 221030
+s&&!t)return e(s);this._instance._send_request({url:this._instance.requestRouter.endpointFor("api","/api/web_experiments/?token="+this.Se.token),method:"GET",callback:t=>e(200===t.statusCode&&t.json&&t.json.experiments||[])})
+s&&!t)return e(s);this._instance._send_request({url:this._instance.requestRouter.endpointFor("api","/api/early_access_features/?token="+this.Se.token+r),method:"GET",callback:t=>{var i,s;if(t.json){var r=t.json.earlyAccessFea
+(s,{isLoaded:!0})}this._instance._send_request({url:this._instance.requestRouter.endpointFor("api","/api/product_tours/?token="+this._instance.config.token),method:"GET",callback:t=>{if(ab(this._instance)){var s=t.statusCode;
+romise(e=>{i=e})),this._instance._send_request({url:this._instance.requestRouter.endpointFor("api","/api/surveys/?token="+this.Se.token),method:"GET",timeout:this.Se.surveys_request_timeout_ms,callback:t=>{this.ca=null;var s=
+
+=== __next_static_chunks_3nej8h3a0wovr.js 16826
+);let p=({modalStag:e,entity:n="Dataset",onClose:i,dataset:p,setModalStage:h,setFormat:m,format:_,onDownload:y})=>{let w=(0,r.useRouter)(),b=(0,r.usePathname)(),x=(0,o.f)(b),[g,f]=(0,a.useState)(""),v=(0,l.H)(d.t),C=(0,l.H)(({or
+lans")};return(0,t.jsx)(s.f,{title:(()=>{switch(e){case"dataset_deleted":return"Dataset you want to download is modified and replaced with a new dataset.";case"limit_exceeded":return"Your plan has reached the maximum number of d
+ administrator to get access.`;case"require_subscription":return"You need to have an active plan to download the Dataset";case"collection_datasheet_paywall":return"To download a DataSheet, you must have an active subscription or
+ purchase a dataset from this collection. The DataSheet is included in the dataset download.";case"format_not_found":return`Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading 
+r.";case"invalid_session":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset";case"daily_limit_exceeded":return j?"Your institution has reached its daily download limit. Please try aga
+in tomorrow.":"You have reached your daily download limit. Please try again tomorrow.";case"session_limit_exceeded":return"You have reached the download limit for this ses
+renewal payment failed. Ask your organisation owner to pay the renewal.";case"network_error":return"Download failed. Your firewall or a browser extension may be blocking it. Please disable them and retry.";default:return""}})(),
+=e||"user_not_logged_in"===e,className:"df-panel-stage"})};var h=e.i(61959);let m=(0,e.i(56420).f)("download",[["path",{d:"M12 15V3",key:"m9g1x1"}],["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["path",{d
+_updated_at?["geojson","parquet"]:["csv","xlsx","parquet"];return(0,t.jsxs)("div",{className:"buyboxDownload",children:[(0,t.jsxs)("button",{className:"download-button",disabled:d,onClick:()=>f(e),children:[(0,t.jsx)(m,{strokeWi
+dth:1.8}),"Download ",e.toUpperCase()]}),(0,t.jsx)("div",{className:"bb-fmt-row",children:a.map(e=>(0,t.jsxs)("button",{className:"download
+ldren:[(0,t.jsx)(m,{strokeWidth:1.8}),e.toUpperCase()]},e))})]})}return(0,t.jsxs)("div",{className:"downloadButtonMain",onMouseEnter:()=>p(!0),onMouseLeave:()=>p(!1),children:[e?(0,t.jsx)("button",{style:{backgroundColor:"#9b004
+ed:d,children:(0,t.jsx)(m,{strokeWidth:1.8,color:"white",size:18})}):(0,t.jsx)("button",{className:"download-button",disabled:d,children:"Download"}),(0,t.jsx)("div",{className:"download-dropdown",style:{background:"#f7f7f7",dis
+;var w=e.i(50036),b=e.i(53775),x=e.i(71836);let g=({dataset:e,setModalStage:n,collection:i,DatasheetDownloadComponent:s,datasetSheets:o})=>{let[r,d]=(0,a.useState)(!0),[c,u]=(0,a.useState)(!1),p=(0,x.p)(),{user:y,plan_id:g,is_me
+authorised"):n("something_went_wrong"));if(a.url){var s=document.createElement("a");s.setAttribute("download",""),s.setAttribute("target","_blank"),s.href=a.url,document.body.appendChild(s),s.click(),(0,h.T)(`Download ${"collect
+quire_subscription"):n("user_not_logged_in")};return(0,t.jsx)(t.Fragment,{children:e?(0,t.jsx)(s,{onDownload:T,sheets:o}):!r&&c&&(0,t.jsxs)("button",{className:"primaryButton",onClick:()=>T({entity:"collection",id:i?.id}),childr
+hildren:(0,t.jsx)("button",{className:"df-btn df-btn-primary b-pay-buy",onClick:b,children:"Pay and Download"})})}var D=e.i(38744);function O(e){return(0,D.f)({tag:"svg",attr:{viewBox:"0 0 1024 1024"},child:[{tag:"path",attr:{d:
+ed by 75,000+ users"}),(0,t.jsxs)("h2",{className:"df-title b-pay-h",id:"df-modal-title",children:["Download this dataset",(0,t.jsx)("br",{}),"for just"," ",null!==l?(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)("s",{className:"b-p
+),E=e.i(9174);e.s(["f",0,function({showIcon:e=!1,dataset:s,entity:o="Dataset",collection:d,DatasheetDownloadComponent:u,datasetSheets:m,variant:_}){let[w,f]=(0,a.useState)(null),{setDownloadPopup:v,setDownloadItems:C}=(0,a.useCo
+e,U+s.id,C,a,n)}catch(e){"TypeError"===e.name?f("network_error"):f("something_went_wrong")}(0,h.T)("Download Dataset",{id:s?.id,name:s?.title,format:e,email:O?.email,organisation_id:N?.id||"",organisation_name:N?.title||O.univer
+etchSignedURL:z,disabled:$,variant:_}):(0,t.jsx)(g,{dataset:s,setModalStage:f,collection:d,DatasheetDownloadComponent:u,datasetSheets:m}),(0,t.jsx)(n.default,{isOpen:null!==w,onRequestClose:M,shouldCloseOnOverlayClick:!1,ariaHid
+)(E.f,{handleCloseModal:M}):(0,t.jsx)(p,{modalStag:w,onClose:M,entity:o,dataset:s,setModalStage:f,onDownload:z,format:j,setFormat:k})})]})}],4920)}]);
+
+=== __next_static_chunks_42nr63f4on_66.js 39845
+oin("\\u0026").split(p).join("\\u2028").split(b).join("\\u2029")}}),[e]);var j=e.i(62368);let v=({onDownload:e,sheets:t})=>{let[r,i]=(0,n.useState)(!1);return t.length<=1?(0,a.jsxs)("button",{className:"primaryButton",onClick:()
+=>e(t[0]),children:[(0,a.jsx)(j.f,{strokeWidth:1.8})," Datasheet"]}):(0,a.jsxs)("div",{className:"downloadButtonMain",onMouseEnter:()=>i(!0),onMouseLeave:()=>i(!1),children:[(0,a.jsxs)("button",{className:"primaryButton",child
+ren:[(0,a.jsx)(j.f,{strokeWidth:1.8})," Datasheet"]}),(0,a.jsx)("div",{className:"download-dropdown",style:{display:r?"flex":"none"},children:t.map((t,n)=>(0,a.jsxs)("button",{onClick:()=>e(t),children:[(0,a.js
+e:"tab-acts",children:[d.length>0&&(0,a.jsx)(m.f,{showIcon:!1,entity:"Datasheet",dataset:e,DatasheetDownloadComponent:v,datasetSheets:d}),(0,a.jsx)(h,{id:e.id}),(0,a.jsx)(s.f,{title:e.title,url:l,type:"dataset",className:"icon-b
+e:"link",children:e.related_articles})]})]}),(0,a.jsxs)("aside",{className:"det-side","aria-label":"Download this dataset",children:[M,o.length>0&&(0,a.jsxs)("div",{className:"side-under",children:[(0,a.jsx)("h3",{className:"sid

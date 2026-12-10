@@ -54,9 +54,10 @@
   </header>
 
   <nav class="view-tabs" aria-label="Module Navigation">
-    <button id="tab-turmeric" class="tab-btn is-active" type="button" data-view="turmeric"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>Turmeric Screening</button>
-    <button id="tab-calibration" class="tab-btn" type="button" data-view="calibration"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg>Colour Calibration</button>
-    <button id="tab-recognition" class="tab-btn" type="button" data-view="recognition"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>Colour Recognition</button>
+    <button id="tab-turmeric" class="tab-btn is-active" type="button" data-view="turmeric" aria-selected="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>Turmeric Screening</button>
+    <button id="tab-calibration" class="tab-btn" type="button" data-view="calibration" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg>Colour Calibration</button>
+    <button id="tab-recognition" class="tab-btn" type="button" data-view="recognition" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>Colour Recognition</button>
+    <button id="tab-india" class="tab-btn" type="button" data-view="india" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>India Spice Intelligence</button>
   </nav>
 
   <!-- =================================================================== -->
@@ -140,7 +141,7 @@
       </div>
     </section>
 
-    <section class="panel panel-wide" aria-labelledby="history-heading">
+    <section id="history-panel" class="panel panel-wide history-panel" aria-labelledby="history-heading">
       <div class="panel-header history-header">
         <div>
           <h2 id="history-heading">Scan History</h2>
@@ -155,10 +156,21 @@
           </select>
           <button id="clear-filters-btn" class="btn btn-secondary" type="button">Clear</button>
           <a class="btn btn-secondary" href="/api/scans/export" download="spectrasafe_scan_history.csv"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</a>
+          <button
+            id="history-toggle-btn"
+            class="btn btn-secondary btn-icon"
+            type="button"
+            aria-expanded="true"
+            aria-controls="history-table-wrap"
+            aria-label="Collapse Scan History"
+            title="Collapse Scan History"
+          >
+            <svg class="icon chevron-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
         </div>
       </div>
 
-      <div class="table-wrap">
+      <div id="history-table-wrap" class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -603,6 +615,240 @@
         </table>
       </div>
     </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 4: INDIA SPICE INTELLIGENCE (STATE -> SPICE -> SCAN -> RESULT) -->
+  <!-- =================================================================== -->
+  <section id="view-india" class="dashboard-grid india-spice-view" hidden>
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2>India Spice Intelligence</h2>
+          <p class="panel-sub">State-based spice selection and live TCS3200 optical comparison workflow</p>
+        </div>
+        <span class="badge badge-warn">NOT_LAB_VALIDATED</span>
+      </div>
+
+      <ol class="workflow-bar" aria-label="Screening workflow">
+        <li class="workflow-step is-active" id="wf-step-state">1. Select State</li>
+        <li class="workflow-step" id="wf-step-spice">2. Select Spice</li>
+        <li class="workflow-step" id="wf-step-scan">3. Scan Sample</li>
+        <li class="workflow-step" id="wf-step-compare">4. Compare Dataset</li>
+        <li class="workflow-step" id="wf-step-result">5. Result</li>
+      </ol>
+
+      <div class="spice-controls-grid">
+        <label class="spice-field">
+          <span>Select Indian State / Union Territory</span>
+          <select id="india-state-select" aria-label="Select Indian State">
+            <option value="">Select Indian State / UT...</option>
+          </select>
+        </label>
+        <label class="spice-field">
+          <span>Select Spice</span>
+          <select id="india-spice-select" aria-label="Select Spice">
+            <option value="Turmeric Powder">Turmeric Powder</option>
+            <option value="Chilli Powder">Chilli Powder</option>
+            <option value="Coriander Powder">Coriander Powder</option>
+            <option value="Cumin Powder">Cumin Powder</option>
+            <option value="Black Pepper">Black Pepper</option>
+          </select>
+        </label>
+        <div class="spice-scan-cta">
+          <button id="india-scan-btn" class="btn btn-accent btn-scan-large" type="button">
+            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+            <span id="india-scan-btn-label">SCAN SAMPLE</span>
+          </button>
+        </div>
+      </div>
+      <p id="india-live-ready-hint" class="scan-hint">Press ESP32 push button (GPIO 32), then click SCAN SAMPLE.</p>
+
+      <div id="india-dataset-card" class="dataset-status-panel">
+        <div class="dataset-status-head">
+          <div>
+            <span class="metric-label">Regional Spice RGB Reference</span>
+            <small id="india-dataset-summary" class="dataset-summary-line">Loading imported dataset summary...</small>
+          </div>
+          <span class="badge badge-neutral" id="india-dataset-badge">SELECT STATE &amp; SPICE</span>
+        </div>
+
+        <div class="dataset-ref-row">
+          <div class="color-swatch" id="india-ds-swatch" aria-label="Selected reference spice colour"></div>
+          <div class="dataset-meta-grid dataset-meta-grid-6">
+            <div>
+              <span class="metric-label">Selected State &amp; Spice</span>
+              <strong id="india-ds-selection">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Variety / Regional Basis</span>
+              <strong id="india-ds-variety">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Reference Type (Source)</span>
+              <strong id="india-ds-source-type">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Reference 8-Bit RGB</span>
+              <strong id="india-ds-rgb">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Reference Hex Colour</span>
+              <strong id="india-ds-hex">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Format Note</span>
+              <strong id="india-ds-compat">8-bit sRGB (0–255)</strong>
+            </div>
+          </div>
+        </div>
+        <p id="india-ds-explanation" class="dataset-explanation">Choose a state and spice to inspect its exact reference RGB colour and regional/GI variety basis.</p>
+      </div>
+    </div>
+
+    <section class="panel" id="india-scan-panel" aria-labelledby="india-scan-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="india-scan-heading">Captured Live TCS3200 Reading</h2>
+          <p class="panel-sub" id="india-scan-meta">Waiting for SCAN SAMPLE...</p>
+        </div>
+        <span class="badge badge-neutral" id="india-freshness-badge">IDLE</span>
+      </div>
+
+      <div class="rgb-cards">
+        <article class="rgb-card rgb-red">
+          <span class="rgb-label">Red Channel</span>
+          <strong class="rgb-value" id="india-val-red">—</strong>
+          <span class="rgb-unit" id="india-norm-red">Normalized: —</span>
+        </article>
+        <article class="rgb-card rgb-green">
+          <span class="rgb-label">Green Channel</span>
+          <strong class="rgb-value" id="india-val-green">—</strong>
+          <span class="rgb-unit" id="india-norm-green">Normalized: —</span>
+        </article>
+        <article class="rgb-card rgb-blue">
+          <span class="rgb-label">Blue Channel</span>
+          <strong class="rgb-value" id="india-val-blue">—</strong>
+          <span class="rgb-unit" id="india-norm-blue">Normalized: —</span>
+        </article>
+      </div>
+
+      <div class="spice-norm-strip spice-norm-strip-row">
+        <div>
+          <span class="metric-label">Default TCS3200 Baseline Normalization</span>
+          <strong id="india-baseline-summary">Active baseline: 1773 / 1419 / 1575 (&plusmn;5.0%)</strong>
+        </div>
+        <button id="india-restore-baseline-btn" class="btn btn-secondary btn-small" type="button">Restore Default (1773 / 1419 / 1575)</button>
+      </div>
+    </section>
+
+    <section class="panel" id="india-result-panel" aria-labelledby="india-result-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="india-result-heading">Exploratory Chromaticity Comparison</h2>
+          <p class="panel-sub">Normalized TCS3200 channel proportions vs 8-bit CSV RGB proportions</p>
+        </div>
+        <span class="badge badge-neutral" id="india-result-badge">READY</span>
+      </div>
+
+      <div class="viz-split spice-swatch-pair" id="india-colour-compare">
+        <div class="swatch-box">
+          <div class="color-swatch" id="india-live-swatch" aria-label="Live sensor proportional colour preview"></div>
+          <div class="swatch-caption">
+            <strong>Live Sensor Colour</strong>
+            <span id="india-live-hex">—</span>
+            <small id="india-live-props">Channel proportions: —</small>
+          </div>
+        </div>
+        <div class="swatch-box">
+          <div class="color-swatch" id="india-ref-swatch" aria-label="Selected reference spice colour"></div>
+          <div class="swatch-caption">
+            <strong>Reference Spice Colour</strong>
+            <span id="india-ref-hex">—</span>
+            <small id="india-ref-props">CSV proportions: —</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="spice-score-card" id="india-pie-card">
+        <div class="spice-pie-wrap" role="img" aria-label="Optical match score pie chart out of 100 percent">
+          <svg id="india-score-pie-svg" class="spice-pie-svg" viewBox="0 0 200 200" width="168" height="168">
+            <circle class="pie-track" cx="100" cy="100" r="72"></circle>
+            <circle class="pie-gap-slice" id="india-pie-gap-arc" cx="100" cy="100" r="72"></circle>
+            <circle class="pie-match-slice" id="india-pie-match-arc" cx="100" cy="100" r="72"></circle>
+          </svg>
+          <div class="spice-pie-center">
+            <strong id="india-pie-percent">—</strong>
+            <span id="india-pie-sublabel">AWAITING SCAN</span>
+          </div>
+        </div>
+
+        <div class="spice-pie-details">
+          <div class="spice-pie-head">
+            <div>
+              <span class="metric-label">Optical Match Score (Out of 100%)</span>
+              <h3 class="spice-pie-title" id="india-match-level-label">Level: Pending Scan</h3>
+            </div>
+            <span class="badge badge-neutral" id="india-match-level-badge">NOT SCANNED</span>
+          </div>
+          <p class="spice-pie-desc" id="india-match-level-desc">Select a state and spice, then click SCAN SAMPLE to plot channel-proportion similarity out of 100%.</p>
+
+          <div class="spice-level-scale" id="india-level-scale" aria-label="Match confidence level scale">
+            <div class="level-chip" data-tier="high"><strong>L1 · High</strong><span>85–100%</span></div>
+            <div class="level-chip" data-tier="moderate"><strong>L2 · Moderate</strong><span>65–84.9%</span></div>
+            <div class="level-chip" data-tier="low"><strong>L3 · Low</strong><span>40–64.9%</span></div>
+            <div class="level-chip" data-tier="divergent"><strong>L4 · Divergent</strong><span>0–39.9%</span></div>
+          </div>
+
+          <div class="spice-pie-legend" id="india-pie-legend">
+            <div class="legend-item">
+              <span class="legend-dot" id="india-legend-match-dot"></span>
+              <span class="legend-name">Reference Match Score (Similarity)</span>
+              <strong id="india-legend-match">—</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot legend-dot-gap"></span>
+              <span class="legend-name">Spectral Proportion Gap (Deviation)</span>
+              <strong id="india-legend-gap">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spice-result-banner" id="india-result-banner">
+        <strong id="india-result-headline">Select state, select spice, and click SCAN SAMPLE</strong>
+        <p id="india-result-explanation">Live scans normalize raw TCS3200 frequency counts by 1773 / 1419 / 1575 before comparing relative channel distributions.</p>
+      </div>
+
+      <div class="prediction-metrics spice-result-metrics">
+        <div>
+          <span class="metric-label">Selected State &amp; Spice</span>
+          <strong id="india-result-selection">—</strong>
+        </div>
+        <div>
+          <span class="metric-label">Approximate Reference Similarity</span>
+          <strong id="india-similarity">N/A</strong>
+        </div>
+        <div>
+          <span class="metric-label">Variety / Regional Basis</span>
+          <strong id="india-res-variety">—</strong>
+        </div>
+        <div>
+          <span class="metric-label">Reference Type</span>
+          <strong id="india-res-category">—</strong>
+        </div>
+        <div>
+          <span class="metric-label">Closest Overall CSV Match (Exploratory)</span>
+          <strong id="india-closest-match">—</strong>
+        </div>
+        <div>
+          <span class="metric-label">Calibration &amp; Baseline Status</span>
+          <strong id="india-cal-status">Default baseline active (1773 / 1419 / 1575)</strong>
+        </div>
+      </div>
+
+      <p class="scientific-note">NOT_LAB_VALIDATED — Approximate Reference Similarity measures normalized channel-proportion proximity only (NOT ML confidence, NOT adulteration detection, and NOT lab CIE colorimetry).</p>
+    </section>
   </section>
 
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>

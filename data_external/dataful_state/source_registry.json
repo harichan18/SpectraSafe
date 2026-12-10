@@ -1,0 +1,13 @@
+{
+  "slug": "dataful_state",
+  "title": "Year and State wise Area and Production of Turmeric",
+  "url": "https://dataful.in/datasets/21319/",
+  "doi": null,
+  "licence": "Custom license",
+  "licence_text": "Custom license (https://dataful.in/terms-and-conditions); dataset licence field is empty - licence unclear - local research only.",
+  "status": "unavailable",
+  "downloaded": false,
+  "blocker": "Login/subscription required: download endpoint returns HTTP 401 \"Access credentials are invalid\"; no data file retrieved.",
+  "measurement_types": ["agriculture_stats"],
+  "raw_file_count_expected": 0
+}

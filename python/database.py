@@ -237,6 +237,30 @@ class SpectraSafeDatabase:
                     utc_now_iso(),
                 ),
             )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS india_spice_references (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    state_ut TEXT NOT NULL,
+                    state_type TEXT NOT NULL,
+                    spice TEXT NOT NULL,
+                    variety_or_basis TEXT NOT NULL,
+                    source_type TEXT NOT NULL,
+                    r INTEGER NOT NULL,
+                    g INTEGER NOT NULL,
+                    b INTEGER NOT NULL,
+                    hex_color TEXT NOT NULL,
+                    imported_at TEXT NOT NULL,
+                    UNIQUE(state_ut, spice)
+                );
+                """
+            )
+            conn.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_spice_refs_lookup
+                ON india_spice_references (state_ut, spice);
+                """
+            )
 
     def scan_exists(self, scan_id: str) -> bool:
         """Return True if a scan_id has already been recorded."""
@@ -880,3 +904,44 @@ class SpectraSafeDatabase:
             rolling_enabled=False,
             is_default=True,
         )
+
+    # =====================================================================
+    # INDIA SPICE RGB REFERENCE DATASET STORAGE
+    # =====================================================================
+    def sync_spice_references(self, rows: list[dict[str, Any]]) -> int:
+        """Persist validated india_states_spice_rgb records into SQLite cleanly."""
+        now = utc_now_iso()
+        with self._connect() as conn:
+            conn.execute("DELETE FROM india_spice_references;")
+            conn.executemany(
+                """
+                INSERT INTO india_spice_references (
+                    state_ut, state_type, spice, variety_or_basis,
+                    source_type, r, g, b, hex_color, imported_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                """,
+                [
+                    (
+                        str(item["state_ut"]),
+                        str(item["type"]),
+                        str(item["spice"]),
+                        str(item["variety_or_basis"]),
+                        str(item["source_type"]),
+                        int(item["r"]),
+                        int(item["g"]),
+                        int(item["b"]),
+                        str(item["hex"]),
+                        now,
+                    )
+                    for item in rows
+                ],
+            )
+        return len(rows)
+
+    def get_spice_references(self) -> list[dict[str, Any]]:
+        """Return all stored spice reference rows ordered by State_UT, Spice."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM india_spice_references ORDER BY state_ut ASC, spice ASC;"
+            ).fetchall()
+            return [dict(r) for r in rows]

@@ -1,0 +1,13 @@
+{
+  "slug": "dataful_district",
+  "title": "Year, State, District and Season wise Area, Production and Yield Statistics for Turmeric",
+  "url": "https://dataful.in/datasets/21156/",
+  "doi": null,
+  "licence": "Custom license",
+  "licence_text": "Custom license (https://dataful.in/terms-and-conditions); dataset licence field is empty - licence unclear - local research only.",
+  "status": "unavailable",
+  "downloaded": false,
+  "blocker": "Login/subscription required: download requires sign-in and an active plan; no data file retrieved. Landing-page preview rows were not ingested.",
+  "measurement_types": ["agriculture_stats"],
+  "raw_file_count_expected": 0
+}

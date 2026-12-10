@@ -1,0 +1,109 @@
+raw_path D:\SpectraSafe\data_external\dataful_state\raw
+raw_contents []
+FILE landing.html 103469 f390cff55f86 f390cff55f86d2f86414c37b95faa57d5d4f570d2a8b83c4ac74e367c9774427
+FILE probe_api/21319_metadata.json 7744 9a90130e08dd 9a90130e08ddf6cc3fb8d7a8448eac16c0fe61cc9104f70eb46f9b8d10be7eea
+FILE probe_api/terms.html 95768 705f566860cd 705f566860cdb70b82a35f02d0a3f698c37bd7d1eb5f8d25529b5c7c3e433f48
+META_KEYS ['api_id', 'api_sync_date', 'archive_link', 'bookmark_count', 'collections', 'contact_email', 'contact_name', 'created_at', 'created_by_id', 'csv_updated_at', 'currency', 'currency_id', 'data_standard', 'deleted_at', 'description', 'dm_price', 'download_count', 'featured_medium', 'featured_medium_id', 'file_size', 'frequency', 'geojson_updated_at', 'granularity', 'id', 'index_status', 'is_district', 'is_featured', 'is_featured_district', 'is_hfi', 'is_premium', 'is_sticky', 'license', 'mande_organisation_id', 'next_update', 'organisation', 'profiling_url', 'related_articles', 'replaced_id', 'schema', 'sectors', 'slug', 'source', 'source_link', 'spatial_coverage', 'status', 'tags', 'temporal_coverage', 'time_saved', 'title', 'units', 'updated_at', 'updated_by_id', 'variable_measured']
+META api_id = ''
+META api_sync_date = None
+META archive_link = ''
+META bookmark_count = 0
+META collections = [{'id': 973, 'title': 'Year and State wise Area and Production of Spices', 'slug': 'year-and-state-wise-area-and-production-of-spices', 'datasets_count': 20}]
+META contact_email = ''
+META contact_name = ''
+META created_at = '2025-05-16T06:35:48.917463Z'
+META created_by_id = 0
+META csv_updated_at = '2026-11-30T06:52:19Z'
+META currency = {'id': 1, 'created_at': '2021-11-30T15:17:50.469558Z', 'updated_at': '2021-11-30T15:17:50.469558Z', 'created_by_id': 2, 'updated_by_id': 2, 'iso_code': 'INR', 'name': 'Indian Rupee'}
+META currency_id = 1
+META data_standard = ''
+META deleted_at = None
+META description = 'This Dataset contains year and state wise area and production of Turmeric'
+META dm_price = 29900
+META download_count = 2
+META featured_medium = None
+META featured_medium_id = None
+META file_size = 43567
+META frequency = 'Yearly'
+META geojson_updated_at = None
+META granularity = 'Fiscal Year, State'
+META id = 21319
+META index_status = 'indexed'
+META is_district = False
+META is_featured = False
+META is_featured_district = False
+META is_hfi = False
+META is_premium = False
+META is_sticky = False
+META license = ''
+META mande_organisation_id = 97
+META next_update = None
+META organisation = {'id': 97, 'created_at': '2022-10-03T12:57:08.860192Z', 'updated_at': '2022-10-09T04:28:37.647191Z', 'created_by_id': 2, 'updated_by_id': 2, 'name': 'Ministry of Agriculture and Farmers Welfare', 'slug': 'ministry-of-agriculture-and-farmers-welfare', 'abbreviation': 'MoAFW', 'spreadsheet_id': '1FxMovJiWUsLsoovHXsLn7NmTmtBG0Xq6_HJNR6AZv_4', 'in_sync': True}
+META profiling_url = ''
+META related_articles = None
+META replaced_id = 0
+META sectors = [{'id': 1, 'created_at': '2022-10-04T03:32:34.016939Z', 'updated_at': '2023-03-08T09:34:14.333186Z', 'created_by_id': 0, 'updated_by_id': 2, 'name': 'Agriculture and Allied', 'slug': 'agriculture-and-allied', 'description': 'Agriculture, with its allied sectors like Animal Husbandry, Diarying, FIsheries, Sericulture, Horticulture, is unquestionably the largest livelihood provider in India, more so in the vast rural areas. This Sector provides the Data on agriculture produces; machineries, resear
+META slug = 'year-and-state-wise-area-and-production-of-turmeric'
+META source = 'Department of Agriculture and Farmers Welfare'
+META source_link = 'https://agriwelfare.gov.in/en/StatHortEst'
+META spatial_coverage = 'States of India'
+META status = 'publish'
+META tags = [{'id': 636, 'created_at': '2023-03-02T08:25:57.77562Z', 'updated_at': '2023-03-02T08:25:57.77562Z', 'created_by_id': 0, 'updated_by_id': 0, 'title': 'area', 'slug': 'area', 'index_status': 'indexed'}, {'id': 2570, 'created_at': '2023-03-02T08:31:05.392704Z', 'updated_at': '2023-03-02T08:31:05.392704Z', 'created_by_id': 0, 'updated_by_id': 0, 'title': 'production', 'slug': 'production', 'index_status': 'indexed'}, {'id': 2971, 'created_at': '2023-03-02T08:31:46.331731Z', 'updated_at': '2023-03-0
+META temporal_coverage = '2011-12 to 2025-26'
+META time_saved = 4
+META title = 'Year and State wise Area and Production of Turmeric'
+META units = 'production in thousand metric tonnes, area in thousand hectares'
+META updated_at = '2026-10-26T07:04:30.7467Z'
+META updated_by_id = 0
+META variable_measured = 'Area, Production'
+SCHEMA_ACCESS_FREE False
+SCHEMA_LICENSE {'@type': 'CreativeWork', 'name': 'Custom license', 'url': 'https://dataful.in/terms-and-conditions'}
+SCHEMA_DISTRIBUTION [{'@type': 'DataDownload', 'name': 'CSV', 'encodingFormat': 'text/csv', 'contentUrl': 'https://dataful.in/datasets/21319'}, {'@type': 'DataDownload', 'name': 'PARQUET', 'encodingFormat': 'application/x-parquet', 'contentUrl': 'https://dataful.in/datasets/21319'}, {'@type': 'DataDownload', 'name': 'XLSX', 'encodingFormat': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'contentUrl': 'https://dataful.in/datasets/21319'}]
+SCHEMA_SAMEAS https://agriwelfare.gov.in/en/StatHortEst
+JSONLD_COL fiscal_year string cells 5 ['2025-26', '2025-26', '2025-26', '2025-26', '2025-26']
+JSONLD_COL state string cells 5 ['West Bengal', 'Uttarakhand', 'Uttar Pradesh', 'Telangana', 'Tamil Nadu']
+JSONLD_COL area string cells 5 ['19.7', '3.26', '3.31', '20.27', '29.53']
+JSONLD_COL production string cells 5 ['53.37', '5.39', '13.16', '112.41', '187.1']
+JSONLD_COL unit string cells 5 ['area in thousand hectares, production in thousand metric tonnes', 'area in thousand hectares, production in thousand metric tonnes', 'area in thousand hectares, production in thousand metric tonnes', 'area in thousand hectares, production in thousand metric tonnes', 'area in thousand hectares, production in thousand metric tonnes']
+JSONLD_COL note string cells 5 ['2nd Advance Estimates', '2nd Advance Estimates', '2nd Advance Estimates', '2nd Advance Estimates', '2nd Advance Estimates']
+LANDING_TABLES 3
+TABLE 0 rows_incl_header 11
+ ROW ['Column', 'Column', 'Column', 'Column', 'Column']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+ ROW ['placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+TABLE 1 rows_incl_header 11
+ ROW ['fiscal_year', 'state', 'area', 'production', 'unit', 'note']
+ ROW ['2025-26', 'West Bengal', '19.68', '53.34', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Uttarakhand', '3.26', '5.39', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Uttar Pradesh', '3.34', '13.26', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Tripura', '1.84', '2.38', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Telangana', '18.2', '104.62', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Tamil Nadu', '29.53', '187.14', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Sikkim', '4.98', '15.48', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Rajasthan', '0.13', '0.32', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Punjab', '1.26', '4.63', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+ ROW ['2025-26', 'Puducherry', '0', '0.01', 'area in thousand hectares, production in thousand metric tonnes', '3rd Advance Estimates']
+TABLE 2 rows_incl_header 7
+ ROW ['Column', 'Type', 'Distinct', 'Count', 'Description']
+ ROW ['fiscal_year', 'String', '15', '445', 'The fiscal year (April to March) to which the agricultural statistics pertain, expressed in the format YYYY-YY.']
+ ROW ['state', 'String', '32', '445', 'The name of the Indian state or union territory for which the agricultural data is reported.']
+ ROW ['area', 'Float64', '285', '445', 'The area under cultivation for the crop, measured in thousand hectares.']
+ ROW ['production', 'Float64', '319', '445', 'The quantity of crop produced, measured in thousand metric tonnes.']
+ ROW ['unit', 'String', '1', '445', 'Specifies the units of measurement for the area and production values, which are thousand hectares and thousand metric tonnes respectively.']
+ ROW ['note', 'String', '2', '31', 'Provides additional context or remarks about the data, such as the stage or type of agricultural estimate.']
+TERMS_LEN 27966
+TERMCTX subscription  and any other payment-related queries. Copyright Policy Factly neither owns nor is selling the raw data sourced from official sources. The subscription payment is for the time, effort, and resources required for the ideation, data identification, collection, compilation, cleaning, and standardisation by the Factly team. In other words, the subscription is for the value added to these datasets. Th
+TERMCTX subscription uired for the ideation, data identification, collection, compilation, cleaning, and standardisation by the Factly team. In other words, the subscription is for the value added to these datasets. The datasets downloaded from the portal can be used by subscribers as per their needs without any attribution to Dataful. However, we appreciate it if any such attribution is given by the users and the use
+TERMCTX subscription  provided for every dataset on the portal. The datasets behind the paywall should be accessed and used only through legal means by taking a subscription to the platform. The datasets should not be downloaded and sold on other platforms. Any such illegal use of datasets is prohibited. Access to Dataful datasets provided through university subscriptions is strictly limited to authorised users affili
+TERMCTX subscription nloaded and sold on other platforms. Any such illegal use of datasets is prohibited. Access to Dataful datasets provided through university subscriptions is strictly limited to authorised users affiliated with the respective university and solely for academic or research purposes. Any unauthorised use of institutional login credentials by individuals who are not officially affiliated with the subs
+TERMCTX download , cleaning, and standardisation by the Factly team. In other words, the subscription is for the value added to these datasets. The datasets downloaded from the portal can be used by subscribers as per their needs without any attribution to Dataful. However, we appreciate it if any such attribution is given by the users and the use cases/case studies are e-mailed to us. It is always recommended tha
+TERMCTX download ehind the paywall should be accessed and used only through legal means by taking a subscription to the platform. The datasets should not be downloaded and sold on other platforms. Any such illegal use of datasets is prohibited. Access to Dataful datasets provided through university subscriptions is strictly limited to authorised users affiliated with the respective university and solely for academ
+TERMCTX download versity, including but not limited to private individuals, external organisations, or commercial entities, is strictly prohibited. Datasets downloaded from Dataful may be used for academic research, journalistic work, data analysis, visualisations, and other analytical purposes. While subscribers are free to publish findings, reports, research papers, and other analytical outputs derived from thes

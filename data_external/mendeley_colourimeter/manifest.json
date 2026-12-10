@@ -1,0 +1,2870 @@
+{
+ "files": [
+  {
+   "name": "EfficientNetB0_Image_Features.csv",
+   "size": 9195191,
+   "sha256": "e340c011d827177caad680cbfdb56103e1bad7a6feb4c488c403f96b4c723e67",
+   "kind": "csv"
+  },
+  {
+   "name": "FTIR_Data.csv",
+   "size": 10509320,
+   "sha256": "3cfa12564310bf080bca7890ec3aee7b349048d713908c2c501f8de6ecd81502",
+   "kind": "csv"
+  },
+  {
+   "name": "Hunter_Lab_colorimeter.csv",
+   "size": 94269,
+   "sha256": "7a94b271b085cbd201ca3ad04f83dc5d45386f364c69a7d9a4be00fcbe0dd1e0",
+   "kind": "csv"
+  },
+  {
+   "name": "README.docx",
+   "size": 16879,
+   "sha256": "f236cdb3f661d9577d4542e093bde12ce0cdda1e6662ebe4a61edf1d3b345e30",
+   "kind": "docx"
+  },
+  {
+   "name": "T0S01.JPG",
+   "size": 3794504,
+   "sha256": "c4cb039d4057d5abc64938a57008beec44a1a475cff21b9780ad3a4c30c0c0d3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S02.JPG",
+   "size": 3163979,
+   "sha256": "20bc072cd21af02a49d89dfa1632e8956c79f65efe013c23cc5c17c7db7dd409",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S03.JPG",
+   "size": 1229361,
+   "sha256": "e962bf6b39d06a3f838924599f7b18cf7dc05d5260dd84f6e13f1d85307ee9e7",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S04.JPG",
+   "size": 2374616,
+   "sha256": "599c754d8484aab023d883cd0fde2c97604866fad800a4f047cb67d04a5263de",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S05.JPG",
+   "size": 2662583,
+   "sha256": "d2b71064b864678c25a5e6df0eb62d7484b6993c15fc24d253ce062e8866b6e5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S06.JPG",
+   "size": 3256650,
+   "sha256": "f5556e17e731e34fae9c6662881f0627c90f6c85554d100283b3b9b349358ad0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S07.JPG",
+   "size": 3696867,
+   "sha256": "1152fd8ea41a2f2ea9b7d529ee8a2900ec04ba16b0cf4734dd2b0781c4ce7d2b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S08.JPG",
+   "size": 1355415,
+   "sha256": "8078866b48810fa9209fe0ee4543872e8c9939362c04bad753be16180c0b8d84",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S09.JPG",
+   "size": 3043095,
+   "sha256": "9041f114d8507e4c0596e5457609fc1d7527eb7f26e9daf244caf5bb2ecd9536",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S10.JPG",
+   "size": 3043095,
+   "sha256": "9041f114d8507e4c0596e5457609fc1d7527eb7f26e9daf244caf5bb2ecd9536",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S11.JPG",
+   "size": 1393829,
+   "sha256": "a3a2d34d6ea4064dd9c73fb2ff650cd32a79b7c184b6ceb57d1039c80968eae3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S12.JPG",
+   "size": 3441904,
+   "sha256": "48b6da2778f388d44d8f1290419e0edb4f15e892b2729f48958c15d2048eb9e5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S13.JPG",
+   "size": 3632547,
+   "sha256": "52c90eab717e9a31304fd44ac36b63a84ccad84be9589b4b9830f72b57aa0b7f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S14.JPG",
+   "size": 3148982,
+   "sha256": "afe2850c4b40cca66deb659af8e4349b99fd97625105596f2d2f3c51a7648bfd",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S15.JPG",
+   "size": 3483474,
+   "sha256": "776dae8a61318ab45f7aac1218087fce9e5ca6e938ec559ee9c46b602e5ce545",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S16.JPG",
+   "size": 3841537,
+   "sha256": "00e40c2d4ceea791b56f0ce9b739083fd5a3879460ae9fd61840ec632767407f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S17.JPG",
+   "size": 3728649,
+   "sha256": "494853e2a378a960093316d32d7c284f08aca1f6fe0be42e15ac9b63bdf00864",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S18.JPG",
+   "size": 3191226,
+   "sha256": "3dc1a9ae482240f486cd65822ba4afece79eaff9ea1460daced047aa7d9a3f67",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S19.JPG",
+   "size": 1163931,
+   "sha256": "03282af6a9d51afa66e2764164e7c051989919b83f3c0ee371b592af829fc917",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S20.JPG",
+   "size": 2158955,
+   "sha256": "ff994582914c59cf21ba5925e75eb104a49569b4a80d85fdeacb8e7baf20255b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S21.JPG",
+   "size": 3393533,
+   "sha256": "7c040a7bd1f620a69ff7bbdc4f8b89f803e009a0f5f5e717359f883edf582022",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S22.JPG",
+   "size": 1898617,
+   "sha256": "ed6531235ade615d682b8f2f737c85faf11470072960f89c2c8a053e065a6857",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S23.JPG",
+   "size": 2409348,
+   "sha256": "0bec8a21dab043c5ef97603527c0195ac6eef51cc7fbdef941518327ec753cba",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S24.JPG",
+   "size": 3335438,
+   "sha256": "bb98d910d3db782e39024a197d0b4c8b8a93f215b10eef8d79693b9a8696332c",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S25.JPG",
+   "size": 3485036,
+   "sha256": "d1af7a01ff493b620ac620550774adba6e2ace6a5a53849b26a014a4d1c47751",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S26.JPG",
+   "size": 2996955,
+   "sha256": "ffcd1e8c8290007c7dd9fb0e6f0572e4a3a3a34df34d14cbaaa13cddfd5d1fd0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S27.JPG",
+   "size": 3017795,
+   "sha256": "913117f38fd1e9283a69043d8265645de92450626dc9a0368f0e6d8c753693e1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S28.JPG",
+   "size": 2649331,
+   "sha256": "fa322966f0c7ffa4533fda2e683a6af4074efcc75c4b6be8a94eef297307161d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S29.JPG",
+   "size": 3373583,
+   "sha256": "dd869380128231fb62f13d7c144905eaaef5161d456c94deb3a0cec3479e3086",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S30.JPG",
+   "size": 2683526,
+   "sha256": "4d7f48ec98aaa9cbd49eaeda155bc29e145fcbae023ac5377bb02f3541940ab2",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S31.JPG",
+   "size": 2787826,
+   "sha256": "c59d6718b3666df7de30b875a6af1d327f138e212717fb81abd6e52879c3a2f5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S32.JPG",
+   "size": 2600515,
+   "sha256": "20b465f4da5115cfd3859b4e390d76d4de1c0e4a840fe597b081ee2c988d15ce",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S33.JPG",
+   "size": 2467068,
+   "sha256": "8070906574e855ee0bff7a39bbf8f0948b6067d1cfb36a180da1da1a1ba04c22",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S34.JPG",
+   "size": 3956249,
+   "sha256": "83c42a4d416460eb492ec67aec01b1c7b13429469a381f4e945a26ff6ee4025c",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S35.JPG",
+   "size": 1923531,
+   "sha256": "65fcc1bfdc766b3f5634b20a86dd3b2b281a5901df84e9aaa7ebb447c413208c",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S36.JPG",
+   "size": 3648978,
+   "sha256": "5d208d092625b57cd93c125f87bffac121e2229afd30d6382766929eedeb06bc",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S37.JPG",
+   "size": 3645239,
+   "sha256": "a34a0c7a2d33d0256b3fac8aae3b7cb865bbd777cb50e141c099eb8895371202",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S38.JPG",
+   "size": 1887913,
+   "sha256": "9bad2469b350778ca3e0c4d818e36c031be0bd1227b86b6263e3e64cece00d52",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S39.JPG",
+   "size": 1964389,
+   "sha256": "aeefb44819c152cbbea45512c9eab3b0df7ecee53e437c70ef4f52668fa81b02",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S40.JPG",
+   "size": 3948872,
+   "sha256": "ad940238839c2f117563f2a1219c30f0985e9ff9210b295a5d973a106e21afe5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S41.JPG",
+   "size": 4018182,
+   "sha256": "ffaff70d92c49015dead457ee88bca679649b28eb91625957981f1c3f3c5aed4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S42.JPG",
+   "size": 3327065,
+   "sha256": "25154604c4e086fdbfd80b4222af6cb6f6fa4fa5ec00a448eb538a62df6fbc98",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S43.JPG",
+   "size": 1731743,
+   "sha256": "7f98b9722ee7063dac766dc3d7f238fefbd9eeefed3e6d2efb2817ffe3faaf06",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S44.JPG",
+   "size": 4180374,
+   "sha256": "8e8a032092116f5e7dede40868c1f242355fced4a7b73df0e8f0e500e7257780",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S45.JPG",
+   "size": 4055297,
+   "sha256": "8c7527f88f8dfbde64edb6a5b3d9c37438484c8483dc54922a5ac5edf6b65790",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S46.JPG",
+   "size": 1345092,
+   "sha256": "db9e5804f29251b03a9b1a7bba81cf5e005f968729e45a89429f05d8335dfc39",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S47.JPG",
+   "size": 3264440,
+   "sha256": "79460e8af73b265d992dd4fec49e45f7f031b6795eb87dbaa33d4a98da13c969",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S48.JPG",
+   "size": 3068221,
+   "sha256": "7e6b0b463e1a2892288a785a6050af9c37b0870bf7ff6a2223c73b81704c40e4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S49.JPG",
+   "size": 4042551,
+   "sha256": "81df2365c0a4ad0ac623c32c30f1c897ef4f55d416556934e52ce1c966b4ecba",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T0S50.JPG",
+   "size": 2065664,
+   "sha256": "1ee780e76c31d0cc601929ae4b819570bb9ec9a4a868efc693a93a0569c69dd1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S01.JPG",
+   "size": 2005722,
+   "sha256": "193ef6f1ba32191a4260c66d6856d572653e083b2c8fc00e3c417ddbcf0ca588",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S02.JPG",
+   "size": 1684996,
+   "sha256": "b63fdd60424f5a369212c27d0ff8967ebb95b9e41d451d3d0c3aac1db5b63fc0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S03.JPG",
+   "size": 4187617,
+   "sha256": "530fdf1016a94d9c5b2c81a4658671c12dedad83e7976cdac4d29d8557fa76b1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S04.JPG",
+   "size": 2728993,
+   "sha256": "6cf8570b5cdd958b9696658fe83deb6aa0b565b3110da5daf1fa29112f735947",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S05.JPG",
+   "size": 3368573,
+   "sha256": "5883615984bd80f4d41f3fb9e0895e6bc26a0e9dbcccea48eca94da416a684e8",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S06.JPG",
+   "size": 3525049,
+   "sha256": "6b161a2653b1cded6c007a844808082d487f5f2b22ecbce1dd6814488336ccb0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S07.JPG",
+   "size": 4008638,
+   "sha256": "cb1035fa158c8b26dee6302b78158a663731c2ae7d62714fafac9db5170ef4c1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S08.JPG",
+   "size": 3672989,
+   "sha256": "725f036a450d32c7db899c1f9e001bf6a3046799a500075e0271af2339e15834",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S09.JPG",
+   "size": 3526378,
+   "sha256": "84447ae1bee63b81cdefbc43ed104c780009808762c6311360193b6fe7b172b0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S10.JPG",
+   "size": 4055166,
+   "sha256": "69071dea37836a5d00324e72f054907b69ae5ad0478046b43569590f09ed60e0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S11.JPG",
+   "size": 4046524,
+   "sha256": "71e78b05cba79ac851c5cbb852012695d67bd103162a0875fcc24341389236f1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S12.JPG",
+   "size": 3428337,
+   "sha256": "8fca78e0736c8c2481f3fd84acef2aa3f2097f26033fded31b5fd3af62940489",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S13.JPG",
+   "size": 3112225,
+   "sha256": "bf546c738a024734f1329fc480f3a7e25abbf70be633314f4bdea4e6ace6e134",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S14.JPG",
+   "size": 3675362,
+   "sha256": "f85d61ed00862cb34f204c9a28f7bb0f379718235539ebd382154ff5500488b1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S15.JPG",
+   "size": 2292465,
+   "sha256": "932cb2820a248e9def48bc4a6fc5aacbdf85c09a320d0e49802177ac9bad7303",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S16.JPG",
+   "size": 3743535,
+   "sha256": "d7fe36a1830d342abf0314d14dec30e51161b17cfba17c2484f0c9c14091050f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S17.JPG",
+   "size": 3186382,
+   "sha256": "c2919901768585966ed03dab9edc7efd8ce4d91fb00e89493ce4913baecbc6a9",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S18.JPG",
+   "size": 2480538,
+   "sha256": "b3d3d8722fa1626a774084a2b3ea8f965a9708c86c9be091e923e89118be9e4d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S19.JPG",
+   "size": 3089558,
+   "sha256": "bea369a6883201f6b2363a1d82525b6f254775f9772e4ed3319732fbafd77d33",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S20.JPG",
+   "size": 3017804,
+   "sha256": "bf71bdd4c269ecd43dd6c95c3266155562d868cbafd0061c4cb7d0240aefe156",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S21.JPG",
+   "size": 3362436,
+   "sha256": "f9806ea1dbe2b808a4ba6918847737e4436545196e668f533b1da9cb9ac1f52d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S22.JPG",
+   "size": 3242211,
+   "sha256": "d2e127d3fece94aac2eb2bcf51c84f696bc83c7bddcb63558f972f5904adf9a5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S23.JPG",
+   "size": 3500265,
+   "sha256": "b06fec4a02f7777e97bde1e63fb710ed49b8a73024bbd42731bda379f768cae3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S24.JPG",
+   "size": 3087534,
+   "sha256": "688ea3bf034982fafc8dfd56caf57b4581c20e6dbc09b1d6e132335ea5c7affd",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S25.JPG",
+   "size": 3697117,
+   "sha256": "5d3c4e22484693e368fce4e2b6250757bd40fef8893065f7742125a43e8b3186",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S26.JPG",
+   "size": 2997865,
+   "sha256": "ff735d906ab45761ba698ad1db877f2b2e8fb959c5e6cdbecba98cd3cbca8952",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S27.JPG",
+   "size": 3582907,
+   "sha256": "83bf028d0e01107ced9a06edcaf0d0f8bf9653d65eb49f6cc12b42836a851ff5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S28.JPG",
+   "size": 3450353,
+   "sha256": "fda4d10f06b2a63db62256cad1fbc90f297cc6514cf886245b1eab6c1ea93b8d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S29.JPG",
+   "size": 3033259,
+   "sha256": "8326b701b684b70a2207822ef5cf3107e2b67ba27abcd28080faf2949ef950ac",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S30.JPG",
+   "size": 3823767,
+   "sha256": "87d7ffcf4f0cc8ffd3072e9c608be78888b73de46cab1f8a9640237cd8c26de2",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S31.JPG",
+   "size": 2744768,
+   "sha256": "978c15e6e8aa71910e77c2a262b3fbc13d6ac2ad88df29aa5121ccb5e4f6c92b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S32.JPG",
+   "size": 3644068,
+   "sha256": "60b35a2f3ff7283400b0506e3400344cbc4d2ae39c187a36acb1b898a452d5f7",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S33.JPG",
+   "size": 4337219,
+   "sha256": "3b4fb214a7e881cc875a73ceca9ad843d889f1fab10c0d4dfa6b021f7318221a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S34.JPG",
+   "size": 1994481,
+   "sha256": "eaa5a63c72e3684baaaa4dccd14fc9af81633be14b9eb3f2a58c2de6678b41be",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S35.JPG",
+   "size": 1995742,
+   "sha256": "8123e500c785f33b4d832aed48a1215e4482a15b3f10589226cdd99b86dfcac1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S36.JPG",
+   "size": 2314376,
+   "sha256": "c00e8eef7451dbd1bdbe4aa1011360c40b5317496225af58a264d522031c042d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S37.JPG",
+   "size": 3467688,
+   "sha256": "563e7f841f77b479ab5e7519a8df40725fb0b3f9cc3fd48cf9730dfb139fcbde",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S38.JPG",
+   "size": 2657847,
+   "sha256": "9fb90b547a835f6cbf5f5b179cc78341807197d1f2bbfa2c4fb7602bcd9adac2",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S39.JPG",
+   "size": 3221636,
+   "sha256": "6ce53257d8dd0ebf1ad90f215d6b3e86f1e6fe17c933c1c02788decbd3ba7f1f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S40.JPG",
+   "size": 4449650,
+   "sha256": "54a5e679b81c1130536040de4f209756a426113ab783436d8140903dbacf6c12",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S41.JPG",
+   "size": 4405221,
+   "sha256": "947d378012c5be4820dd9d7f37ee1ba9ddfeca803e7a0250695d656f2349c9eb",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S42.JPG",
+   "size": 3902685,
+   "sha256": "eb4958851e0f980e1c9e166b456a3d37403e900e0c5171bf49235cc056759dd4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S43.JPG",
+   "size": 4086328,
+   "sha256": "bb8fe355ca60fd930c0a5e8a2fcdc4a017b86dde5b349164ffe6be1579073ebd",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S44.JPG",
+   "size": 1802864,
+   "sha256": "05acaf010d39499a544aafca39fa8c7ebbf3d7fb49eac53ac9f97c14210e4eee",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S45.JPG",
+   "size": 3096334,
+   "sha256": "17dc89458fcdecc2137aa92c325d612f952b91fb7d8f53c325cbbd2b06f2c7ec",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S46.JPG",
+   "size": 3669295,
+   "sha256": "4c4ff53884bb2ae4da19e2defadad7370f082dfdabead7ead49df8cac7569d79",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S47.JPG",
+   "size": 4220911,
+   "sha256": "b7eb0120cf1028af722d3fa8ef0b54da4e3861597eff29a5bc57962a189c8966",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S48.JPG",
+   "size": 3394708,
+   "sha256": "6849d1a6b33a27a3b2f27949ebb6d5e8c3765f7e28072c47e9d868cece8ba8f7",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S49.JPG",
+   "size": 3825331,
+   "sha256": "96b2dbab95b60e88baaae2dfe004e1f6fda39daab39da5ab7b66b7a3ce500c17",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T1S50.JPG",
+   "size": 3012545,
+   "sha256": "6c0965c19532bf404f3283e39e69325034a1ccba91a91b0451be5c12aae17ddc",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S01.JPG",
+   "size": 4510785,
+   "sha256": "beb828f1ecdf4ab6b18ea569109af4a5ea97a0e08b23bfcd992792bb9d5a0ffa",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S02.JPG",
+   "size": 2202372,
+   "sha256": "60c8299832c85951934c3e73b146d3e3c097fee0b9ca337204611f4932e8022a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S03.JPG",
+   "size": 4344468,
+   "sha256": "244e7d3f154ae82e380092fb53420fd7577ebc93086cac2cd484c9efeb107bb2",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S04.JPG",
+   "size": 4843116,
+   "sha256": "132fb9f04713e16ec1449c28314cd3b366f9fed6bfaac4bc9460a0dcc320541f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S05.JPG",
+   "size": 3686649,
+   "sha256": "10bb22d7f85ec9be0cdf0e2c396394cada097485f6fe2b9e3e09ecafed86d5be",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S06.JPG",
+   "size": 3867973,
+   "sha256": "c13fecc0e97a1cbb0a499c1a120d2ce59db22f0457fb0b485887f6247938d1cf",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S07.JPG",
+   "size": 4214245,
+   "sha256": "20335e0f53285f66a537d9b7589ad6d8887d2c4bbc02319a18b170b09bc1fe65",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S08.JPG",
+   "size": 1885530,
+   "sha256": "90693c155126a3298466eaa26606285e37f72eaaeca6b9966c87cd97572f9ce7",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S09.JPG",
+   "size": 4071914,
+   "sha256": "2cfc3fc1028985e9b76d531b2420d9220d6d5ce74a028b153e1bc05164cb96d1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S10.JPG",
+   "size": 4071718,
+   "sha256": "9030120bc2280559f1abbe74780d0c69b1f856893203ba47edddb37c5221ce07",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S11.JPG",
+   "size": 3771375,
+   "sha256": "33a9d1afea404554227fa20fc72f03db8a76c201359b5608d5b36586a5b63e72",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S12.JPG",
+   "size": 3987762,
+   "sha256": "a78e49c19cd2e50c4854ded6515f2c484455ed8b3a9325bd7abb7b00a731e60d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S13.JPG",
+   "size": 4661296,
+   "sha256": "7e7e2f2714a807a7a0c188d5938842da565182d86de55a77529e099e9edea513",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S14.JPG",
+   "size": 4102828,
+   "sha256": "4f351193797832fca2b7e7f5186de6948e5982722517f0cd496552190e7a9245",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S15.JPG",
+   "size": 4378216,
+   "sha256": "2fc2a20af8e53a031a06659aac80a72352c13922a1d66de517593c1b1b6138e4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S16.JPG",
+   "size": 3729982,
+   "sha256": "b26326ebe85be39480d7c82646471aad6692bbdecebfde7cf0a2b18bd648cbbc",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S17.JPG",
+   "size": 3212284,
+   "sha256": "a310456d6ff65ff11c05a90260703da00fa4de9962025c1f0ee22cdfe9e3a37a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S18.JPG",
+   "size": 4241085,
+   "sha256": "220420a8a29e9807bfb0071603ff74e568e1a9de2e93d83bb7d551a6baaa974b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S19.JPG",
+   "size": 3990152,
+   "sha256": "bb1faa2c225808b03b23d3a5b68ff0359dad67e10380080f9170a03806a53067",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S20.JPG",
+   "size": 4195659,
+   "sha256": "2cc8851757b81c9e5ab7242eb9d4f559bbbd214fa0ca4973247b4dd2f6e0fc8a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S21.JPG",
+   "size": 4020051,
+   "sha256": "0bbe5003f904bc79a9029cd48574c2b77db375ddd9f954087deeca0b7cb9e7a4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S22.JPG",
+   "size": 4114970,
+   "sha256": "d473ffb08196b8fa09e5e845f2d10c6701177f6afc9871b5f0bfeac4ee64320a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S23.JPG",
+   "size": 4073059,
+   "sha256": "36ad05f7f894c51f8e72249a1349740760a8a985869bf994b8fa400385e0acd4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S24.JPG",
+   "size": 4108974,
+   "sha256": "d4157fe4aa70b36320e1c7e08b12201f18586950931aba7e62b7e5371d8ae12f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S25.JPG",
+   "size": 4266511,
+   "sha256": "6cb90da5b2bbebf7b24d7ce63de5c7254c139f2b2ba3db9276ae4f4b8c9d59cf",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S26.JPG",
+   "size": 3606691,
+   "sha256": "60b783f745468b43a6aa7a7f2e75c08929e0114cb14d3edaca5fec5260ae3ddc",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S27.JPG",
+   "size": 3460196,
+   "sha256": "0f47cc37e51cc07b9bf0d58202c8f72f88d453d223fcf4b751f890e45aa7590e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S28.JPG",
+   "size": 3624327,
+   "sha256": "a6cfdbc04985c31794ead29d6daae37d25aebe6c1e024f44220cc6c111566b0d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S29.JPG",
+   "size": 3984175,
+   "sha256": "436ae1697a7221638e83957fa5da6091989d3f6e49faa12b7bd88367658099ba",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S30.JPG",
+   "size": 3767699,
+   "sha256": "00932fdb30c5706a82142b86c4b55451257dfea39c584d193307e492aca4ca26",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S31.JPG",
+   "size": 4709969,
+   "sha256": "6e88693e2d725965c019d0d03f31dbdf01c5d3afcd5be0d0c1bee3c9c5583a2a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S32.JPG",
+   "size": 4628371,
+   "sha256": "2a0f1a7137dc182ad39ed5b0b48c2ac45cdc110685e59450ffe5376cee1cc9c2",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S33.JPG",
+   "size": 2883278,
+   "sha256": "b73f661c7c190cc3ce83c15112be0293672a8ede688c24e937273ee168f2bf74",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S34.JPG",
+   "size": 4514115,
+   "sha256": "cb4522958f54518a43a83584325f1a4c06391406ec9eed7faa4c5e280bd9f0c3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S35.JPG",
+   "size": 4248202,
+   "sha256": "ca25890cd06bcd44ce2bfdd33d7d2de93403bbd53b4c7902ce2c515f5431dcd8",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S36.JPG",
+   "size": 4031439,
+   "sha256": "b5aaec701fcf58b7f57cea48d7c485b3aae6e36b94750254116424ec8535423a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S37.JPG",
+   "size": 3539397,
+   "sha256": "5e0e552a1207ae3be818e7c69f79703e26e292f906abe86226262d08b7faf7f5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S38.JPG",
+   "size": 4186970,
+   "sha256": "94d39ca24f85a92bd0f713bd23e4da4e365de90bd87a93f12a2cc4f671e94d81",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S39.JPG",
+   "size": 3885666,
+   "sha256": "35b53b83b769bbe92997882319c7de8e228b3511393e9e90e07e0d1013a44a6f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S40.JPG",
+   "size": 4504665,
+   "sha256": "9c0384f9d3825074a741e8781fe2cfdf649704e18377e27401d6cb26bc573ccc",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S41.JPG",
+   "size": 4948262,
+   "sha256": "381fb20a58f118cf7ff2da08affa781cad9cd6cac2465f28cbf7b647f1a60b15",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S42.JPG",
+   "size": 4045082,
+   "sha256": "a2ea64a79cf18069ebd4d6628a1603e3b5adc9c511dc1b292760648bee25901d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S43.JPG",
+   "size": 3215126,
+   "sha256": "d4c56692acc7cbd297b3b6ddc99e126cbcb588cf619755f030fd84370c5fc453",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S44.JPG",
+   "size": 4072863,
+   "sha256": "9e6c973527e5ab0117cb9786cf68c2161eca48fe3da6322ea24eaa059dd1a67f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S45.JPG",
+   "size": 2536329,
+   "sha256": "e4bd17e2701d43399f8b91f5e838c4f399e2b0913c9a3e01f2b79dc358b934d5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S46.JPG",
+   "size": 4340428,
+   "sha256": "7d3697421f313dfa41030571b419fb3a115bf0490f8547298be47045c54150fd",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S47.JPG",
+   "size": 4327818,
+   "sha256": "ab1a58bf3614b44501293fa380936355587fe22f6579c01cac486ceba730f2a6",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S48.JPG",
+   "size": 3914872,
+   "sha256": "c85a1d317e8c9e790e831b76d7143edf9c7f969d137226a095e5026e59598a58",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S49.JPG",
+   "size": 3621063,
+   "sha256": "94b268e42352e312d454c3e97da805f387668bcff563ef270482e7bfc84e7b7f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T2S50.JPG",
+   "size": 2801102,
+   "sha256": "234f9235abfa0d55274bce8451c1c34cfc1e2cb007ea0d1098230f4112a0a804",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S01.JPG",
+   "size": 4164218,
+   "sha256": "dadd9f0f00e0fbeface39a8e66c0f7157f8136b8ba55991cf39ef2b6db1c0f7e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S02.JPG",
+   "size": 3645209,
+   "sha256": "f6e7e1212631608accc53e0213689f18039c3b596d2d5e6a6651ab8343d7cef4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S03.JPG",
+   "size": 3682497,
+   "sha256": "463d3bdc22eb5841e48f66ee8fd4323da807659dc4283828273b24f4eb084299",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S04.JPG",
+   "size": 4077434,
+   "sha256": "6c1033bb6384bd3806ba5bc6614af07ea3f16ad78e39e7e50f31c666f9bdc4c9",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S05.JPG",
+   "size": 3582568,
+   "sha256": "d4e19b286acc1f5e9a47ce5e1c34c90ae5b592093850b163160e972ac3a4b63c",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S06.JPG",
+   "size": 4173470,
+   "sha256": "15f2fef3b35ee92164b155b812b1ac2db21f9b925165d05df7484480e94153dd",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S07.JPG",
+   "size": 3650597,
+   "sha256": "8065554317c0f1cd3ea176c7ce6ca7deb959ab6cec89a2a77c96113caede9981",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S08.JPG",
+   "size": 4134137,
+   "sha256": "d54836260c4b0d3fee8d79e6181f85bca375528006d3ea8078fd607b86605536",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S09.JPG",
+   "size": 4462569,
+   "sha256": "309946eacb8c2b903446ed9ab3cf325e8c1fb6c3df6e1b79a66f1f163e841314",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S10.JPG",
+   "size": 4211577,
+   "sha256": "4b00fd14838bf1c8f0da977c57ed412ec3d33e9c7173825fcdc723a86f661a18",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S11.JPG",
+   "size": 4168329,
+   "sha256": "9c43ebdeda8070028676d01c0c6cf4cbe25401baf1ccddfebf0a2ab17583bc63",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S12.JPG",
+   "size": 3694162,
+   "sha256": "751e44c752e570fe948a66e82170d66b024c553f16f10b96c45fa0f783ffbf4a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S13.JPG",
+   "size": 3603941,
+   "sha256": "e6c7260056bab97a1cd2ca18239d5a9b3b4383cba968ba69f659f226332b3424",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S14.JPG",
+   "size": 3844159,
+   "sha256": "ff74961d444d54ae22a4f40d18f82683a82b7285a674732948df4a771bd010fa",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S15.JPG",
+   "size": 2986583,
+   "sha256": "f6932e54dfd6d7b2028cf01c7084aa9efc646452d3fe4f0ef198a910da85bbfb",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S16.JPG",
+   "size": 3200973,
+   "sha256": "0d65379fc10670f2a5330c34dc3e1d8ffb703643b9e6cc7111d5ce07cc88345e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S17.JPG",
+   "size": 2708596,
+   "sha256": "6ead32ad0081037df8b98594701938a91f9c4f67d887d6d3d72a01ea7c1e586b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S18.JPG",
+   "size": 3835549,
+   "sha256": "bb61807603cdaae1c489694b4f043238199e8104d6132a844ea87b9c63e85513",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S19.JPG",
+   "size": 3967552,
+   "sha256": "78d4da2d2ba310f5f3f8665657c37f9563d2aa6f87efae10cf62d4399bfdeb97",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S20.JPG",
+   "size": 3622033,
+   "sha256": "f3eb5a11cb22dbe661e386a38a32833f131eb6422ffbab87ed2c4e7f0fa9b9db",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S21.JPG",
+   "size": 4029749,
+   "sha256": "22b37bdf29b034861227b60c395150b09be0820e2bedebbcccba9979eedde2f4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S22.JPG",
+   "size": 1967464,
+   "sha256": "09661ae13c5ffe0bed768e17e3316881286d712354dbb85d08d51ac3bb142c26",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S23.JPG",
+   "size": 3581103,
+   "sha256": "5ce459f3de26219b3e1447d2bb2c69e5200e1874f3eb50ed460f6d15bc9cf44e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S24.JPG",
+   "size": 2348263,
+   "sha256": "3bb451e84513221b3ad01dc71fcf9debdbd4c1eea22f67d8ec790247d645fd8b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S25.JPG",
+   "size": 3584106,
+   "sha256": "54c7c9a58ae011146b8623fc0e17ac20e13345c0a1b0e5d30768b27f155aaeb4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S26.JPG",
+   "size": 3409213,
+   "sha256": "588f717640e72d5d3ec801ab58acc0ae654b3dece2bd6beffbc114bad61122a9",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S27.JPG",
+   "size": 3021757,
+   "sha256": "6d3152d605c8dbd17f2e2fbd7a9de2135e56ce183e646ca5af31a6deb543f102",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S28.JPG",
+   "size": 4130103,
+   "sha256": "434502646b33630fb4a7f54e083cedc871626b94b1b7be2652be3e189b4b1980",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S29.JPG",
+   "size": 4547233,
+   "sha256": "2c52a0e233d811933e8641ae603fd83a60e0ce9acc7228c1fd12402c11542dc3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S30.JPG",
+   "size": 3890948,
+   "sha256": "2932f01135776745b85aff85ce14d177002ed86dbeb14b872c14b85b8897e47d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S31.JPG",
+   "size": 3437774,
+   "sha256": "1bda8eb4af597bf2e16f0b86ebd762e27ea5273a5d753c73e5a27f9e1c320b4d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S32.JPG",
+   "size": 3647873,
+   "sha256": "933e52a36afb4c192fc73042888650b002a1e05e8efcc8e105dad57457588b96",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S33.JPG",
+   "size": 3967955,
+   "sha256": "584108108ad16ee8d289118802ee407039a1ee5b99bcd6c29da071c6367be73e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S34.JPG",
+   "size": 4164257,
+   "sha256": "041c5f8b0f1ba9f927099cdaa709dbc01eee56b22856c0ac4b616704a527b0d3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S35.JPG",
+   "size": 1999312,
+   "sha256": "8f469ca96d12dca1749988f2e969c9e4dfaee152831c3c048d8d89baf687f251",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S36.JPG",
+   "size": 3494699,
+   "sha256": "a25d956fbf522d32724c44d324354a0d3fbcd4b8b5e0f0a1fb17ee56c056dbed",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S37.JPG",
+   "size": 3371657,
+   "sha256": "b2d58982c8e57a8981bf57f47da37dab1d6f3fbbd17388081394227177b21d57",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S38.JPG",
+   "size": 2767117,
+   "sha256": "d3cad71bda793f5ec820a633fad077346cc20c1d2f3a682bac5ca1a01079dc9f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S39.JPG",
+   "size": 2771532,
+   "sha256": "26fe015edfe6124860f2219067eddf24f6ef2b95ff4297a52e833389397f347a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S40.JPG",
+   "size": 3059927,
+   "sha256": "d3c5bc859283c4e50222c3552d6587185c9d22c1f0576da1a307f835ffd60499",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S41.JPG",
+   "size": 3635874,
+   "sha256": "6b54a0930149f97bec3360a2279f8c7920dd188093c2979f81d1a9f38ab9f211",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S42.JPG",
+   "size": 2817926,
+   "sha256": "6ab482b16e31003e44e175e04839638e94be8b3004b6b6b4a23285adf7f8fe33",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S43.JPG",
+   "size": 3789802,
+   "sha256": "54d06b145d308a2c83d06d7bd8969a6db3917544df594ae4fac7dcab06af0260",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S44.JPG",
+   "size": 4001088,
+   "sha256": "bea488b3e3c4351c73a940ea315aa1c7417f0958fe47fb4cd40911d9db2c97b6",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S45.JPG",
+   "size": 4279327,
+   "sha256": "b49279c1590509678b96d1d611f7335c9b2625c8edea53478df4162bd77b3bc6",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S46.JPG",
+   "size": 3962505,
+   "sha256": "ed400f3c8a340f5ec1d400c34d42c8696d50fcc0020fe687f17f2219c59532c7",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S47.JPG",
+   "size": 3940489,
+   "sha256": "8e9e0515cffeae6273124b322c014183f65c3e956881d35910838d187f226223",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S48.JPG",
+   "size": 3860754,
+   "sha256": "a48814d3fc322e34da1258631951739dff82f8ebe4cfb8c090e75ed02fc940bb",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S49.JPG",
+   "size": 3934744,
+   "sha256": "0d6a48355e844cbf165980d7b6c8119495f69fe85535579127065a2014ca5abd",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T3S50.JPG",
+   "size": 2639238,
+   "sha256": "bdb7418c417cb5501477420d79dd4731ae7dcf1e8d2c6c2357efd3298061a07b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S01.JPG",
+   "size": 3475868,
+   "sha256": "d1abc0f74e27c1cafcefbe466095d20652e889cdf8cd56260801d98a545bde42",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S02.JPG",
+   "size": 2277118,
+   "sha256": "39d11ae4137554675c6d691d611396e11ca609d1bfa983eee74b8a00d45fcc75",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S03.JPG",
+   "size": 1949744,
+   "sha256": "6104570d00deda3341f0d397357edf1944fe38247d9c69d028146ad2be82157f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S04.JPG",
+   "size": 3522714,
+   "sha256": "13adc383edc15f14d12426b622390e10ffd48468e938bbd3b217590b06c896ac",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S05.JPG",
+   "size": 1811881,
+   "sha256": "6844996dc488d822b9f28a1a3e6bd8b78b3e3311f5351ff62e9419d272be1ae2",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S06.JPG",
+   "size": 4031658,
+   "sha256": "10fd2a66f3ba5eb08453e5abc52a80c51bc8a63517947b12c51dae903405a6e0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S07.JPG",
+   "size": 4032729,
+   "sha256": "d042bd0fefee35cd722bed4cb4be44886c811212d911e4dc6ddd44caaae54c89",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S08.JPG",
+   "size": 3741217,
+   "sha256": "a8f41319b080c34837c2fa5a3fe1145297dbe997f54fb5caa103aa0b27298891",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S09.JPG",
+   "size": 3750838,
+   "sha256": "224c714d8609a861574f503ec65a8cbf188c0f9e83c3cbe20cd951436fdc37af",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S10.JPG",
+   "size": 4178394,
+   "sha256": "4618c6bf75730b09836ef7cb10460f1fcca16c39320500da0e7bcdd6a4d876e5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S11.JPG",
+   "size": 2655810,
+   "sha256": "eb934a9a9738013600998b4e4fdeaf1632de775c7f172c56abaafecb578900f7",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S12.JPG",
+   "size": 2814374,
+   "sha256": "e281dbef6bc171a2c78169ead272a6fedcc19fea978a7e939e6ced575d643592",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S13.JPG",
+   "size": 3581491,
+   "sha256": "ecbd75f3caf037d3ccdc1d7a6841f3cf606830e870ed09167f634dd8e2fdab17",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S14.JPG",
+   "size": 2451940,
+   "sha256": "7d2a7e1105cd51e8a50c3b032a5946309ac55ba60f3a3759c1a74b2e560ec007",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S15.JPG",
+   "size": 4226902,
+   "sha256": "a7b945917b0301a7fbf50436b2b757de4b5e50427fb66c69d48eee4d0ced9d63",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S16.JPG",
+   "size": 3669073,
+   "sha256": "8e9a12c5446cd94c32fc7cb9289fc58252772a520120bf8e6e187869c2aa702f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S17.JPG",
+   "size": 3470403,
+   "sha256": "b17e024751333c5e2df40e1cb366eca4ae13258870447ba61609b635e77c85b1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S18.JPG",
+   "size": 3781358,
+   "sha256": "d502e8b07f5d444c6479fce59489d3578cf5606cf3ee66146384db775f178724",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S19.JPG",
+   "size": 3729665,
+   "sha256": "66f9784cedb5c312a367db1563a2be1e2a039d81d491831611e2676aa0f4e582",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S20.JPG",
+   "size": 3282447,
+   "sha256": "3af4ed5aa3ff870f7b67cce1903033f076e25a859caba551ab0e7ae3ae273f0b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S21.JPG",
+   "size": 1400425,
+   "sha256": "6686a199885a3a123a4e88bb8f772fc0868eeab29bae0f3808f662359dbf24a8",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S22.JPG",
+   "size": 3262562,
+   "sha256": "16839871bbda88e52e3e1f1d7fe57a1df77b3656a650729470572fa8e72286c1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S23.JPG",
+   "size": 3022481,
+   "sha256": "3fff024daffe545cc1e690d2c585b40475dc8d40057cb38959598327c8dcc597",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S24.JPG",
+   "size": 3475212,
+   "sha256": "5e49f77fc047909e188102d08a493bc4a4d16172cf75dfd05ec59e3df2587a3e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S25.JPG",
+   "size": 2979461,
+   "sha256": "98d069fe21dc7b936dffdb3d71626e9433f9fec13cf0ce69e7ee9280cfcf556f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S26.JPG",
+   "size": 2966572,
+   "sha256": "2b7275af48d329d04f3987a03b7e9f21167fd3c2057772e55576a9df4d85b94b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S27.JPG",
+   "size": 2816820,
+   "sha256": "2e91fc0704141009f3dfe17378932b78aca004969cf6d1a3fa88dfc1b5307564",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S28.JPG",
+   "size": 2714428,
+   "sha256": "b3d36b979fc161c37f28e73ede8b5cec4c06e42fb659c8715e92d6d4be4dc39e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S29.JPG",
+   "size": 3382954,
+   "sha256": "259b5871a74e07f8a6b7f1cc9bc62a90ea2608df1a038ca7b64b05e66194915a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S30.JPG",
+   "size": 3219584,
+   "sha256": "d68b24cf90c3ad59c4239900969eb4fbd35d5176d450a9383f664429e48f27ac",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S31.JPG",
+   "size": 2868742,
+   "sha256": "71b4f43580bb70f0be4c5162aac2a0d02a0f33e89f1401c3009d45860636df9a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S32.JPG",
+   "size": 1542161,
+   "sha256": "71f39e67773dd7bc05ed8abd68908b968f033caf4df309bf73ff7a7f8d9829b4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S33.JPG",
+   "size": 3110696,
+   "sha256": "64b3f78a0366cb099cb5c3315c580a1595bed83ab9177ad77776c7f3c4f0d8d3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S34.JPG",
+   "size": 3373951,
+   "sha256": "bc7944a98d55d6c6a6a89fb98d0d4e9f2a89657e4c3cc6b53cb0991bc06faf58",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S35.JPG",
+   "size": 3613340,
+   "sha256": "fe4564f0e3b686d0d23d3f62c90422af08e00a87af2db33362163e779532fbc5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S36.JPG",
+   "size": 2880786,
+   "sha256": "0137afd9fe0b04d85d11c266043c54aa3bec6be022b2aa8455031e37c33ee20a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S37.JPG",
+   "size": 3075105,
+   "sha256": "7a0c1162e353fc012be3cb6a9c7a1853e2c0017c60412bea12d720598947d84c",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S38.JPG",
+   "size": 3835762,
+   "sha256": "6e386ea7389f0e7fd41d8add892adec1137266cd0d40229ee01c5a522c81ef3a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S39.JPG",
+   "size": 3094073,
+   "sha256": "cf00b91e4806eaaba2338d7b4f71e3fb79b3d3a46852c5fe8d652ae652d3a7a5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S40.JPG",
+   "size": 3196409,
+   "sha256": "dab01c0af322001e52b9779b2112e86983a366cb6c0c54599c65db78d3653eee",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S41.JPG",
+   "size": 3019078,
+   "sha256": "acb4bfb209b755bd607a6d8f2fd1bd8032fa27eac76dfcce0f79473dc2038aba",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S42.JPG",
+   "size": 2720450,
+   "sha256": "8452b51dbb98803d785be9695e65c60cb02c5f9e2d3421c19e91e39477ab23b4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S43.JPG",
+   "size": 3502354,
+   "sha256": "570bbcc654ff471f96fee1336c152b53a4dbf8139a8e19795981112fb7bdf06a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S44.JPG",
+   "size": 3255404,
+   "sha256": "2ebc94d2e41e1374ef7d189b28ac4790eda9675724d99e9125457af9d5e2bf79",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S45.JPG",
+   "size": 3573564,
+   "sha256": "ffedd816ccd83771fa21c38c4675aed83410f78f77c0c1ef403f28af2b618ab5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S46.JPG",
+   "size": 2139535,
+   "sha256": "cd038872bbb955a184e5061f507f19deb67be6ce7f69500d684e734d08431608",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S47.JPG",
+   "size": 3246355,
+   "sha256": "e83c63100834a5e4a22b98c0287b5a252f3af5767e0751861b6188cf0f574b99",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S48.JPG",
+   "size": 3051012,
+   "sha256": "153e38add9ee2b28af47c22f95488543a8be701e71b00e123c6df73c1e376603",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S49.JPG",
+   "size": 3054577,
+   "sha256": "97ae5e168a5326e812d16d3fc78057beb75ef9331e822e7f492dd0adb5fbaf39",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T5S50.JPG",
+   "size": 3555558,
+   "sha256": "2a6420552a048eec5e744d05de8a2a0e4fe57199ea7d91ffb7ca11650bac4e34",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S01.JPG",
+   "size": 2866803,
+   "sha256": "510d6b1306970b8862491e15a0e8a16e6a31f8083f4315563ae559741882a4ff",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S02.JPG",
+   "size": 3224395,
+   "sha256": "205848c4b7080765d67557e324dec2e42c9ecba6fd6ac2888f54a7a1e6e9ae71",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S03.JPG",
+   "size": 3800809,
+   "sha256": "443aad1eb2d5a72c3b423b025cbcbf02a9107c77e8a69b465d96da87d53e8f92",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S04.JPG",
+   "size": 3455894,
+   "sha256": "e9936dccdc4ce0c9c44c4337b5220c94114f2f5996a1709faeca76a980f0b730",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S05.JPG",
+   "size": 3073102,
+   "sha256": "0e1ecfb9b59ede0df86c9473da6e194ed1c7dcaa03aff3ba4db43010d97a3edc",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S06.JPG",
+   "size": 3243455,
+   "sha256": "9e4dce4bbcd2a5393bc4053828b3bc2812d026e339fff43413ede26f7e3a493f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S07.JPG",
+   "size": 3268200,
+   "sha256": "f446745891587bc793e4650f52534f7d277b17ea4011dc3b59c1c11e79ef3247",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S08.JPG",
+   "size": 3296399,
+   "sha256": "2d6207130326e7aabe12b78cf48659a0675bba5dd32eea6d20ac384c3be79cae",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S09.JPG",
+   "size": 3071310,
+   "sha256": "09162c3f9f796d2477673c5ac4212ebac58d9aa97a57347a7cb35289810d6a28",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S10.JPG",
+   "size": 3276140,
+   "sha256": "c39032998f765074df87856f080be8bfaf8e5d86f34e6fbef4f1c97a2599afb1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S11.JPG",
+   "size": 3017617,
+   "sha256": "06e0a6eceaa971f7acea06f3b0ed774a7b87a0d36356b1f1fc9df3979e6c42b6",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S12.JPG",
+   "size": 2919372,
+   "sha256": "d89c29ac104f290888ed612d696ec16ee50b3e94fdcafadc1dd2543fe871ea9e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S13.JPG",
+   "size": 3789124,
+   "sha256": "a0c4839195dc802beeee0a7b9d5871a3881027c08e8ca53d92b9b0b95123a922",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S14.JPG",
+   "size": 3238536,
+   "sha256": "d93f257b0f76be3c051c1d69f06a63e30ec80d194e229ffaf2f9daf2ab9f9d94",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S15.JPG",
+   "size": 3697714,
+   "sha256": "f07b26f84db76a8885150f858ad4cb2cac812eb1c3bb7bbf1db95273b1cb81da",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S16.JPG",
+   "size": 4019008,
+   "sha256": "85382dd7b25e38c849ca8799a6ef090d2325c9ee23cd91ca6e0562d680171828",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S17.JPG",
+   "size": 3494289,
+   "sha256": "eac8bcf6063c3aa975470e568da37278e685f43975d0038b254ccd0c32e88865",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S18.JPG",
+   "size": 3461040,
+   "sha256": "86a387522929d94466da60bcc02da1ad0a4331756c63cb0512fd9e853a313ab9",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S19.JPG",
+   "size": 2536539,
+   "sha256": "d648cbceada2ebaed2ee7c68207578433988ba891a16eb2b0c0682b5bed61a40",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S20.JPG",
+   "size": 3088531,
+   "sha256": "82397a40f2a11788ac84614346ad5f4ab8f23313587c45761b6b64a6e5afa7b0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S21.JPG",
+   "size": 3314735,
+   "sha256": "80313774bcd8daec7047146ea9353f93b70474daaea2a98388f833658b9479d0",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S22.JPG",
+   "size": 3659574,
+   "sha256": "30c04ca1bf2765fa97e60f76d20e20e70da6d04a6b41bb7096cefc45f95e4335",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S23.JPG",
+   "size": 3393556,
+   "sha256": "4653656e55374ce2be7446166fac1ad716b406ed41af54fc2289cb5864f7cfe4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S24.JPG",
+   "size": 3260398,
+   "sha256": "3143882edc4f86b44497f8c7d3c7e9eb489457357d0e419945687b222d895c36",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S25.JPG",
+   "size": 3122736,
+   "sha256": "bfe39c5309fb09f00a22ad6ec832d526071408060bfb2cbf83a5371c8deee3de",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S26.JPG",
+   "size": 3391265,
+   "sha256": "a09573101a0276fb9f7c97fe0591fd2e4c1925d535e733b4d9fd60e294641acb",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S27.JPG",
+   "size": 3447626,
+   "sha256": "3af5ae305d6f1c7654f0f8866f84cb1f605aea7bdd12de15a9248812b433b4ed",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S28.JPG",
+   "size": 3264831,
+   "sha256": "be10844ae996a84de287ee486ebfd4d18b7a5a8a31dfbbb0236e67415fcf5877",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S29.JPG",
+   "size": 3809082,
+   "sha256": "67108f0d9dbfb07341f7b480760299d74d1a08c3427dfb97c38bab160aa1e471",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S30.JPG",
+   "size": 3036801,
+   "sha256": "b20020fb0afb53d678e20686f0b581b266b243c8169bc90c022a5371b6c6720b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S31.JPG",
+   "size": 3017303,
+   "sha256": "d351c162edbc97649dbfa92a791b0e95bb0448e1ce173a0d26f72406277f4b3e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S32.JPG",
+   "size": 3063109,
+   "sha256": "570fbfd89992963b8810ad0c79f6f08795014a93534be3b2926e3e461374a78f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S33.JPG",
+   "size": 2970292,
+   "sha256": "8dd79d1c710e191ca2d9710a68a8b74c399afad447dc2330b57455dab489430f",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S34.JPG",
+   "size": 3319187,
+   "sha256": "6754b99c1d525f2778c75c1bf52cec58e9ed84c962c52caa82f14ca03ca0bdf7",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S35.JPG",
+   "size": 3289356,
+   "sha256": "3197eaf57e508411d48f408693e95d48bf177225278aaa411a2b36ef8bca7816",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S36.JPG",
+   "size": 3213521,
+   "sha256": "1fd0f0b7dff32480bcc3ac50a063d4a3de513a41b056cec2cc3ccf16ecd280db",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S37.JPG",
+   "size": 2502595,
+   "sha256": "d8fe1064568568ce8b2df380f268cc6e088bc43b29c22cb95a182fcef670e0a3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S38.JPG",
+   "size": 2317276,
+   "sha256": "89703cbfde2acad8a198b8216017c155275778b6f1e2c2bec5cc89c70ecae154",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S39.JPG",
+   "size": 3094425,
+   "sha256": "9f2a965f8804d861c764f4273f213cb90d7a0f6639f190ccd3777f73d85662d4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S40.JPG",
+   "size": 3058552,
+   "sha256": "4c843aae5b7f248feecdb0fba76b57f9c5d093eb50eba5516f315bea2b2dd625",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S41.JPG",
+   "size": 3793342,
+   "sha256": "ac5b77ca4098abb16ac6b339c952bac44327e1c669a7505851ddde620ca39587",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S42.JPG",
+   "size": 3332664,
+   "sha256": "8901ea46de2622d78dff2aabac56306bba26fea596ea3aa7780912fcc7f391df",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S43.JPG",
+   "size": 2963402,
+   "sha256": "656cf6e4f45007bcaf0c70903d05167a0481424a5272d8a361dfe41cee45b954",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S44.JPG",
+   "size": 2896462,
+   "sha256": "29c427aa87bfc0a77548e88e2394a2004f889914047066d2bf60e1c033bd031b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S45.JPG",
+   "size": 3132303,
+   "sha256": "d89ed0be5cf4947a7b6970eef413b0820f4199b5d01fbe79dd006c9ed4440bb9",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S46.JPG",
+   "size": 2936438,
+   "sha256": "fdcc72dd29def62d64963d8e09508c304e60eb69a93aba7af1b7c5b455c7b87a",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S47.JPG",
+   "size": 2845490,
+   "sha256": "8a7c2bc2e2e41cede83e57e6193629b234aa17a07aec9a2474dbdb1f3075e3fb",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S48.JPG",
+   "size": 3431420,
+   "sha256": "8fd2db91d02cac4cad7821f8b5cac4b1cf02c2cf6cf8e5a15741af7b9e44de82",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S49.JPG",
+   "size": 3246482,
+   "sha256": "8f7a75df203d075be3fa1d8d5058ff7542fbc5281db8b2611d58d79f2fccffa4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T7S50.JPG",
+   "size": 3658178,
+   "sha256": "beb790317ae057402535f8e07d2d024a05901318e02e52eaea4e3e9836d5c525",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S01.JPG",
+   "size": 1423504,
+   "sha256": "7293713d2b7e2416cc5720687a5479fa42ca791f7bfcdb0c5192ed382f6ce48b",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S02.JPG",
+   "size": 1272257,
+   "sha256": "cd7dca69b8b7590970169cc0f3bd29d9e36b0928ee82dde836939791d80579d1",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S03.JPG",
+   "size": 1217649,
+   "sha256": "a30c9dfac65ac87aa955a771da98888e754b6f2525170ba7af3b0dd1bde57d0c",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S04.JPG",
+   "size": 2265525,
+   "sha256": "5ef3f75e9933e6e5078aa7aa345d94bebc529e063633ef40ab72f5f952e0e586",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S05.JPG",
+   "size": 928583,
+   "sha256": "8ffa7b2b0fce92fc83952b6f1b28c616d5893d660a721966beb9599fcbd24477",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S06.JPG",
+   "size": 2221244,
+   "sha256": "8c54c6f2bf1df2ad706749ff943f651eedf865f56c038dc4a53060128ec7baab",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S07.JPG",
+   "size": 3316375,
+   "sha256": "330dd766d15d0bcfd489296fb5ea251988d513d3e711dd8d7d9a1d7189222dae",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S08.JPG",
+   "size": 2090225,
+   "sha256": "8d55fcd556da77b25eca67f2fcced26808fe5dc2975fad46cb29a71845d375b8",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S09.JPG",
+   "size": 1813773,
+   "sha256": "c22da2c45167b8770ab3f3393644ad840298f834827825cd3915dc4b271a1141",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S10.JPG",
+   "size": 2750421,
+   "sha256": "f0cf46ad4f8fd20ccb8eb1343d6b6059cd2e18d43205adcf027246f0952226fb",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S11.JPG",
+   "size": 3925179,
+   "sha256": "813f32f4919fa5c61e89531a3a5f957aeb3cff577a36a2a28db418e44f961d67",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S12.JPG",
+   "size": 2378032,
+   "sha256": "1fc891899c4114809eb51b0982da1df64bcda169f2598e18ce1df825f50cb662",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S13.JPG",
+   "size": 1539957,
+   "sha256": "ea7bcacf7cd7dbf42508912decc48966553defbbe9ad119355e20661c25a73dd",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S14.JPG",
+   "size": 3135179,
+   "sha256": "85a92ec8fe108865e1fb7449b0f43f385b8c23cb62ef40213396c7c8c15948e5",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S15.JPG",
+   "size": 3583669,
+   "sha256": "74a0d544f256945071faba2106c45a62bbfb8f597fb14187b9d76ee27784eb10",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S16.JPG",
+   "size": 3100900,
+   "sha256": "6b6d54998e951fc4744b20c32d626cadcb7c8402179d06b6d59f898f46c1bf2e",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S17.JPG",
+   "size": 1435703,
+   "sha256": "3c617764fdf4e46ee82a5044155e94745d2e3f8ace10df244f9e29bb03e30aeb",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S18.JPG",
+   "size": 3481780,
+   "sha256": "d2f1fe6943d1ef3b475ae5e80f2faab9d980dde09c9839fbced7f69e80991529",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S19.JPG",
+   "size": 3339584,
+   "sha256": "541f04d676d6cc39292d860cf6a09583743028849698fccbcbb8303462a29b36",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S20.JPG",
+   "size": 3324978,
+   "sha256": "bbd18cbb630083f5de3ecc61079fc4ae1e2af4fb8ae4372731023bcdf16221c4",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S21.JPG",
+   "size": 3722421,
+   "sha256": "79e172bcea927190613590f2eac2bd6b30d467adfccc3c06f74d3b3ee2346bfc",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S22.JPG",
+   "size": 3515002,
+   "sha256": "30dc64be8af773755faa774a08fea9e3900c89fc2945ccc9722da06f9b6c1f26",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S23.JPG",
+   "size": 1415220,
+   "sha256": "785ec3195ee53cca1bad2e0c229db4268574a3f674424eda63463fb6c4824d7c",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S24.JPG",
+   "size": 2233055,
+   "sha256": "ec9f046c5a894c44d5e60c4faa3c5a7d60c021dd018ec1c93a8bed05c7eb2acb",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S25.JPG",
+   "size": 3231493,
+   "sha256": "4c25e08afbcf7962738d0a8780ffb85550bc7c7ed3c1f32a1157c98760d5c00d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S26.JPG",
+   "size": 1337002,
+   "sha256": "13f1fb32f8750d909319356265ea2606416a19cdcf0816a37a265362395708cd",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S27.JPG",
+   "size": 3085109,
+   "sha256": "a171ba80f209c2ee61ba03a08153abcd0fc3f4b2541bdf140b956d54036f3833",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S28.JPG",
+   "size": 1254445,
+   "sha256": "83d8ad7f9682b74980c70abea3c96d6d372e572869e0e3e17bdba61326858c47",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S29.JPG",
+   "size": 3101829,
+   "sha256": "9a3be981efd5b0185909067208919c3af148ca962304fc3e22ab1c084f20e0c3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S30.JPG",
+   "size": 3310943,
+   "sha256": "b9b34c9561939c2d282aabfb16bc36e39d787bf05af0e9ba1d0fa266c3e281f9",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S31.JPG",
+   "size": 3036288,
+   "sha256": "3429f83ab5bc2024f14d81cef8a71fbac0db91a6fa24a9a53008611e34fccabf",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S32.JPG",
+   "size": 2084777,
+   "sha256": "0d8995c72f7f132c05cc8008f73bb21d8b8cfb3c52c8625a9cd2f176b8aa5b39",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S33.JPG",
+   "size": 3448815,
+   "sha256": "a9d49d655d61e9ec1a3a610a4220ef00006ebb5f550d1fee2b8860bde340e510",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S34.JPG",
+   "size": 1338213,
+   "sha256": "15c5d286c95d19d206239f7b20e06b0ff233d9b3ea5d64995f233b42075d2a25",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S35.JPG",
+   "size": 3190875,
+   "sha256": "e40b0a596ec17c4dd6cbc7b2b5d4df36363e969d77e5d19a92aa11dc08f12738",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S36.JPG",
+   "size": 2944696,
+   "sha256": "05b2779851a42822ed670578469426c9ab19f7578f4a78486088b6ff4dbada04",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S37.JPG",
+   "size": 3532003,
+   "sha256": "05e74b86d3a72d3fd1320a535c47fc18ba29afd74a5598604b387a82f5ee49ef",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S38.JPG",
+   "size": 3002004,
+   "sha256": "146c2cb597463b0601e7155bf9c105920612a7253ded37a29514ce1c0f620677",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S39.JPG",
+   "size": 1657211,
+   "sha256": "d783a2bccffd2c633e7fe2ac805f42b514b069f2935e198cf69e561d2cf469fc",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S40.JPG",
+   "size": 3982652,
+   "sha256": "48eaefad61bb8f06adc592016de455cabd4873ae730fc533f43e8bdd391c84c3",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S41.JPG",
+   "size": 3794959,
+   "sha256": "364078efdf5d38e9f7bcec33fc3672749e1ff12e42f2e957ed760ddb76fc5c17",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S42.JPG",
+   "size": 3317230,
+   "sha256": "ff682895b17148667615b324ffa3e181a6f11de860c756bd8138566f399378e9",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S43.JPG",
+   "size": 2571998,
+   "sha256": "7d040ddc8912f2c365185f360da6a67f991f1dafcec6a9ea1758e60d5b38b3ed",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S44.JPG",
+   "size": 2335204,
+   "sha256": "11794ec5fd4139ddc68fd594397f34f8106cd58d37f3b6d3632053d5d06fb611",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S45.JPG",
+   "size": 3397701,
+   "sha256": "2e2d83cc2cfeec13cb83fcc39be257881e7eb0c8d06b865f626855db5296fb3c",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S46.JPG",
+   "size": 3494533,
+   "sha256": "9730fcf3a31bb6ccf65bd359d703349d0a309ec362b0d6f5d148687778b313e8",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S47.JPG",
+   "size": 3055057,
+   "sha256": "288ef1778235fafcdd266352dafe8f8526f63e003169fff873b15cb6f9fe715d",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S48.JPG",
+   "size": 1232766,
+   "sha256": "f616098b99688f59268f2d1f1f7f58bd7fc3d682f3f142fa25834635156ca047",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S49.JPG",
+   "size": 3014588,
+   "sha256": "112bb378dd52530cc2ca9caed993b56d653fa0123d389b91e9147143ea2ca8e9",
+   "kind": "image/jpeg"
+  },
+  {
+   "name": "T9S50.JPG",
+   "size": 2812086,
+   "sha256": "acf92afb96eebc27288db9650e29b1649974bec3bb2b024e9e7ee5bb30a064ee",
+   "kind": "image/jpeg"
+  }
+ ],
+ "csv_schemas": {
+  "EfficientNetB0_Image_Features.csv": {
+   "rows": 350,
+   "cols": 1282,
+   "header_first20": [
+    "Sample_ID",
+    "Feature_1",
+    "Feature_2",
+    "Feature_3",
+    "Feature_4",
+    "Feature_5",
+    "Feature_6",
+    "Feature_7",
+    "Feature_8",
+    "Feature_9",
+    "Feature_10",
+    "Feature_11",
+    "Feature_12",
+    "Feature_13",
+    "Feature_14",
+    "Feature_15",
+    "Feature_16",
+    "Feature_17",
+    "Feature_18",
+    "Feature_19"
+   ],
+   "header_last10": [
+    "Feature_1272",
+    "Feature_1273",
+    "Feature_1274",
+    "Feature_1275",
+    "Feature_1276",
+    "Feature_1277",
+    "Feature_1278",
+    "Feature_1279",
+    "Feature_1280",
+    "Target"
+   ],
+   "header_all_if_le60": null,
+   "missing_total": 0,
+   "missing_by_col_nonzero": {},
+   "numeric_cols_first20": 1281,
+   "label_like_distinct": {
+    "Sample_ID": [
+     "T0S01",
+     "T0S02",
+     "T0S03",
+     "T0S04",
+     "T0S05",
+     "T0S06",
+     "T0S07",
+     "T0S08",
+     "T0S09",
+     "T0S10",
+     "T0S11",
+     "T0S12",
+     "T0S13",
+     "T0S14",
+     "T0S15",
+     "T0S16",
+     "T0S17",
+     "T0S18",
+     "T0S19",
+     "T0S20",
+     "T0S21",
+     "T0S22",
+     "T0S23",
+     "T0S24",
+     "T0S25",
+     "T0S26",
+     "T0S27",
+     "T0S28",
+     "T0S29",
+     "T0S30",
+     "T0S31",
+     "T0S32",
+     "T0S33",
+     "T0S34",
+     "T0S35",
+     "T0S36",
+     "T0S37",
+     "T0S38",
+     "T0S39",
+     "T0S40",
+     "T0S41",
+     "T0S42",
+     "T0S43",
+     "T0S44",
+     "T0S45",
+     "T0S46",
+     "T0S47",
+     "T0S48",
+     "T0S49",
+     "T0S50",
+     "T1S01",
+     "T1S02",
+     "T1S03",
+     "T1S04",
+     "T1S05",
+     "T1S06",
+     "T1S07",
+     "T1S08",
+     "T1S09",
+     "T1S10"
+    ],
+    "Target": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "5",
+     "7",
+     "9"
+    ]
+   },
+   "first_row_sample": [
+    "T0S01",
+    "-0.14907418191432953",
+    "-0.047829657793045044",
+    "-0.024969590827822685",
+    "-0.09015671163797379",
+    "-0.026123255491256714",
+    "0.19706317782402039",
+    "-0.19188323616981506"
+   ],
+   "last_row_sample": [
+    "T9S50",
+    "-0.15253256261348724",
+    "-0.07319096475839615",
+    "0.025790421292185783",
+    "-0.1320374608039856",
+    "-0.05676940083503723",
+    "0.21160830557346344",
+    "-0.19523511826992035"
+   ]
+  },
+  "FTIR_Data.csv": {
+   "rows": 350,
+   "cols": 2525,
+   "header_first20": [
+    "Sample ID",
+    "399.47297",
+    "400.89966",
+    "402.32635",
+    "403.75304",
+    "405.17973",
+    "406.60642",
+    "408.03311",
+    "409.4598",
+    "410.88649",
+    "412.31318",
+    "413.73987",
+    "415.16656",
+    "416.59324",
+    "418.01993",
+    "419.44662",
+    "420.87331",
+    "422.3",
+    "423.72669",
+    "425.15338"
+   ],
+   "header_last10": [
+    "3986.16961",
+    "3987.5963",
+    "3989.02299",
+    "3990.44968",
+    "3991.87637",
+    "3993.30306",
+    "3994.72975",
+    "3996.15644",
+    "Target",
+    ""
+   ],
+   "header_all_if_le60": null,
+   "missing_total": 350,
+   "missing_by_col_nonzero": {
+    "": 350
+   },
+   "numeric_cols_first20": 2522,
+   "label_like_distinct": {
+    "Target": [
+     "0%",
+     "1%",
+     "2%",
+     "3%",
+     "5%",
+     "7%",
+     "9%"
+    ],
+    "": [
+     ""
+    ]
+   },
+   "first_row_sample": [
+    "T0S01",
+    "1.037914908",
+    "1.036230498",
+    "1.036401428",
+    "1.03703908",
+    "1.035914493",
+    "1.033689496",
+    "1.029640745"
+   ],
+   "last_row_sample": [
+    "T9S50",
+    "1.032483158",
+    "1.028789475",
+    "1.024334589",
+    "1.026936225",
+    "1.022356055",
+    "1.019821396",
+    "1.020671292"
+   ]
+  },
+  "Hunter_Lab_colorimeter.csv": {
+   "rows": 350,
+   "cols": 48,
+   "header_first20": [
+    "Sample_ID",
+    "L*",
+    "a*",
+    "b*",
+    "360",
+    "370",
+    "380",
+    "390",
+    "400",
+    "410",
+    "420",
+    "430",
+    "440",
+    "450",
+    "460",
+    "470",
+    "480",
+    "490",
+    "500",
+    "510"
+   ],
+   "header_last10": [
+    "700",
+    "710",
+    "720",
+    "730",
+    "740",
+    "750",
+    "760",
+    "770",
+    "780",
+    "Target"
+   ],
+   "header_all_if_le60": [
+    "Sample_ID",
+    "L*",
+    "a*",
+    "b*",
+    "360",
+    "370",
+    "380",
+    "390",
+    "400",
+    "410",
+    "420",
+    "430",
+    "440",
+    "450",
+    "460",
+    "470",
+    "480",
+    "490",
+    "500",
+    "510",
+    "520",
+    "530",
+    "540",
+    "550",
+    "560",
+    "570",
+    "580",
+    "590",
+    "600",
+    "610",
+    "620",
+    "630",
+    "640",
+    "650",
+    "660",
+    "670",
+    "680",
+    "690",
+    "700",
+    "710",
+    "720",
+    "730",
+    "740",
+    "750",
+    "760",
+    "770",
+    "780",
+    "Target"
+   ],
+   "missing_total": 0,
+   "missing_by_col_nonzero": {},
+   "numeric_cols_first20": 46,
+   "label_like_distinct": {
+    "Sample_ID": [
+     "T0S01",
+     "T0S02",
+     "T0S03",
+     "T0S04",
+     "T0S05",
+     "T0S06",
+     "T0S07",
+     "T0S08",
+     "T0S09",
+     "T0S10",
+     "T0S11",
+     "T0S12",
+     "T0S13",
+     "T0S14",
+     "T0S15",
+     "T0S16",
+     "T0S17",
+     "T0S18",
+     "T0S19",
+     "T0S20",
+     "T0S21",
+     "T0S22",
+     "T0S23",
+     "T0S24",
+     "T0S25",
+     "T0S26",
+     "T0S27",
+     "T0S28",
+     "T0S29",
+     "T0S30",
+     "T0S31",
+     "T0S32",
+     "T0S33",
+     "T0S34",
+     "T0S35",
+     "T0S36",
+     "T0S37",
+     "T0S38",
+     "T0S39",
+     "T0S40",
+     "T0S41",
+     "T0S42",
+     "T0S43",
+     "T0S44",
+     "T0S45",
+     "T0S46",
+     "T0S47",
+     "T0S48",
+     "T0S49",
+     "T0S50",
+     "T1S01",
+     "T1S02",
+     "T1S03",
+     "T1S04",
+     "T1S05",
+     "T1S06",
+     "T1S07",
+     "T1S08",
+     "T1S09",
+     "T1S10"
+    ],
+    "Target": [
+     "0%",
+     "1%",
+     "2%",
+     "3%",
+     "5%",
+     "7%",
+     "9%"
+    ]
+   },
+   "first_row_sample": [
+    "T0S01",
+    "63.47",
+    "23.05",
+    "45.54",
+    "8.9",
+    "8.91",
+    "8.73",
+    "9.07"
+   ],
+   "last_row_sample": [
+    "T9S50",
+    "66.38",
+    "20.92",
+    "49.14",
+    "9.29",
+    "9.22",
+    "8.98",
+    "9.1"
+   ]
+  }
+ },
+ "jpg_count": 350,
+ "jpg_dims": {
+  "(3862, 3829)": 1,
+  "(3779, 3846)": 1,
+  "(3934, 3877)": 1,
+  "(3837, 3770)": 1,
+  "(3713, 3741)": 1,
+  "(3830, 3860)": 1,
+  "(3922, 4000)": 1,
+  "(3985, 3953)": 1,
+  "(3861, 3876)": 2,
+  "(3836, 3891)": 1,
+  "(3609, 3650)": 1,
+  "(3876, 3861)": 1,
+  "(3831, 3861)": 1,
+  "(3932, 3953)": 1,
+  "(3883, 3728)": 1,
+  "(3993, 3953)": 1,
+  "(3977, 3783)": 1,
+  "(3956, 3877)": 1,
+  "(3957, 3876)": 1,
+  "(4000, 4000)": 2,
+  "(3816, 3816)": 3,
+  "(3883, 3846)": 2,
+  "(3901, 3938)": 1,
+  "(3900, 3900)": 1,
+  "(4001, 3969)": 1,
+  "(3762, 3725)": 1,
+  "(3849, 3815)": 1,
+  "(4155, 4000)": 1,
+  "(3985, 3938)": 2,
+  "(3918, 3907)": 1,
+  "(3847, 3846)": 1,
+  "(4031, 3907)": 1,
+  "(3900, 3869)": 1,
+  "(3865, 3907)": 1,
+  "(3833, 3831)": 1,
+  "(3837, 3862)": 1,
+  "(3926, 3877)": 1,
+  "(3829, 3862)": 1,
+  "(3831, 3860)": 2,
+  "(3964, 3907)": 1,
+  "(3985, 4000)": 1,
+  "(3946, 4000)": 1,
+  "(3970, 3922)": 2,
+  "(3938, 4000)": 1,
+  "(3885, 3831)": 1,
+  "(3855, 3829)": 1,
+  "(3636, 3636)": 1,
+  "(3670, 3644)": 1,
+  "(3748, 3785)": 2,
+  "(3922, 3922)": 2,
+  "(3801, 3846)": 1,
+  "(3706, 3681)": 1,
+  "(3715, 3708)": 1,
+  "(3711, 3738)": 1,
+  "(3831, 3807)": 1,
+  "(3735, 3755)": 1,
+  "(3742, 3711)": 1,
+  "(3656, 3621)": 1,
+  "(3652, 3606)": 1,
+  "(3680, 3650)": 1,
+  "(3667, 3716)": 1,
+  "(3638, 3666)": 1,
+  "(3815, 3815)": 1,
+  "(3720, 3770)": 1,
+  "(3849, 3814)": 1,
+  "(3791, 3741)": 1,
+  "(3653, 3711)": 1,
+  "(3518, 3518)": 1,
+  "(3717, 3705)": 1,
+  "(3869, 3845)": 1,
+  "(3851, 3891)": 1,
+  "(4016, 3938)": 1,
+  "(3708, 3695)": 1,
+  "(3986, 3938)": 2,
+  "(3704, 3725)": 1,
+  "(3762, 3800)": 1,
+  "(3891, 3861)": 1,
+  "(3816, 3860)": 1,
+  "(3750, 3770)": 1,
+  "(3753, 3752)": 1,
+  "(4024, 3907)": 1,
+  "(3912, 3876)": 1,
+  "(3717, 3800)": 1,
+  "(3830, 3808)": 1,
+  "(3862, 3846)": 2,
+  "(3868, 3846)": 2,
+  "(3726, 3725)": 1,
+  "(3885, 3953)": 1,
+  "(3856, 3895)": 1,
+  "(3786, 3861)": 1,
+  "(3909, 3938)": 1,
+  "(3696, 3740)": 1,
+  "(3647, 3638)": 1,
+  "(3630, 3630)": 1,
+  "(3848, 3831)": 1,
+  "(3725, 3691)": 1,
+  "(3691, 3770)": 1,
+  "(3917, 3938)": 1,
+  "(3682, 3636)": 1,
+  "(3794, 3770)": 1,
+  "(3925, 3907)": 1,
+  "(3853, 3846)": 2,
+  "(3889, 3822)": 1,
+  "(3828, 3800)": 1,
+  "(3846, 3846)": 1,
+  "(3809, 3816)": 1,
+  "(3907, 3907)": 4,
+  "(3815, 3800)": 1,
+  "(3680, 3680)": 1,
+  "(3842, 3907)": 1,
+  "(3817, 3755)": 1,
+  "(3793, 3770)": 2,
+  "(3848, 3816)": 1,
+  "(3963, 3923)": 1,
+  "(3851, 3876)": 1,
+  "(3816, 3861)": 1,
+  "(3955, 3938)": 1,
+  "(3943, 3845)": 1,
+  "(3620, 3666)": 1,
+  "(3566, 3595)": 1,
+  "(3691, 3724)": 1,
+  "(3546, 3577)": 1,
+  "(3969, 3891)": 1,
+  "(3806, 3877)": 1,
+  "(3833, 3816)": 1,
+  "(3863, 3938)": 1,
+  "(3753, 3801)": 1,
+  "(3854, 3846)": 1,
+  "(3795, 3831)": 1,
+  "(3606, 3606)": 1,
+  "(3823, 3846)": 1,
+  "(3977, 3969)": 1,
+  "(3679, 3697)": 1,
+  "(3834, 3907)": 1,
+  "(3788, 3831)": 1,
+  "(3876, 3876)": 1,
+  "(3938, 3938)": 1,
+  "(3878, 3831)": 1,
+  "(3969, 3922)": 1,
+  "(3695, 3740)": 1,
+  "(3986, 3907)": 1,
+  "(3740, 3740)": 1,
+  "(3666, 3596)": 1,
+  "(3594, 3677)": 1,
+  "(3680, 3662)": 1,
+  "(3884, 3845)": 1,
+  "(3792, 3784)": 1,
+  "(3985, 3876)": 1,
+  "(3794, 3794)": 1,
+  "(3846, 3784)": 1,
+  "(3995, 3860)": 1,
+  "(3942, 3877)": 1,
+  "(3910, 3907)": 1,
+  "(3755, 3785)": 1,
+  "(3718, 3716)": 1,
+  "(3599, 3599)": 1,
+  "(3698, 3666)": 1,
+  "(3721, 3709)": 1,
+  "(3770, 3737)": 1,
+  "(3859, 3891)": 1,
+  "(3633, 3592)": 1,
+  "(3629, 3674)": 1,
+  "(3808, 3808)": 1,
+  "(3949, 3892)": 1,
+  "(3830, 3784)": 1,
+  "(3660, 3636)": 1,
+  "(3891, 3846)": 1,
+  "(3861, 3752)": 1,
+  "(3754, 3726)": 1,
+  "(3570, 3591)": 1,
+  "(3850, 3799)": 1,
+  "(3861, 3798)": 1,
+  "(3953, 3984)": 1,
+  "(3785, 3736)": 1,
+  "(3907, 3877)": 2,
+  "(3724, 3681)": 1,
+  "(3815, 3784)": 1,
+  "(3757, 3710)": 1,
+  "(3749, 3710)": 1,
+  "(3666, 3695)": 1,
+  "(3966, 3845)": 1,
+  "(3978, 3923)": 1,
+  "(4062, 3907)": 1,
+  "(3885, 3829)": 1,
+  "(3987, 3860)": 1,
+  "(3943, 3860)": 2,
+  "(3956, 3876)": 1,
+  "(3566, 3548)": 1,
+  "(3923, 3800)": 1,
+  "(3755, 3725)": 1,
+  "(3673, 3650)": 1,
+  "(3722, 3663)": 1,
+  "(3737, 3696)": 1,
+  "(3780, 3732)": 1,
+  "(3809, 3846)": 1,
+  "(3870, 3830)": 1,
+  "(3748, 3725)": 1,
+  "(3706, 3642)": 1,
+  "(3722, 3755)": 1,
+  "(3926, 3892)": 1,
+  "(4023, 3984)": 1,
+  "(3770, 3770)": 1,
+  "(3756, 3711)": 1,
+  "(3814, 3785)": 1,
+  "(3830, 3770)": 1,
+  "(3770, 3785)": 1,
+  "(3704, 3635)": 1,
+  "(3892, 3726)": 1,
+  "(3538, 3531)": 1,
+  "(3681, 3648)": 1,
+  "(3901, 3770)": 1,
+  "(3711, 3666)": 1,
+  "(3734, 3724)": 1,
+  "(3739, 3705)": 1,
+  "(3857, 3800)": 1,
+  "(3813, 3741)": 1,
+  "(3781, 3693)": 1,
+  "(3733, 3785)": 1,
+  "(3829, 3784)": 1,
+  "(3803, 3755)": 1,
+  "(3726, 3621)": 1,
+  "(3689, 3606)": 1,
+  "(3919, 3876)": 1,
+  "(3617, 3617)": 1,
+  "(3544, 3539)": 1,
+  "(3670, 3643)": 1,
+  "(3669, 3667)": 1,
+  "(3801, 3845)": 1,
+  "(3852, 3876)": 1,
+  "(3684, 3666)": 1,
+  "(3688, 3752)": 1,
+  "(3781, 3767)": 1,
+  "(3655, 3627)": 1,
+  "(3845, 3860)": 1,
+  "(3357, 3323)": 1,
+  "(3533, 3516)": 1,
+  "(3979, 3891)": 1,
+  "(3564, 3666)": 1,
+  "(3622, 3666)": 1,
+  "(3635, 3547)": 1,
+  "(3730, 3762)": 1,
+  "(3552, 3550)": 1,
+  "(3814, 3736)": 1,
+  "(3854, 3845)": 1,
+  "(3790, 3631)": 1,
+  "(3693, 3674)": 1,
+  "(3709, 3740)": 1,
+  "(3868, 3815)": 1,
+  "(3968, 3984)": 1,
+  "(4000, 3922)": 1,
+  "(3751, 3695)": 1,
+  "(3723, 3660)": 1,
+  "(3770, 3724)": 1,
+  "(3833, 3829)": 1,
+  "(3729, 3756)": 1,
+  "(3831, 3755)": 1,
+  "(3807, 3771)": 1,
+  "(3876, 3770)": 1,
+  "(3805, 3739)": 1,
+  "(4024, 3891)": 1,
+  "(3758, 3756)": 1,
+  "(3747, 3692)": 1,
+  "(3680, 3645)": 1,
+  "(3602, 3575)": 1,
+  "(3595, 3576)": 1,
+  "(3564, 3541)": 1,
+  "(3841, 3816)": 1,
+  "(3703, 3712)": 1,
+  "(3725, 3725)": 1,
+  "(3659, 3591)": 1,
+  "(3872, 3877)": 1,
+  "(3771, 3771)": 1,
+  "(3715, 3696)": 1,
+  "(3562, 3562)": 1,
+  "(3648, 3606)": 1,
+  "(3541, 3541)": 1,
+  "(3470, 3511)": 1,
+  "(3632, 3681)": 1,
+  "(3651, 3651)": 1,
+  "(3779, 3770)": 1,
+  "(3803, 3803)": 1,
+  "(3816, 3779)": 1,
+  "(3753, 3699)": 1,
+  "(3787, 3779)": 1,
+  "(3689, 3689)": 1,
+  "(3701, 3680)": 1,
+  "(3687, 3596)": 1,
+  "(3857, 3787)": 1,
+  "(3879, 3763)": 1,
+  "(3768, 3724)": 1,
+  "(3956, 3850)": 1,
+  "(3720, 3638)": 1,
+  "(3940, 3850)": 1,
+  "(3966, 3825)": 1,
+  "(3928, 3928)": 1,
+  "(3853, 3802)": 1,
+  "(3685, 3641)": 1,
+  "(3844, 3811)": 1,
+  "(3722, 3701)": 1,
+  "(3781, 3750)": 1,
+  "(3792, 3764)": 1,
+  "(3681, 3615)": 1,
+  "(3889, 3826)": 1,
+  "(3857, 3842)": 1,
+  "(3748, 3694)": 1,
+  "(3788, 3764)": 1,
+  "(3681, 3627)": 1,
+  "(3784, 3771)": 1,
+  "(3649, 3642)": 1,
+  "(3693, 3679)": 1,
+  "(3768, 3711)": 1,
+  "(3720, 3720)": 1,
+  "(3934, 3944)": 1,
+  "(3905, 3865)": 1,
+  "(3852, 3811)": 1,
+  "(3815, 3795)": 1,
+  "(3839, 3755)": 1,
+  "(3833, 3811)": 1,
+  "(3843, 3834)": 1,
+  "(4032, 4000)": 1,
+  "(3864, 3850)": 1,
+  "(3775, 3716)": 1,
+  "(3652, 3610)": 1,
+  "(3811, 3788)": 1,
+  "(3733, 3660)": 1,
+  "(3727, 3694)": 1,
+  "(3664, 3652)": 1,
+  "(3941, 3885)": 1,
+  "(3772, 3734)": 1,
+  "(3624, 3593)": 1
+ },
+ "jpg_prefixes": {
+  "T0": 50,
+  "T1": 50,
+  "T2": 50,
+  "T3": 50,
+  "T5": 50,
+  "T7": 50,
+  "T9": 50
+ },
+ "readme_text": "README: Multimodal Turmeric Adulteration Dataset Overview This dataset provides a multimodal representation for detecting and quantifying turmeric adulteration using imaging, ATR-FTIR spectroscopy, and  color  measurements ( HunterLab ). It supports research in food authentication, chemometrics, and machine learning. Dataset Contents Image_Data / : Raw images organized by adulteration levels  EfficientNetB0_Image_Features.csv : 1280-dimensional image features  FTIR_Data.csv : ATR-FTIR spectral data  Hunter_Lab_colorimeter.csv :  Color  measurements (CIE L*a*b* and spectral reflectance)   Sample Details Adulteration levels:  0%, 1%, 2%, 3%, 5%, 7%, 9% (w/w)   Samples per class:  50   Total samples:  350   Sample ID format:  T0S01 T: Turmeric  0: Adulteration level  S01: Sample number  Data Format All CSV files include: Sample_ID   Features (image / spectral /  color )  Target (adulteration level) Applications Adulteration detection (classification)  Adulteration level prediction (regression)  Multimodal data fusion "
+}

@@ -1,0 +1,104 @@
+method: 
+size top: 69749157
+contributors: [{'profile_id': '646afb97-3cb6-3584-9749-d85f83b74f70', 'first_name': 'Chaminda', 'last_name': 'Bandara'}, {'institution': {'name': 'University of Peradeniya'}, 'contribution': '', 'first_name': 'Kasun', 'last_name': 'Prabhath'}, {'institution': {'name': 'University of Peradeniya'}, 'contribution': '', 'first_name': 'Vijitha', 'last_name': 'Herath'}, {'institution': {'name': 'University of Peradeniya'}, 'contribution': '', 'first_name': 'Roshan', 'last_name': 'Godaliyadda'}, {'institution': {'name': 'University of Peradeniya'}, 'contribution': '', 'first_name': 'Sahan', 'last_name': 'Dissanayake'}]
+
+BY EXT Counter({'.jpg': 1236, '.exe': 32})
+
+BY TYPE Counter({'image/jpeg': 1236, 'application/x-msdownload': 32})
+
+BY NAME top 100
+124 MSI_0.jpg 3844513
+124 MSI_1.jpg 4955629
+124 MSI_5.jpg 6553029
+124 MSI_7.jpg 10235542
+124 MSI_8.jpg 8473477
+124 MSI_9.jpg 5698329
+123 MSI_2.jpg 5042562
+123 MSI_3.jpg 6834354
+123 MSI_4.jpg 5806637
+123 MSI_6.jpg 9863869
+32 Acquisition_v141.exe 2441216
+
+unique sha: 1108
+unique sha duplicates: 31
+folders: 124 [('c1f42ad1-77ed-43aa-8f9a-5401164d1e88', 11), ('51827dbe-d778-461b-a1cf-9f679ead031c', 11), ('c89040cf-29f6-4a40-9586-521d398edba2', 11), ('ffc8594a-6241-4666-9675-e4f23970c525', 11), ('622827d3-5389-46ef-bcd1-496828f68079', 11), ('bc37239b-6d94-41e9-8657-cd9d2476fc7a', 11), ('3cfadcca-f9ab-427d-b610-4d1fc9bfddf4', 11), ('70e1d549-2be3-45be-986e-40bffc60799a', 11), ('d128836f-16bb-432e-b473-0395d3c493e5', 11), ('938aa140-9fd2-492a-8db2-1f3c97125bf0', 11)]
+
+unique filenames: 11
+
+first file keys dict_keys(['filename', 'id', 'folder_id', 'content_details', 'metrics', 'size', 'status'])
+
+NON-EXE samples
+MSI_0.jpg 30856 b2695714-9608-4947-bace-282e46de45cb ab8911cf-bc70-4e5a-be09-bba3f40a03e5 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/ab8911cf-bc70-4e5a-be09-bba3f40a03e5/file_downloaded
+MSI_0.jpg 30868 cb4dea40-5aa9-4429-878c-dce098231b6e c6799092-3388-4a9f-8dd9-451961f7b0a7 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/c6799092-3388-4a9f-8dd9-451961f7b0a7/file_downloaded
+MSI_0.jpg 17370 9e783948-01f1-4a6d-8814-13c4d85fff1a 448bc1a0-a17d-4ec2-b74c-dc71724211eb https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/448bc1a0-a17d-4ec2-b74c-dc71724211eb/file_downloaded
+MSI_0.jpg 31430 1bd5bd4f-9b7a-47ad-b8ff-d2bbfbe3a15b f91ca1fc-239d-4fe1-b6db-77e02b714816 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/f91ca1fc-239d-4fe1-b6db-77e02b714816/file_downloaded
+MSI_0.jpg 31062 e852f606-814a-4b82-b5cd-e96403e8a2d2 ca1e49bb-f67c-45f4-9b1c-79acef837f66 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/ca1e49bb-f67c-45f4-9b1c-79acef837f66/file_downloaded
+MSI_0.jpg 31745 4929238b-7a81-4147-b0dc-97d386600f3b e59acde1-16f6-41f2-a1ae-8ee5150658a7 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/e59acde1-16f6-41f2-a1ae-8ee5150658a7/file_downloaded
+MSI_0.jpg 30646 d34b1b5b-5b74-49ce-99ae-d644a98d257e f4f4ef5c-ef64-4b4c-a164-0dece9fee3b6 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/f4f4ef5c-ef64-4b4c-a164-0dece9fee3b6/file_downloaded
+MSI_0.jpg 30814 5990d59e-890c-4b5e-976c-aaa326a927cb 749ac2ef-17e7-4f81-b54b-761c474ac36d https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/749ac2ef-17e7-4f81-b54b-761c474ac36d/file_downloaded
+MSI_0.jpg 31276 da07ee38-7683-4003-a719-7309937953cf 5d9a3299-6002-47e7-99d5-5fefff4bb24a https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/5d9a3299-6002-47e7-99d5-5fefff4bb24a/file_downloaded
+MSI_0.jpg 31785 cbc61740-a7b6-454d-9cf0-041607524d8c 3f9ebb8d-98ce-4a30-afff-1fd179ecac8a https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/3f9ebb8d-98ce-4a30-afff-1fd179ecac8a/file_downloaded
+MSI_0.jpg 31245 8f34f895-8c75-4998-99c5-1e903d37c85b 75ff1902-a36e-4810-a3bc-04282844699e https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/75ff1902-a36e-4810-a3bc-04282844699e/file_downloaded
+MSI_0.jpg 31358 be296910-04da-4026-8188-8d152a4178b8 0a679ec6-1df8-480d-9a02-7dbe110d7227 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/0a679ec6-1df8-480d-9a02-7dbe110d7227/file_downloaded
+MSI_0.jpg 30860 672b38b5-801d-4fd3-9fae-3f3ec36d5e71 c75f83c6-0aab-4f20-b00a-61a60a805160 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/c75f83c6-0aab-4f20-b00a-61a60a805160/file_downloaded
+MSI_0.jpg 31075 6b334dd2-aea1-47a7-8b3f-8139a7de6b0c 4ee4c2e9-870e-4ae7-8e17-4bb680e8beeb https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/4ee4c2e9-870e-4ae7-8e17-4bb680e8beeb/file_downloaded
+MSI_0.jpg 31118 78db738b-6926-4280-b25a-b77adc59df29 f68a79dc-eb48-41b4-a4ac-1b461bb6a7ab https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/f68a79dc-eb48-41b4-a4ac-1b461bb6a7ab/file_downloaded
+MSI_0.jpg 31011 4098a6d8-7a46-4855-b290-e640cf08d44d 7426c60b-eec0-4a82-b6b7-eb25d4dcdd82 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/7426c60b-eec0-4a82-b6b7-eb25d4dcdd82/file_downloaded
+MSI_0.jpg 30600 bb2d25d2-b2b3-4487-a6be-956acdc8d868 94ab9ea0-26a2-468a-9b1e-5b32de38a9b7 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/94ab9ea0-26a2-468a-9b1e-5b32de38a9b7/file_downloaded
+MSI_0.jpg 31041 fa5c7b87-01aa-4742-8050-bc44e8b394d7 d61dd1f2-2320-42b1-9208-c5238b8b2335 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/d61dd1f2-2320-42b1-9208-c5238b8b2335/file_downloaded
+MSI_0.jpg 30972 48e79a38-b7ac-488f-8566-786a6b24a826 ad772c84-aa09-4a01-89aa-83844b298ed9 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/ad772c84-aa09-4a01-89aa-83844b298ed9/file_downloaded
+MSI_0.jpg 31397 f4d593c3-92c3-4554-860a-beffcf168479 c69a40d5-617c-476b-9fa9-956f9a54e731 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/c69a40d5-617c-476b-9fa9-956f9a54e731/file_downloaded
+MSI_0.jpg 31161 9c2fdb13-4515-459b-8fc9-82fdf8cb1ebb e902ca6f-2692-46df-9881-af674e387e82 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/e902ca6f-2692-46df-9881-af674e387e82/file_downloaded
+MSI_0.jpg 31297 88453737-8d95-4483-a509-19e1a93379e8 cec93786-fe9b-40d1-9a55-fabca97e6040 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/cec93786-fe9b-40d1-9a55-fabca97e6040/file_downloaded
+MSI_0.jpg 31530 eaccc004-80db-4876-a886-d5e4c7db29fc 245966ce-2ff1-4e36-9675-55cea6aef748 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/245966ce-2ff1-4e36-9675-55cea6aef748/file_downloaded
+MSI_0.jpg 30940 b3a314cd-078e-4ba4-a5b5-3b62b273d265 25401a9a-ccc6-4556-b402-cb778d9354b3 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/25401a9a-ccc6-4556-b402-cb778d9354b3/file_downloaded
+MSI_0.jpg 30818 79ed21ef-7535-4b74-956c-69fe26f33905 2301b6ae-ecd9-4ca1-8b4e-8437fc3100bf https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/2301b6ae-ecd9-4ca1-8b4e-8437fc3100bf/file_downloaded
+MSI_0.jpg 31041 b59e77fa-bbfa-41cd-a2c2-c3ccc481f0f7 4946d83c-aa51-445f-8ca9-7d6324c4a277 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/4946d83c-aa51-445f-8ca9-7d6324c4a277/file_downloaded
+MSI_0.jpg 31191 c7e2b675-28e4-447b-83ad-d520bed7dcb7 7d2afa5c-48b6-4386-af1a-2aeeb23673cd https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/7d2afa5c-48b6-4386-af1a-2aeeb23673cd/file_downloaded
+MSI_0.jpg 31611 4837c2d4-f391-4ca9-aec6-ce157c67125b 1c3e41fb-096c-4f71-9112-115f5541ae78 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/1c3e41fb-096c-4f71-9112-115f5541ae78/file_downloaded
+MSI_0.jpg 31041 6cf8e166-4c32-4fa8-8474-cd334b61c57a 6f4948c0-7bfd-478c-90d7-147fc48611d5 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/6f4948c0-7bfd-478c-90d7-147fc48611d5/file_downloaded
+MSI_0.jpg 31297 05e072db-192f-4df6-9847-4573531607a7 98920aa2-875e-431c-bb24-a491c356d580 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/98920aa2-875e-431c-bb24-a491c356d580/file_downloaded
+MSI_0.jpg 30967 10181cb2-6d28-4717-bc38-c33759e5abcb 7aafea95-cb47-437c-846d-4c09ad03ea8a https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/7aafea95-cb47-437c-846d-4c09ad03ea8a/file_downloaded
+MSI_0.jpg 31058 b03fea68-7e3a-4eb9-bc07-7c98de1e2d92 22e0472c-6dd6-4738-9590-48742b09989d https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/22e0472c-6dd6-4738-9590-48742b09989d/file_downloaded
+MSI_0.jpg 31041 7ff83f55-7ecc-43d6-9615-bb8e00434953 238f51c3-4a56-4490-97f0-f3ba37253963 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/238f51c3-4a56-4490-97f0-f3ba37253963/file_downloaded
+MSI_0.jpg 31325 9a98e8db-d0f1-4554-b9d7-867569474637 ee831ef3-0f2e-46fb-a7f1-c503e5fc3282 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/ee831ef3-0f2e-46fb-a7f1-c503e5fc3282/file_downloaded
+MSI_0.jpg 31041 71ef3ca3-ca1e-40f0-b579-49739821d3f2 6f86325e-e9d2-46c9-a48a-3a7fc5baa9cd https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/6f86325e-e9d2-46c9-a48a-3a7fc5baa9cd/file_downloaded
+MSI_0.jpg 31166 9171037d-9c40-4882-b8f3-4c0469bf35c0 de3cf453-cc7e-49a5-abce-ea99d3078b93 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/de3cf453-cc7e-49a5-abce-ea99d3078b93/file_downloaded
+MSI_0.jpg 30976 7a11e11c-75f5-4a1c-9e8c-686819ec8f4e bb9fb53f-e0c8-4438-9d4e-7707086d259c https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/bb9fb53f-e0c8-4438-9d4e-7707086d259c/file_downloaded
+MSI_0.jpg 31101 645d0bc7-5042-4ce4-ae8f-c4383c524540 bdd67afd-509c-49f8-b0a8-6d9327b8dfdd https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/bdd67afd-509c-49f8-b0a8-6d9327b8dfdd/file_downloaded
+MSI_0.jpg 31041 8dc15028-4d9d-4360-9ceb-745888fb9411 ac4052e2-bbc3-4e59-80d8-8e03c8644430 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/ac4052e2-bbc3-4e59-80d8-8e03c8644430/file_downloaded
+MSI_0.jpg 31039 c70558f4-1692-4dcb-924e-e2f0e2d5aa6d 0f2466b9-7f21-4912-b8c6-4dca4fefcf4e https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/0f2466b9-7f21-4912-b8c6-4dca4fefcf4e/file_downloaded
+MSI_0.jpg 31104 ba8a3c15-629d-4c29-b6d0-bcfa2b72e00e 737eb06a-008b-4570-840b-6994d1d6412a https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/737eb06a-008b-4570-840b-6994d1d6412a/file_downloaded
+MSI_0.jpg 31021 20c357bf-9d3d-46d5-adb8-e24355ee5ff7 b75b6efa-966a-4ca0-90e2-66ee4afed5a8 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/b75b6efa-966a-4ca0-90e2-66ee4afed5a8/file_downloaded
+MSI_0.jpg 31325 9c1cca45-80a3-4428-bf0b-0a3aea02c54b 5617056b-53c1-481b-9ce6-432d5776d6e3 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/5617056b-53c1-481b-9ce6-432d5776d6e3/file_downloaded
+MSI_0.jpg 31103 2d621e36-bc61-44b2-b6b8-bb353de4ace7 27e300b3-774c-4d12-92b7-5221fe1e7926 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/27e300b3-774c-4d12-92b7-5221fe1e7926/file_downloaded
+MSI_0.jpg 31067 df2c406e-82eb-4260-ab0b-6e9b57ec0105 a4bda58c-b58f-4fd3-b4a6-3c9648d0c3e4 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/a4bda58c-b58f-4fd3-b4a6-3c9648d0c3e4/file_downloaded
+MSI_0.jpg 31015 0d62e88f-9158-4c86-bcea-4779a0fe875a a05014a5-b4a7-48f8-8474-35fd769f48f6 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/a05014a5-b4a7-48f8-8474-35fd769f48f6/file_downloaded
+MSI_0.jpg 30678 51bf0332-4c4b-4adf-a6a5-2cd46d41ff10 84f72235-6e26-42fd-88e5-ea46305ed29d https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/84f72235-6e26-42fd-88e5-ea46305ed29d/file_downloaded
+MSI_0.jpg 31041 542ced7a-8ac1-40e9-9de8-015b6c70cf27 a3b9bf8c-d2ed-4503-ae0a-197f070ab431 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/a3b9bf8c-d2ed-4503-ae0a-197f070ab431/file_downloaded
+MSI_0.jpg 31258 c89040cf-29f6-4a40-9586-521d398edba2 91e35bb5-5190-41e7-8956-2a5bbc27bb0c https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/91e35bb5-5190-41e7-8956-2a5bbc27bb0c/file_downloaded
+MSI_0.jpg 30831 2e771077-0027-46fb-92ca-e2f6cfdc2bff a58a3dc0-f2ca-4018-bbec-13b5f11af6f4 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/a58a3dc0-f2ca-4018-bbec-13b5f11af6f4/file_downloaded
+MSI_0.jpg 31288 bc37239b-6d94-41e9-8657-cd9d2476fc7a 3f0bad3d-75ee-4d38-8287-53ac82ceb65f https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/3f0bad3d-75ee-4d38-8287-53ac82ceb65f/file_downloaded
+MSI_0.jpg 31514 b1c817d4-1841-47f7-bf2f-ee4915793f86 8225f664-9a15-441b-b027-e2cec30f5e42 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/8225f664-9a15-441b-b027-e2cec30f5e42/file_downloaded
+MSI_0.jpg 31011 5f66a312-386d-49d4-8c1a-e5bc728cca9e 0787dfb6-c286-4f59-8cb5-d6ef9188d807 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/0787dfb6-c286-4f59-8cb5-d6ef9188d807/file_downloaded
+MSI_0.jpg 30571 0d1ae68e-2abd-438a-ad51-44b3ab2b5b74 c68e1398-e282-4c66-9f0e-c68d40264ea4 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/c68e1398-e282-4c66-9f0e-c68d40264ea4/file_downloaded
+MSI_0.jpg 31626 3daa9d39-7062-4e66-91e7-36427f2f6eb8 7aa3b0bc-dc80-4684-a541-f0b7ba530e02 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/7aa3b0bc-dc80-4684-a541-f0b7ba530e02/file_downloaded
+MSI_0.jpg 31556 622827d3-5389-46ef-bcd1-496828f68079 c4ec0a50-21f0-4390-955b-8f088b554016 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/c4ec0a50-21f0-4390-955b-8f088b554016/file_downloaded
+MSI_0.jpg 31041 a8489525-ad55-402e-97ae-50518130cd32 88a1f8b9-26ae-49bf-a31e-f4e8ed0256f2 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/88a1f8b9-26ae-49bf-a31e-f4e8ed0256f2/file_downloaded
+MSI_0.jpg 31076 2be60da8-4428-4e9e-afd3-e0bbd0eb1013 0d8bd308-910e-4b1b-be58-ffd23e2c3aed https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/0d8bd308-910e-4b1b-be58-ffd23e2c3aed/file_downloaded
+MSI_0.jpg 31481 04401f3c-a0a8-4ec1-9a9f-14abc931cca3 40b0aad5-93d6-4c0a-b5c5-de72068d68ce https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/40b0aad5-93d6-4c0a-b5c5-de72068d68ce/file_downloaded
+MSI_0.jpg 31484 9d7e6a1b-7f6e-4f73-94ba-70e4e6d8cf46 7f526a0c-1099-466b-b959-c54f729e6f56 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/7f526a0c-1099-466b-b959-c54f729e6f56/file_downloaded
+MSI_0.jpg 30961 801b962e-6907-4a10-9b7f-9c25a8caa949 fff9b92d-9662-4bf0-9563-738cb24c6b74 https://data.mendeley.com/public-files/datasets/b7cwddkcjm/files/fff9b92d-9662-4bf0-9563-738cb24c6b74/file_downloaded
+
+ALL unique names sorted
+32 Acquisition_v141.exe
+124 MSI_0.jpg
+124 MSI_1.jpg
+123 MSI_2.jpg
+123 MSI_3.jpg
+123 MSI_4.jpg
+124 MSI_5.jpg
+123 MSI_6.jpg
+124 MSI_7.jpg
+124 MSI_8.jpg
+124 MSI_9.jpg

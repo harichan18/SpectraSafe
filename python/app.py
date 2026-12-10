@@ -28,8 +28,10 @@ from python.colour_calibration import (
     recognize_colour,
     recognize_colour_with_baseline,
 )
+from python import india_spice, optical_research, regional_intelligence
 from python.config import SpectraSafeConfig, load_config
 from python.database import SpectraSafeDatabase
+from python.external_sources import load_sources
 from python.ml_engine import ModelNotAvailableError, SpectraSafeMLEngine
 from python.utils import (
     EXPERIMENTAL_DISCLAIMER,
@@ -81,12 +83,18 @@ def create_app(
     app.config["SPECTRASAFE_DB"] = db
     app.config["SPECTRASAFE_ML"] = ml_engine
     app.config["SPECTRASAFE_CFG"] = cfg
+    app.config["SPECTRASAFE_DATASET_ROOT"] = cfg.dataset_dir
+    app.config["SPECTRASAFE_EXTERNAL_ROOT"] = cfg.project_root / "data_external"
     app.config["TEMPLATES_AUTO_RELOAD"] = True
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
     @app.after_request
     def _disable_api_caching(response: Response) -> Response:
-        if request.path == "/" or request.path.startswith("/api/") or request.path.startswith("/static/"):
+        if (
+            request.path in {"/", "/calibration", "/colour-recognition", "/india"}
+            or request.path.startswith("/api/")
+            or request.path.startswith("/static/")
+        ):
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
             response.headers["Pragma"] = "no-cache"
             response.headers["Expires"] = "0"
@@ -95,6 +103,7 @@ def create_app(
     @app.get("/")
     @app.get("/calibration")
     @app.get("/colour-recognition")
+    @app.get("/india")
     def index() -> str:
         return render_template("index.html")
 
@@ -673,6 +682,226 @@ def create_app(
         session_id = request.args.get("session_id") or None
         rows = db.get_colour_recognition_history(limit=limit, session_id=session_id)
         return jsonify({"history": rows, "disclaimer": CALIBRATION_DISCLAIMER})
+
+    # EXTERNAL PUBLIC DATASETS (READ-ONLY RESEARCH; SEPARATE FROM TCS3200 ML)
+    def _external_root() -> Path:
+        return cfg.project_root / "data_external"
+
+    def _parse_pagination():
+        try:
+            limit = int(request.args.get("limit", "50"))
+            offset = int(request.args.get("offset", "0"))
+        except (TypeError, ValueError):
+            return None, (jsonify({"error": "Parameters 'limit' and 'offset' must be integers"}), 400)
+        if limit < 1 or limit > 500:
+            return None, (jsonify({"error": "Parameter 'limit' must be between 1 and 500"}), 400)
+        if offset < 0:
+            return None, (jsonify({"error": "Parameter 'offset' cannot be negative"}), 400)
+        return (limit, offset), None
+
+    def _validate_optical(require_both):
+        source = request.args.get("source") or None
+        mt = request.args.get("measurement_type") or None
+        if require_both and (not source or not mt):
+            return None, None, (jsonify({"error": "Parameters 'source' and 'measurement_type' are required"}), 400)
+        if source is not None and source not in load_sources(_external_root()):
+            return None, None, (jsonify({"error": f"unknown source: {source}"}), 400)
+        if mt is not None and source is not None and (source, mt) not in optical_research.DATASET_INDEX:
+            return None, None, (jsonify({"error": f"measurement_type '{mt}' is not valid for source '{source}'"}), 400)
+        if mt is not None and source is None and mt not in {m for _, m in optical_research.DATASET_INDEX}:
+            return None, None, (jsonify({"error": f"unknown measurement_type: {mt}"}), 400)
+        return source, mt, None
+
+    @app.get("/api/regional/meta")
+    def api_regional_meta() -> Response:
+        return jsonify(regional_intelligence.get_regional_meta(_external_root()))
+
+    @app.get("/api/regional/states")
+    def api_regional_states() -> Response:
+        return jsonify(regional_intelligence.list_states(_external_root(), source=request.args.get("source") or None, fiscal_year=request.args.get("fiscal_year") or None))
+
+    @app.get("/api/regional/districts")
+    def api_regional_districts() -> Response:
+        return jsonify(regional_intelligence.list_districts(_external_root(), state=request.args.get("state") or None, source=request.args.get("source") or None, fiscal_year=request.args.get("fiscal_year") or None, season=request.args.get("season") or None))
+
+    @app.get("/api/regional/production")
+    def api_regional_production():
+        parsed, err = _parse_pagination()
+        if err is not None:
+            return err
+        limit, offset = parsed
+        return jsonify(regional_intelligence.query_production(_external_root(), source=request.args.get("source") or None, state=request.args.get("state") or None, district=request.args.get("district") or None, fiscal_year=request.args.get("fiscal_year") or None, season=request.args.get("season") or None, limit=limit, offset=offset))
+
+    @app.get("/api/external/sources")
+    def api_external_sources() -> Response:
+        root = _external_root()
+        counts = optical_research.processed_counts(root)
+        sources = []
+        for slug, record in load_sources(root).items():
+            info = counts.get(slug, {})
+            entry = record.to_dict()
+            entry["records_imported"] = info.get("distinct_samples", info.get("total_records", 0))
+            entry["distinct_samples"] = info.get("distinct_samples", info.get("total_records", 0))
+            entry["total_modality_rows"] = info.get("total_modality_rows", 0)
+            entry["processed"] = {o.get("measurement_type"): o.get("row_count") for o in info.get("processed", [])}
+            entry["completeness"] = info.get("completeness")
+            if slug in regional_intelligence.SOURCE_UNITS:
+                entry["units"] = regional_intelligence.SOURCE_UNITS[slug]
+            sources.append(entry)
+        return jsonify({"sources": sources, "disclaimer": optical_research.OPTICAL_DISCLAIMER})
+
+    @app.get("/api/external/sources/<slug>")
+    def api_external_source_detail(slug: str):
+        root = _external_root()
+        record = load_sources(root).get(slug)
+        if record is None:
+            return jsonify({"error": "unknown source slug"}), 404
+        info = optical_research.processed_counts(root).get(slug, {})
+        raw_dir = root / slug / "raw"
+        raw_count = sum(1 for p in raw_dir.rglob("*") if p.is_file()) if raw_dir.is_dir() else 0
+        expected_count = optical_research.multispectral_status(root)["expected"]["total"] if slug == "mendeley_multispectral" else None
+        labels_and_units = {mt: {"unit": meta["unit"]} for (ds, mt), meta in optical_research.DATASET_INDEX.items() if ds == slug}
+        if slug in regional_intelligence.SOURCE_UNITS:
+            labels_and_units["agriculture_stats"] = {"unit": regional_intelligence.SOURCE_UNITS[slug]["unit"]}
+        detail = record.to_dict()
+        detail.update({"files": {"raw_count": raw_count, "expected_count": expected_count, "complete": info.get("completeness") == "complete"}, "completeness": info.get("completeness"), "total_records": info.get("total_records", 0), "distinct_samples": info.get("distinct_samples", info.get("total_records", 0)), "total_modality_rows": info.get("total_modality_rows", 0), "processed": info.get("processed", []), "labels_and_units": labels_and_units, "disclaimer": optical_research.OPTICAL_DISCLAIMER})
+        return jsonify(detail)
+
+    @app.get("/api/external/optical/stats")
+    def api_external_optical_stats():
+        source, mt, err = _validate_optical(require_both=False)
+        if err is not None:
+            return err
+        return jsonify(optical_research.get_dataset_stats(_external_root(), source=source, measurement_type=mt))
+
+    @app.get("/api/external/optical/levels")
+    def api_external_optical_levels():
+        source, mt, err = _validate_optical(require_both=True)
+        if err is not None:
+            return err
+        return jsonify(optical_research.get_levels(_external_root(), source, mt))
+
+    @app.get("/api/external/optical/samples")
+    def api_external_optical_samples():
+        source, mt, err = _validate_optical(require_both=True)
+        if err is not None:
+            return err
+        parsed, perr = _parse_pagination()
+        if perr is not None:
+            return perr
+        limit, offset = parsed
+        columns = None
+        raw_columns = request.args.get("columns") or None
+        if raw_columns:
+            columns = [c.strip() for c in raw_columns.split(",") if c.strip()]
+            if len(columns) > 50:
+                return jsonify({"error": "Parameter 'columns' accepts at most 50 columns"}), 400
+        try:
+            return jsonify(optical_research.get_samples(_external_root(), source, mt, level=request.args.get("level") or None, sample_id=request.args.get("sample_id") or None, limit=limit, offset=offset, columns=columns))
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+
+    @app.get("/api/external/optical/images")
+    def api_external_optical_images():
+        source = request.args.get("source") or None
+        if not source:
+            return jsonify({"error": "Parameter 'source' is required"}), 400
+        if source not in load_sources(_external_root()):
+            return jsonify({"error": f"unknown source: {source}"}), 400
+        if source not in ("mendeley_colourimeter", "mendeley_multispectral"):
+            return jsonify({"error": f"source '{source}' has no image index"}), 400
+        parsed, err = _parse_pagination()
+        if err is not None:
+            return err
+        limit, offset = parsed
+        return jsonify(optical_research.get_images(_external_root(), source, level=request.args.get("level") or None, band=request.args.get("band") or None, limit=limit, offset=offset))
+
+    @app.get("/api/external/optical/multispectral/status")
+    def api_external_multispectral_status() -> Response:
+        return jsonify(optical_research.multispectral_status(_external_root()))
+
+    @app.get("/api/external/agriculture/states")
+    def api_external_agriculture_states() -> Response:
+        return jsonify(regional_intelligence.list_states(_external_root(), source=request.args.get("source") or "dataful_district", fiscal_year=request.args.get("fiscal_year") or None))
+
+    @app.get("/api/external/agriculture/districts")
+    def api_external_agriculture_districts():
+        if "limit" in request.args or "offset" in request.args:
+            parsed, err = _parse_pagination()
+            if err is not None:
+                return err
+        return jsonify(regional_intelligence.list_districts(_external_root(), state=request.args.get("state") or None, source=request.args.get("source") or "dataful_district", fiscal_year=request.args.get("fiscal_year") or None, season=request.args.get("season") or None))
+
+    @app.get("/api/external/agriculture/summary")
+    def api_external_agriculture_summary():
+        group_by = request.args.get("group_by") or "state"
+        if group_by not in ("state", "fiscal_year"):
+            return jsonify({"error": "Parameter 'group_by' must be 'state' or 'fiscal_year'"}), 400
+        return jsonify(regional_intelligence.agriculture_summary(_external_root(), source=request.args.get("source") or "dataful_district", group_by=group_by))
+
+    # ===================================================================
+    # INDIA SPICE INTELLIGENCE (india_states_spice_rgb.csv + TCS3200)
+    # ===================================================================
+    @app.get("/api/spice-intelligence/options")
+    def api_spice_intelligence_options() -> Response:
+        ds_root = Path(app.config["SPECTRASAFE_DATASET_ROOT"])
+        return jsonify(india_spice.get_spice_options(dataset_root=ds_root, db=db))
+
+    @app.get("/api/spice-intelligence/catalog")
+    def api_spice_intelligence_catalog() -> tuple[Response, int] | Response:
+        ds_root = Path(app.config["SPECTRASAFE_DATASET_ROOT"])
+        try:
+            catalog = india_spice.inspect_spice_selection(
+                state=request.args.get("state", ""),
+                spice=request.args.get("spice", ""),
+                dataset_root=ds_root,
+                db=db,
+            )
+            catalog.pop("_all_rows", None)
+            return jsonify(catalog)
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+
+    @app.post("/api/spice-intelligence/scan")
+    def api_spice_intelligence_scan() -> tuple[Response, int]:
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return jsonify({"error": "Request body must be valid JSON"}), 400
+
+        ds_root = Path(app.config["SPECTRASAFE_DATASET_ROOT"])
+
+        raw_consumed = body.get("last_consumed_row_id")
+        last_consumed_row_id: int | None = None
+        if raw_consumed is not None and raw_consumed != "":
+            try:
+                last_consumed_row_id = int(raw_consumed)
+            except (TypeError, ValueError):
+                return jsonify({"error": "last_consumed_row_id must be an integer"}), 400
+
+        raw_max_age = body.get("max_age_seconds", india_spice.DEFAULT_STALE_SCAN_SECONDS)
+        try:
+            max_age_seconds = float(raw_max_age)
+            if max_age_seconds < 0:
+                raise ValueError("max_age_seconds cannot be negative")
+        except (TypeError, ValueError):
+            return jsonify({"error": "max_age_seconds must be a non-negative number"}), 400
+
+        try:
+            latest_scan = db.get_latest_scan()
+            baseline_cfg = db.get_baseline_config()
+            result = india_spice.evaluate_spice_scan(
+                state=body.get("state", ""),
+                spice=body.get("spice", ""),
+                latest_scan=latest_scan,
+                baseline_cfg=baseline_cfg,
+                dataset_root=ds_root,
+                db=db,
+                last_consumed_row_id=last_consumed_row_id,
+                max_age_seconds=max_age_seconds,
+            )
+            return jsonify(result), 200
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
 
     return app
 

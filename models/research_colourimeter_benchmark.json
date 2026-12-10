@@ -1,0 +1,297 @@
+{
+  "available": true,
+  "csv_signature": {
+    "size": 81219,
+    "mtime_ns": 1796936377198610300,
+    "sha256_12": "38481fab46e5"
+  },
+  "features": [
+    "L*",
+    "a*",
+    "b*"
+  ],
+  "excluded_features": [
+    "ftir_atr",
+    "spectral_reflectance_360_780",
+    "image_features_efficientnetb0",
+    "image_rgb"
+  ],
+  "target": "Wheat-flour adulteration % w/w",
+  "adulterant_scope": "Wheat flour in turmeric powder (0%-9% w/w) \u2014 NOT synthetic dyes",
+  "sample_count": 350,
+  "unique_specimen_groups": 349,
+  "grouped_duplicates": [
+    "T5S36"
+  ],
+  "classes": [
+    "0%",
+    "1%",
+    "2%",
+    "3%",
+    "5%",
+    "7%",
+    "9%"
+  ],
+  "cv_strategy": "StratifiedGroupKFold(n_splits=5) \u2014 duplicate/shared specimen IDs grouped together",
+  "n_splits": 5,
+  "best_model": "KNN (k=5, Euclidean, Scaled)",
+  "models": [
+    {
+      "key": "knn",
+      "name": "KNN (k=5, Euclidean, Scaled)",
+      "accuracy": 0.9229,
+      "accuracy_percent": 92.29,
+      "macro_f1": 0.9227,
+      "per_class_recall": {
+        "0%": 1.0,
+        "1%": 0.92,
+        "2%": 0.94,
+        "3%": 0.9,
+        "5%": 1.0,
+        "7%": 0.78,
+        "9%": 0.92
+      },
+      "lowest_recall_class": {
+        "class": "7%",
+        "recall": 0.78
+      },
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          47,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          39,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          46
+        ]
+      ]
+    },
+    {
+      "key": "svm",
+      "name": "SVM (RBF Kernel, Scaled)",
+      "accuracy": 0.9143,
+      "accuracy_percent": 91.43,
+      "macro_f1": 0.9142,
+      "per_class_recall": {
+        "0%": 1.0,
+        "1%": 0.88,
+        "2%": 0.88,
+        "3%": 0.9,
+        "5%": 1.0,
+        "7%": 0.82,
+        "9%": 0.92
+      },
+      "lowest_recall_class": {
+        "class": "7%",
+        "recall": 0.82
+      },
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          44,
+          4,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          44,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          41,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          46
+        ]
+      ]
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest (200 trees)",
+      "accuracy": 0.9029,
+      "accuracy_percent": 90.29,
+      "macro_f1": 0.9026,
+      "per_class_recall": {
+        "0%": 1.0,
+        "1%": 0.88,
+        "2%": 0.82,
+        "3%": 0.92,
+        "5%": 1.0,
+        "7%": 0.82,
+        "9%": 0.88
+      },
+      "lowest_recall_class": {
+        "class": "2%",
+        "recall": 0.82
+      },
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          44,
+          4,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          41,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          46,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          41,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          44
+        ]
+      ]
+    }
+  ],
+  "applied_to_tcs3200": false,
+  "disclaimer": "Research analysis only \u2014 derived from published wheat-flour adulteration data (HunterLab CIE L*a*b*, CC BY 4.0). Not laboratory validated, not valid for synthetic dyes, and never applied directly to TCS3200 frequency counts."
+}

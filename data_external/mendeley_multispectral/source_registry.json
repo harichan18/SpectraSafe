@@ -1,0 +1,13 @@
+{
+  "slug": "mendeley_multispectral",
+  "title": "Multispectral Images of Adulterated Turmeric Powder [Calibration Data]",
+  "url": "https://data.mendeley.com/datasets/b7cwddkcjm/3",
+  "doi": "10.17632/b7cwddkcjm.3",
+  "licence": "CC0 1.0",
+  "licence_text": "CC0 1.0 - Public Domain Dedication (http://creativecommons.org/publicdomain/zero/1.0/): You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "status": "available",
+  "downloaded": true,
+  "blocker": null,
+  "measurement_types": ["multispectral_image"],
+  "raw_file_count_expected": 1268
+}

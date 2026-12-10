@@ -1,0 +1,330 @@
+
+== 08c92dsmtxgft.js size=31239 hits=[('download', 1), ('/datasets/', 0), ('api', 0), ('PARQUET', 0), ('XLSX', 0), ('format', 4), ('21156', 0), ('52017', 0)] ==
+[download] ...>typeof window){let l,{nodeName:c}=t.currentTarget;if("A"===c.toUpperCase()&&((l=t.currentTarget.getAttribute("target"))&&"_self"!==l||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||t.nativeEvent&&2===t.nativeEvent.which)||t.currentTarget.hasAttribute("download"))return;if(!(0,y.isLocalURL)(r)){o&&(t.preventDefault(),location.replace(r));return}if(t.preventDefault(),u){let e=!1;if(u({preventDefault:()=>{e=!0}}),e)return}let{navigate:f}=e.r(32916);f(r,o?"replace":"push",!1===i?p.ScrollBehavior.NoScroll:p.ScrollBehavior.Default,n.current,a,s)}}(t,B,S,j,O,T,k,N)},onMouseEnter(e){I||"function"!=typeof M||M(e...
+---
+
+== 09_0o3ibu86nh.js size=39066 hits=[('download', 6), ('/datasets/', 0), ('api', 0), ('PARQUET', 0), ('XLSX', 0), ('format', 11), ('21156', 0), ('52017', 0)] ==
+[download] ...(81949),r=e.i(90515),a=e.i(48643);let n={loading:!1,plan_id:0,plan_name:"",membership_id:0,active:!1,licenses:0,end_date:null,start_date:null,is_member:!1,is_cancelled:!1,is_recurring:!1,renewal_failed:!1,paused_plan_id:0,paused_plan_name:"",type:"",downloads_limit:0,downloads_left:0,account_type:"",organisation_id:0,purchased_datasets:{}},o=(0,a.W)({name:"subscription",initialState:n,reducers:{setSubscriptionLoading(e,t){e.loading=t.payload},addSubscription(e,t){let{organisation_id:r,orders:a=[],membership:{plan_id:n,plan_name:o,membership_id:i,active:l,licenses:s,end_date:u,start_date:d,is_member:c,...
+---
+[download] ...5),a=e.i(48643);let n={loading:!1,plan_id:0,plan_name:"",membership_id:0,active:!1,licenses:0,end_date:null,start_date:null,is_member:!1,is_cancelled:!1,is_recurring:!1,renewal_failed:!1,paused_plan_id:0,paused_plan_name:"",type:"",downloads_limit:0,downloads_left:0,account_type:"",organisation_id:0,purchased_datasets:{}},o=(0,a.W)({name:"subscription",initialState:n,reducers:{setSubscriptionLoading(e,t){e.loading=t.payload},addSubscription(e,t){let{organisation_id:r,orders:a=[],membership:{plan_id:n,plan_name:o,membership_id:i,active:l,licenses:s,end_date:u,start_date:d,is_member:c,is_cancelled:f,is_...
+---
+[download] ...ddSubscription(e,t){let{organisation_id:r,orders:a=[],membership:{plan_id:n,plan_name:o,membership_id:i,active:l,licenses:s,end_date:u,start_date:d,is_member:c,is_cancelled:f,is_recurring:p,renewal_failed:h,paused_plan_id:m,paused_plan_name:y,type:g,downloads_limit:v,downloads_left:b,account_type:_,is_admin:j,dataset_ids:x}={}}=t.payload;e.organisation_id=r,e.is_admin=j,e.plan_id=n??0,e.plan_name=o??"",e.membership_id=i??0,e.active=l??!1,e.licenses=s??0,e.end_date=u??null,e.start_date=d??null,e.is_member=c??!1,e.is_cancelled=f??!1,e.is_recurring=p??!1,e.renewal_failed=h??!1,e.paused_plan_id=m??0,e.pau...
+---
+[download] ...){let{organisation_id:r,orders:a=[],membership:{plan_id:n,plan_name:o,membership_id:i,active:l,licenses:s,end_date:u,start_date:d,is_member:c,is_cancelled:f,is_recurring:p,renewal_failed:h,paused_plan_id:m,paused_plan_name:y,type:g,downloads_limit:v,downloads_left:b,account_type:_,is_admin:j,dataset_ids:x}={}}=t.payload;e.organisation_id=r,e.is_admin=j,e.plan_id=n??0,e.plan_name=o??"",e.membership_id=i??0,e.active=l??!1,e.licenses=s??0,e.end_date=u??null,e.start_date=d??null,e.is_member=c??!1,e.is_cancelled=f??!1,e.is_recurring=p??!1,e.renewal_failed=h??!1,e.paused_plan_id=m??0,e.paused_plan_name=y??"...
+---
+[download] ...n_name=o??"",e.membership_id=i??0,e.active=l??!1,e.licenses=s??0,e.end_date=u??null,e.start_date=d??null,e.is_member=c??!1,e.is_cancelled=f??!1,e.is_recurring=p??!1,e.renewal_failed=h??!1,e.paused_plan_id=m??0,e.paused_plan_name=y??"",e.type=g??"",e.downloads_limit=v??0,e.downloads_left=b??0,e.account_type=_??"",e.purchased_datasets=a.reduce((e,t)=>(e[t.dataset_id]={end_time:t.end_date},e),{})},resetSubscription:()=>n}}),{setSubscriptionLoading:i,addSubscription:l,resetSubscription:s}=o.actions,u=o.reducer;e.s(["Z",0,l,"U",0,u,"F",0,i],87527);var d=e.i(43552);let c=async(e,a)=>(await t.f.post(r.e,e,{h...
+---
+[download] ...ip_id=i??0,e.active=l??!1,e.licenses=s??0,e.end_date=u??null,e.start_date=d??null,e.is_member=c??!1,e.is_cancelled=f??!1,e.is_recurring=p??!1,e.renewal_failed=h??!1,e.paused_plan_id=m??0,e.paused_plan_name=y??"",e.type=g??"",e.downloads_limit=v??0,e.downloads_left=b??0,e.account_type=_??"",e.purchased_datasets=a.reduce((e,t)=>(e[t.dataset_id]={end_time:t.end_date},e),{})},resetSubscription:()=>n}}),{setSubscriptionLoading:i,addSubscription:l,resetSubscription:s}=o.actions,u=o.reducer;e.s(["Z",0,l,"U",0,u,"F",0,i],87527);var d=e.i(43552);let c=async(e,a)=>(await t.f.post(r.e,e,{headers:{"X-Organisation...
+---
+
+== 0pc2s3f1mmc1o.js size=234304 hits=[('download', 1), ('/datasets/', 0), ('api', 0), ('PARQUET', 0), ('XLSX', 0), ('format', 1), ('21156', 0), ('52017', 0)] ==
+[download] ...le":case"noValidate":case"open":case"playsInline":case"readOnly":case"required":case"reversed":case"scoped":case"seamless":case"itemScope":r&&"function"!=typeof r&&"symbol"!=typeof r?e.setAttribute(n,""):e.removeAttribute(n);break;case"capture":case"download":!0===r?e.setAttribute(n,""):!1!==r&&null!=r&&"function"!=typeof r&&"symbol"!=typeof r?e.setAttribute(n,r):e.removeAttribute(n);break;case"cols":case"rows":case"size":case"span":null!=r&&"function"!=typeof r&&"symbol"!=typeof r&&!isNaN(r)&&1<=r?e.setAttribute(n,r):e.removeAttribute(n);break;case"rowSpan":case"start":null==r||"function"==typeof r||...
+---
+
+== 11p9ao7yxl0q0.js size=59174 hits=[('download', 5), ('/datasets/', 0), ('api', 0), ('PARQUET', 0), ('XLSX', 0), ('format', 1), ('21156', 0), ('52017', 0)] ==
+[download] ...collections","m",0,"https://mande-server.dataful.in/public/bookmarks/collections","Y",0,"https://mande-server.dataful.in/public/datasets","V",0,"https://mande-server.dataful.in/public/bookmarks/datasets","g",0,"https://mande-server.dataful.in/public/downloads","z",0,"https://mande-server.dataful.in/public/filters","j",0,"https://mande-server.dataful.in/public/institution","L",0,"https://mande-server.dataful.in/public/ip-address","n",0,"https://mande-server.dataful.in/public/memberships","M",0,"https://mande-server.dataful.in/public/members","K",0,"https://mande-server.dataful.in/public/orders","R",0,"...
+---
+[download] ...ed,a=r.lengthComputable?r.total:void 0,s=Math.max(0,null!=a?Math.min(i,a):i),l=Math.max(0,s-n),u=o(l);n=Math.max(n,s),e({loaded:s,total:a,progress:a?s/a:void 0,bytes:l,rate:u||void 0,estimated:u&&a?(a-s)/u:void 0,event:r,lengthComputable:null!=a,[t?"download":"upload"]:!0})},r)},e8=(e,t)=>{let r=null!=e;return[n=>t[0]({lengthComputable:r,total:e,loaded:n}),t[1]]},te=(e,t=ee.asap)=>(...r)=>t(()=>e(...r)),tt=e$.hasStandardBrowserEnv?(n=new URL(e$.origin),e=>(e=new URL(e,document.baseURI||e$.origin),n.protocol===e.protocol&&n.host===e.host&&n.port===e.port)):()=>!0,tr=/^https?:(?!\/\/)/i;function tn(e,t)...
+---
+[download] ...op(n,"value")&&t.push({value:n.value})}else t.push({value:e[r]})})}}(a),a},paramsSerializer:tc,timeout:tc,timeoutErrorMessage:tc,withCredentials:tc,withXSRFToken:tc,adapter:tc,responseType:tc,xsrfCookieName:tc,xsrfHeaderName:tc,onUploadProgress:tc,onDownloadProgress:tc,decompress:tc,maxContentLength:tc,maxBodyLength:tc,beforeRedirect:tc,transport:tc,httpAgent:tc,httpsAgent:tc,cancelToken:tc,socketPath:tc,allowedSocketPaths:tc,responseEncoding:tc,validateStatus:tf,headers:function(e,t,r){return tl(ti(e),ti(t),r,!0)}};function th(e,t){e=e||{},t=t||{};let r=Object.create(null);Object.defineProperty(r,"ha...
+---
+[download] ...,r){let n,o,i,a,s,l,u,c,f;try{let e=e$.hasStandardBrowserEnv&&"u">typeof window&&window.cookieStore;n=e&&ee.isFunction(e.get)}catch(e){}let d=ty(e,n?e=>(o=e,null):void 0),p=d.data,h=ep.from(d.headers).normalize(),{responseType:m,onUploadProgress:b,onDownloadProgress:g}=d;function y(){clearTimeout(a);try{u&&u()}catch(e){setTimeout(()=>{throw e})}try{c&&c()}catch(e){setTimeout(()=>{throw e})}w&&(l&&w.removeEventListener("progress",l),w.upload&&(s&&w.upload.removeEventListener("progress",s),u&&w.upload.removeEventListener("loadend",u))),d.cancelToken&&d.cancelToken.unsubscribe(i),d.signal&&d.signal.remov...
+---
+[download] ...gth:(ee.isURLSearchParams(e)&&(e+=""),ee.isString(e))?(await p(e)).byteLength:void 0,w=async(e,t)=>{let r=ee.toFiniteNumber(e.getContentLength());return null==r?y(t):r};return async e=>{let t,{url:r,method:n,data:u,signal:f,cancelToken:p,timeout:O,onDownloadProgress:E,onUploadProgress:R,responseType:S,headers:_,withCredentials:v="same-origin",fetchOptions:P,maxContentLength:A,maxBodyLength:j,maxRedirects:T}=ty(e),C=ee.isNumber(A)&&A>-1,N=ee.isNumber(j)&&j>-1,x=t=>ee.hasOwnProp(e,t)?e[t]:void 0,U=i||fetch;S=S?(S+"").toLowerCase():"text";let D=((e,t)=>{if(e=e?e.filter(Boolean):[],!t&&!e.length)return;le...
+---
+
+== 1_mql8j91opcg.js size=20709 hits=[('download', 9), ('/datasets/', 4), ('api', 1), ('PARQUET', 0), ('XLSX', 0), ('format', 5), ('21156', 0), ('52017', 0)] ==
+[download] ...of document?document.currentScript:void 0,50036,e=>{"use strict";e.i(47167);var t=e.i(81949),a=e.i(90515),s=e.i(74773),r=e.i(28189),i=e.i(29553),n=e.i(6754),l=e.i(43552);let o=async(e,t=!1,a)=>fetch(`${t?"https://mande-server.dataful.in/ip/ipaddress/downloads/collections/"+e+"/datasheets":"https://mande-server.dataful.in/public/collections/"+e+"/datasheets"}`,{credentials:"include",headers:t?{}:{"X-Organisation":a}}).then(async e=>e.ok?{url:await e.json()}:401===e.status?{error:{status:401,message:"You are not authorized to download datasheet. Please contact your organisation admin."}}:404===e.status?...
+---
+[download] ...tasheets":"https://mande-server.dataful.in/public/collections/"+e+"/datasheets"}`,{credentials:"include",headers:t?{}:{"X-Organisation":a}}).then(async e=>e.ok?{url:await e.json()}:401===e.status?{error:{status:401,message:"You are not authorized to download datasheet. Please contact your organisation admin."}}:404===e.status?{error:{status:404,message:"Not found"}}:{error:{status:e.status,message:"Something went wrong. Please try again later."}}).catch(()=>({error:{status:500,message:"Something went wrong. Please try again later."}}));e.s(["e",0,e=>async(s,r)=>(0,t.f)({url:`${a.G}/${e}/bookmarks`,met...
+---
+[download] ...6754),i=e.i(43552);let n=async(e,s,r,i,n)=>(await (0,t.f)({url:a.g,method:"get",params:{from:e,to:s,page:r,limit:i},headers:{"X-Organisation":n},withCredentials:!0})).data,l=async(e,t,a=!1,s)=>fetch(`${a?"https://mande-server.dataful.in/ip/ipaddress/downloads/datasets/"+e+"?format="+t:"https://mande-server.dataful.in/public/download/"+e+"/url?format="+t}`,{credentials:"include",headers:a?{}:{"X-Organisation":s}}).then(async e=>{let t=await e.json().catch(()=>null);if(!e.ok)if(401===e.status)return{error:{status:401,message:"Not authorized"}};else if(403===e.status&&t?.errors?.[0]?.source==="session_li...
+---
+[download] ...et",params:{from:e,to:s,page:r,limit:i},headers:{"X-Organisation":n},withCredentials:!0})).data,l=async(e,t,a=!1,s)=>fetch(`${a?"https://mande-server.dataful.in/ip/ipaddress/downloads/datasets/"+e+"?format="+t:"https://mande-server.dataful.in/public/download/"+e+"/url?format="+t}`,{credentials:"include",headers:a?{}:{"X-Organisation":s}}).then(async e=>{let t=await e.json().catch(()=>null);if(!e.ok)if(401===e.status)return{error:{status:401,message:"Not authorized"}};else if(403===e.status&&t?.errors?.[0]?.source==="session_limit")return{error:{status:403,code:"session_limit",message:"You have reached...
+---
+[download] ...wait e.json().catch(()=>null);if(!e.ok)if(401===e.status)return{error:{status:401,message:"Not authorized"}};else if(403===e.status&&t?.errors?.[0]?.source==="session_limit")return{error:{status:403,code:"session_limit",message:"You have reached the download limit for this session. Please try again after some time."}};else if(403===e.status)return{error:{status:403,message:"Your plan has reached the maximum number of downloads"}};else if(404===e.status)return{error:{status:404,message:"Not found"}};else if(422===e.status)return{error:{status:422,message:"Format not found. Try different format."}};else...
+---
+[download] ...t")return{error:{status:403,code:"session_limit",message:"You have reached the download limit for this session. Please try again after some time."}};else if(403===e.status)return{error:{status:403,message:"Your plan has reached the maximum number of downloads"}};else if(404===e.status)return{error:{status:404,message:"Not found"}};else if(422===e.status)return{error:{status:422,message:"Format not found. Try different format."}};else if(429===e.status)return{error:{status:429,message:"Daily download limit reached. Please try again tomorrow."}};else return{error:{status:500,message:"Something went wron...
+---
+[download] ... of downloads"}};else if(404===e.status)return{error:{status:404,message:"Not found"}};else if(422===e.status)return{error:{status:422,message:"Format not found. Try different format."}};else if(429===e.status)return{error:{status:429,message:"Daily download limit reached. Please try again tomorrow."}};else return{error:{status:500,message:"Something went wrong. Please try again later."}};return{url:t.url,datasheets:t.datasheets||[]}}).catch(e=>(console.error("Network error:",e),{error:{status:500,message:"Network error occurred"}})),o=async(e,t,s)=>fetch(`${t?"https://mande-server.dataful.in/ip/ipadd...
+---
+[download] .... Please try again later."}};return{url:t.url,datasheets:t.datasheets||[]}}).catch(e=>(console.error("Network error:",e),{error:{status:500,message:"Network error occurred"}})),o=async(e,t,s)=>fetch(`${t?"https://mande-server.dataful.in/ip/ipaddress/downloads/datasets/"+e+"/datasheets":a.Y+"/"+e+"/datasheets"}`,{credentials:"include",headers:t?{}:{"X-Organisation":s}}).then(async e=>e.ok?{url:await e.json()}:401===e.status?{error:{status:401,message:"You are not authorized to download datasheet. Please contact your organisation admin."}}:404===e.status?{error:{status:404,message:"Not found"}}:{error:{...
+---
+[download] ...ul.in/ip/ipaddress/downloads/datasets/"+e+"/datasheets":a.Y+"/"+e+"/datasheets"}`,{credentials:"include",headers:t?{}:{"X-Organisation":s}}).then(async e=>e.ok?{url:await e.json()}:401===e.status?{error:{status:401,message:"You are not authorized to download datasheet. Please contact your organisation admin."}}:404===e.status?{error:{status:404,message:"Not found"}}:{error:{status:e.status,message:"Something went wrong. Please try again later."}}).catch(()=>({error:{status:500,message:"Something went wrong. Please try again later."}}));e.s(["r",0,e=>async(s,n)=>(0,t.f)({url:`${a.Y}/${e}/bookmarks`,met...
+---
+
+== 1rxtofrldop7j.js size=31151 hits=[('download', 19), ('/datasets/', 0), ('api', 0), ('PARQUET', 0), ('XLSX', 0), ('format', 0), ('21156', 0), ('52017', 0)] ==
+[download] ...i.forEach(e=>window.removeEventListener(e,n))};return i.forEach(e=>window.addEventListener(e,n,{once:!0,passive:!0})),()=>{clearTimeout(e),window.removeEventListener("load",a),i.forEach(e=>window.removeEventListener(e,n))}},[]),null);function v({showDownloadPopup:e,setDownloadPopup:s,downloadItems:a}){if(!e)return null;let i=Object.keys(a).length,n=function(e){let t=0;for(let s in e)if(e.hasOwnProperty(s)){let a=e[s];("completed"===a.status||100===a.progress)&&t++}return t}(a);return(0,t.jsxs)("div",{className:"b-dl",role:"status","aria-label":"Downloads",children:[(0,t.jsxs)("div",{className:"b-dl-he...
+---
+[download] ....removeEventListener(e,n))};return i.forEach(e=>window.addEventListener(e,n,{once:!0,passive:!0})),()=>{clearTimeout(e),window.removeEventListener("load",a),i.forEach(e=>window.removeEventListener(e,n))}},[]),null);function v({showDownloadPopup:e,setDownloadPopup:s,downloadItems:a}){if(!e)return null;let i=Object.keys(a).length,n=function(e){let t=0;for(let s in e)if(e.hasOwnProperty(s)){let a=e[s];("completed"===a.status||100===a.progress)&&t++}return t}(a);return(0,t.jsxs)("div",{className:"b-dl",role:"status","aria-label":"Downloads",children:[(0,t.jsxs)("div",{className:"b-dl-head",children:[(0,t....
+---
+[download] ...ener(e,n))};return i.forEach(e=>window.addEventListener(e,n,{once:!0,passive:!0})),()=>{clearTimeout(e),window.removeEventListener("load",a),i.forEach(e=>window.removeEventListener(e,n))}},[]),null);function v({showDownloadPopup:e,setDownloadPopup:s,downloadItems:a}){if(!e)return null;let i=Object.keys(a).length,n=function(e){let t=0;for(let s in e)if(e.hasOwnProperty(s)){let a=e[s];("completed"===a.status||100===a.progress)&&t++}return t}(a);return(0,t.jsxs)("div",{className:"b-dl",role:"status","aria-label":"Downloads",children:[(0,t.jsxs)("div",{className:"b-dl-head",children:[(0,t.jsxs)("span",{ch...
+---
+[download] ...){if(!e)return null;let i=Object.keys(a).length,n=function(e){let t=0;for(let s in e)if(e.hasOwnProperty(s)){let a=e[s];("completed"===a.status||100===a.progress)&&t++}return t}(a);return(0,t.jsxs)("div",{className:"b-dl",role:"status","aria-label":"Downloads",children:[(0,t.jsxs)("div",{className:"b-dl-head",children:[(0,t.jsxs)("span",{children:["Downloads",i>0?` — ${n} of ${i}`:""]}),(0,t.jsx)("button",{type:"button",className:"b-dl-x","aria-label":"Close downloads",onClick:()=>s(!1),children:"×"})]}),(0,t.jsx)("div",{className:"b-dl-items",children:Object.entries(a)?.map(([e,s])=>(0,t.jsx)(b,{i...
+---
+[download] ...rty(s)){let a=e[s];("completed"===a.status||100===a.progress)&&t++}return t}(a);return(0,t.jsxs)("div",{className:"b-dl",role:"status","aria-label":"Downloads",children:[(0,t.jsxs)("div",{className:"b-dl-head",children:[(0,t.jsxs)("span",{children:["Downloads",i>0?` — ${n} of ${i}`:""]}),(0,t.jsx)("button",{type:"button",className:"b-dl-x","aria-label":"Close downloads",onClick:()=>s(!1),children:"×"})]}),(0,t.jsx)("div",{className:"b-dl-items",children:Object.entries(a)?.map(([e,s])=>(0,t.jsx)(b,{id:e,name:s.title,percent:s.progress,error:s.error,status:s.status},e))})]})}function b({id:e,name:s,p...
+---
+[download] ..."b-dl",role:"status","aria-label":"Downloads",children:[(0,t.jsxs)("div",{className:"b-dl-head",children:[(0,t.jsxs)("span",{children:["Downloads",i>0?` — ${n} of ${i}`:""]}),(0,t.jsx)("button",{type:"button",className:"b-dl-x","aria-label":"Close downloads",onClick:()=>s(!1),children:"×"})]}),(0,t.jsx)("div",{className:"b-dl-items",children:Object.entries(a)?.map(([e,s])=>(0,t.jsx)(b,{id:e,name:s.title,percent:s.progress,error:s.error,status:s.status},e))})]})}function b({id:e,name:s,percent:a,error:i,status:n}){let r=((e,t)=>{if(i)return"Failed";switch(e){case"initializing":return"Preparing...";c...
+---
+[download] ...a)?.map(([e,s])=>(0,t.jsx)(b,{id:e,name:s.title,percent:s.progress,error:s.error,status:s.status},e))})]})}function b({id:e,name:s,percent:a,error:i,status:n}){let r=((e,t)=>{if(i)return"Failed";switch(e){case"initializing":return"Preparing...";case"downloading":return`${t}%`;case"processing":return"Processing...";case"zipping":return"Creating zip...";case"finalizing":return"Finalizing...";case"completed":return"Done";case"failed":return"Failed";default:return 100===t?"Done":`${t}%`}})(n,a),l="completed"===n||100===a;return(0,t.jsxs)("div",{className:`b-dl-item${l?" done":""}`,id:e,children:[(0,t.jsx)...
+---
+[download] ...&!w.loading&&k!==w.organisation_id&&m((0,j.B)())},[k]),(0,t.jsxs)("div",{className:"layout",children:[(0,t.jsx)(c.f,{user:b,subscription:w}),(0,t.jsxs)(l.U,{children:[(0,t.jsx)(r.f,{}),(0,t.jsx)(s.Fragment,{children:(0,t.jsxs)(y.Provider,{value:{showDownloadPopup:o,setDownloadPopup:d,downloadItems:h,setDownloadItems:u},children:[(0,t.jsx)("main",{className:A,"aria-label":"root-layout",children:e}),(0,t.jsx)(v,{showDownloadPopup:o,setDownloadPopup:d,setDownloadItems:u,downloadItems:h})]})},"layout-children")]}),(0,t.jsx)(x,{}),(0,t.jsxs)(s.Fragment,{children:[(0,t.jsx)(g,{}),(0,t.jsx)("div",{})]})]})}]...
+---
+[download] ...organisation_id&&m((0,j.B)())},[k]),(0,t.jsxs)("div",{className:"layout",children:[(0,t.jsx)(c.f,{user:b,subscription:w}),(0,t.jsxs)(l.U,{children:[(0,t.jsx)(r.f,{}),(0,t.jsx)(s.Fragment,{children:(0,t.jsxs)(y.Provider,{value:{showDownloadPopup:o,setDownloadPopup:d,downloadItems:h,setDownloadItems:u},children:[(0,t.jsx)("main",{className:A,"aria-label":"root-layout",children:e}),(0,t.jsx)(v,{showDownloadPopup:o,setDownloadPopup:d,setDownloadItems:u,downloadItems:h})]})},"layout-children")]}),(0,t.jsx)(x,{}),(0,t.jsxs)(s.Fragment,{children:[(0,t.jsx)(g,{}),(0,t.jsx)("div",{})]})]})}],37371)},37232,1465...
+---
+[download] ...&m((0,j.B)())},[k]),(0,t.jsxs)("div",{className:"layout",children:[(0,t.jsx)(c.f,{user:b,subscription:w}),(0,t.jsxs)(l.U,{children:[(0,t.jsx)(r.f,{}),(0,t.jsx)(s.Fragment,{children:(0,t.jsxs)(y.Provider,{value:{showDownloadPopup:o,setDownloadPopup:d,downloadItems:h,setDownloadItems:u},children:[(0,t.jsx)("main",{className:A,"aria-label":"root-layout",children:e}),(0,t.jsx)(v,{showDownloadPopup:o,setDownloadPopup:d,setDownloadItems:u,downloadItems:h})]})},"layout-children")]}),(0,t.jsx)(x,{}),(0,t.jsxs)(s.Fragment,{children:[(0,t.jsx)(g,{}),(0,t.jsx)("div",{})]})]})}],37371)},37232,14655,67102,9174,e=>...
+---
+[download] ...,(0,t.jsxs)("div",{className:"layout",children:[(0,t.jsx)(c.f,{user:b,subscription:w}),(0,t.jsxs)(l.U,{children:[(0,t.jsx)(r.f,{}),(0,t.jsx)(s.Fragment,{children:(0,t.jsxs)(y.Provider,{value:{showDownloadPopup:o,setDownloadPopup:d,downloadItems:h,setDownloadItems:u},children:[(0,t.jsx)("main",{className:A,"aria-label":"root-layout",children:e}),(0,t.jsx)(v,{showDownloadPopup:o,setDownloadPopup:d,setDownloadItems:u,downloadItems:h})]})},"layout-children")]}),(0,t.jsx)(x,{}),(0,t.jsxs)(s.Fragment,{children:[(0,t.jsx)(g,{}),(0,t.jsx)("div",{})]})]})}],37371)},37232,14655,67102,9174,e=>{"use strict";var t...
+---
+[download] ...0,t.jsx)(r.f,{}),(0,t.jsx)(s.Fragment,{children:(0,t.jsxs)(y.Provider,{value:{showDownloadPopup:o,setDownloadPopup:d,downloadItems:h,setDownloadItems:u},children:[(0,t.jsx)("main",{className:A,"aria-label":"root-layout",children:e}),(0,t.jsx)(v,{showDownloadPopup:o,setDownloadPopup:d,setDownloadItems:u,downloadItems:h})]})},"layout-children")]}),(0,t.jsx)(x,{}),(0,t.jsxs)(s.Fragment,{children:[(0,t.jsx)(g,{}),(0,t.jsx)("div",{})]})]})}],37371)},37232,14655,67102,9174,e=>{"use strict";var t=e.i(18050),s=e.i(71645),a=e.i(74080),i=e.i(22016),n=e.i(18566),r=e.i(44457);let l={src:e.i(93312).default,width:3...
+---
+
+== 2__gf33gqo7t6.js size=198221 hits=[('download', 13), ('/datasets/', 0), ('api', 2), ('PARQUET', 0), ('XLSX', 0), ('format', 4), ('21156', 0), ('52017', 0)] ==
+[download] ....source_link.split("|").map(t=>'"'+t+'"').join(", "),time_period:'"'+t.temporal_coverage+'"',units:'"'+t.units+'"',citation:'"'+t.organisation.name+". "+t.title+" [Data set]. Dataful. "+n+'"'},Object.keys(o).map(t=>t+","+o[t]).join("\n"));u({status:"downloading",progress:0});try{i=await fetch(e,{method:"GET",signal:AbortSignal.timeout(18e5)})}catch(t){console.error(t),"TimeoutError"===t.name?f(t,"fetch_timeout","Download timed out. Please check your network connection and try again."):"TypeError"===t.name?f(t,"network_error","Download failed. Your firewall or a browser extension may be blocking it. Pl...
+---
+[download] ...ta set]. Dataful. "+n+'"'},Object.keys(o).map(t=>t+","+o[t]).join("\n"));u({status:"downloading",progress:0});try{i=await fetch(e,{method:"GET",signal:AbortSignal.timeout(18e5)})}catch(t){console.error(t),"TimeoutError"===t.name?f(t,"fetch_timeout","Download timed out. Please check your network connection and try again."):"TypeError"===t.name?f(t,"network_error","Download failed. Your firewall or a browser extension may be blocking it. Please disable them and retry."):f(t,"fetch_error","Failed to start download. Please try again.");return}if(!i.ok){let t;switch(i.status){case 403:t="Download request e...
+---
+[download] ...await fetch(e,{method:"GET",signal:AbortSignal.timeout(18e5)})}catch(t){console.error(t),"TimeoutError"===t.name?f(t,"fetch_timeout","Download timed out. Please check your network connection and try again."):"TypeError"===t.name?f(t,"network_error","Download failed. Your firewall or a browser extension may be blocking it. Please disable them and retry."):f(t,"fetch_error","Failed to start download. Please try again.");return}if(!i.ok){let t;switch(i.status){case 403:t="Download request expired. Please try again.";break;case 404:t="File not found. The download link may have expired.";break;case 500:cas...
+---
+[download] ... timed out. Please check your network connection and try again."):"TypeError"===t.name?f(t,"network_error","Download failed. Your firewall or a browser extension may be blocking it. Please disable them and retry."):f(t,"fetch_error","Failed to start download. Please try again.");return}if(!i.ok){let t;switch(i.status){case 403:t="Download request expired. Please try again.";break;case 404:t="File not found. The download link may have expired.";break;case 500:case 502:case 503:case 504:t="Internal Server error. Please try again later.";break;default:t="Download failed. Please try again."}f(Error(`HTTP ...
+---
+[download] ...name?f(t,"network_error","Download failed. Your firewall or a browser extension may be blocking it. Please disable them and retry."):f(t,"fetch_error","Failed to start download. Please try again.");return}if(!i.ok){let t;switch(i.status){case 403:t="Download request expired. Please try again.";break;case 404:t="File not found. The download link may have expired.";break;case 500:case 502:case 503:case 504:t="Internal Server error. Please try again later.";break;default:t="Download failed. Please try again."}f(Error(`HTTP ${i.status}: ${i.statusText}`),"http_error",t);return}let h=i.body?.getReader();if...
+---
+[download] ... be blocking it. Please disable them and retry."):f(t,"fetch_error","Failed to start download. Please try again.");return}if(!i.ok){let t;switch(i.status){case 403:t="Download request expired. Please try again.";break;case 404:t="File not found. The download link may have expired.";break;case 500:case 502:case 503:case 504:t="Internal Server error. Please try again later.";break;default:t="Download failed. Please try again."}f(Error(`HTTP ${i.status}: ${i.statusText}`),"http_error",t);return}let h=i.body?.getReader();if(!h)return void f(Error("Unable to read response stream"),"stream_error","Unable to...
+---
+[download] ...h(i.status){case 403:t="Download request expired. Please try again.";break;case 404:t="File not found. The download link may have expired.";break;case 500:case 502:case 503:case 504:t="Internal Server error. Please try again later.";break;default:t="Download failed. Please try again."}f(Error(`HTTP ${i.status}: ${i.statusText}`),"http_error",t);return}let h=i.body?.getReader();if(!h)return void f(Error("Unable to read response stream"),"stream_error","Unable to process download. Please try again.");let d=+i.headers.get("Content-Length"),p=0,y=[],g=Date.now();try{for(;;){let{done:t,value:e}=await h.rea...
+---
+[download] ... later.";break;default:t="Download failed. Please try again."}f(Error(`HTTP ${i.status}: ${i.statusText}`),"http_error",t);return}let h=i.body?.getReader();if(!h)return void f(Error("Unable to read response stream"),"stream_error","Unable to process download. Please try again.");let d=+i.headers.get("Content-Length"),p=0,y=[],g=Date.now();try{for(;;){let{done:t,value:e}=await h.read();if(t)break;y.push(e),p+=e.length;let r=Date.now();if(r-g>=100){let t=d>0?p/d*100:Math.min(p/1048576*2,95);u({progress:Math.round(10*t)/10}),g=r}}}catch(t){console.error(t),f(t,"download_interrupted","Download was interru...
+---
+[download] ...h"),p=0,y=[],g=Date.now();try{for(;;){let{done:t,value:e}=await h.read();if(t)break;y.push(e),p+=e.length;let r=Date.now();if(r-g>=100){let t=d>0?p/d*100:Math.min(p/1048576*2,95);u({progress:Math.round(10*t)/10}),g=r}}}catch(t){console.error(t),f(t,"download_interrupted","Download was interrupted. Please try again.");return}u({status:"processing",progress:100});let m=new Blob(y);y.length=0;let b=new s.default;try{let e,n;b.file("metadata.csv",c),b.file(t.slug+"."+r,m);let i=new Set;for(let t of a)try{let e=await fetch(t.url);if(!e.ok)continue;let r=await e.blob(),n=new URL(t.url).pathname.match(/\.[a-...
+---
+[download] ...();try{for(;;){let{done:t,value:e}=await h.read();if(t)break;y.push(e),p+=e.length;let r=Date.now();if(r-g>=100){let t=d>0?p/d*100:Math.min(p/1048576*2,95);u({progress:Math.round(10*t)/10}),g=r}}}catch(t){console.error(t),f(t,"download_interrupted","Download was interrupted. Please try again.");return}u({status:"processing",progress:100});let m=new Blob(y);y.length=0;let b=new s.default;try{let e,n;b.file("metadata.csv",c),b.file(t.slug+"."+r,m);let i=new Set;for(let t of a)try{let e=await fetch(t.url);if(!e.ok)continue;let r=await e.blob(),n=new URL(t.url).pathname.match(/\.[a-zA-Z0-9]+$/),o=n?n[0]:"...
+---
+[download] ...status:"zipping"});let o=await b.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}});u({status:"finalizing"}),l=t.id+"- Dataful.zip",o.size>0x6400000&&console.warn("Large zip file detected. Consider implementing streaming download for better performance."),e=window.URL.createObjectURL(o),(n=document.createElement("a")).href=e,n.download=l,document.body.appendChild(n),n.click(),document.body.removeChild(n),setTimeout(()=>{window.URL.revokeObjectURL(e)},6e5),u({status:"completed",progress:100,completedAt:new Date().toISOString()})}catch(t){console.error(t),f(t,"zip_creation",...
+---
+[download] ...6}});u({status:"finalizing"}),l=t.id+"- Dataful.zip",o.size>0x6400000&&console.warn("Large zip file detected. Consider implementing streaming download for better performance."),e=window.URL.createObjectURL(o),(n=document.createElement("a")).href=e,n.download=l,document.body.appendChild(n),n.click(),document.body.removeChild(n),setTimeout(()=>{window.URL.revokeObjectURL(e)},6e5),u({status:"completed",progress:100,completedAt:new Date().toISOString()})}catch(t){console.error(t),f(t,"zip_creation","Failed to create download file. Please try again.")}}catch(t){throw console.error(t),t}};t.s(["f",0,u],1375...
+---
+
+== 3nej8h3a0wovr.js size=16826 hits=[('download', 33), ('/datasets/', 1), ('api', 0), ('PARQUET', 11), ('XLSX', 7), ('format', 20), ('21156', 0), ('52017', 0)] ==
+[download] ...(18050),a=e.i(71645),n=e.i(19507),i=e.i(47072),s=e.i(54104),o=e.i(92922),r=e.i(18566);e.i(1967);var l=e.i(11814),d=e.i(13570),c=e.i(11939),u=e.i(43602);let p=({modalStag:e,entity:n="Dataset",onClose:i,dataset:p,setModalStage:h,setFormat:m,format:_,onDownload:y})=>{let w=(0,r.useRouter)(),b=(0,r.usePathname)(),x=(0,o.f)(b),[g,f]=(0,a.useState)(""),v=(0,l.H)(d.t),C=(0,l.H)(({organisations:e})=>e.selected),j=(0,l.H)(({user:e})=>(0,u.f)(e)),k=async e=>{e.stopPropagation();try{window.location.assign(await (0,c.e)(C))}catch(e){f(e?.response?.data?.errors?.[0]?.message||"Unable to start the payment. Please t...
+---
+[download] ...,c.e)(C))}catch(e){f(e?.response?.data?.errors?.[0]?.message||"Unable to start the payment. Please try again.")}},D=e=>{e.stopPropagation(),w.push("/plans")};return(0,t.jsx)(s.f,{title:(()=>{switch(e){case"dataset_deleted":return"Dataset you want to download is modified and replaced with a new dataset.";case"limit_exceeded":return"Your plan has reached the maximum number of downloads";case"not_authorised":return`You are not authorized for the ${n}. Please contact your administrator to get access.`;case"require_subscription":return"You need to have an active plan to download the Dataset";case"collectio...
+---
+[download] ...ropagation(),w.push("/plans")};return(0,t.jsx)(s.f,{title:(()=>{switch(e){case"dataset_deleted":return"Dataset you want to download is modified and replaced with a new dataset.";case"limit_exceeded":return"Your plan has reached the maximum number of downloads";case"not_authorised":return`You are not authorized for the ${n}. Please contact your administrator to get access.`;case"require_subscription":return"You need to have an active plan to download the Dataset";case"collection_datasheet_paywall":return"To download a DataSheet, you must have an active subscription or purchase a dataset from this colle...
+---
+[download] ...ed":return"Your plan has reached the maximum number of downloads";case"not_authorised":return`You are not authorized for the ${n}. Please contact your administrator to get access.`;case"require_subscription":return"You need to have an active plan to download the Dataset";case"collection_datasheet_paywall":return"To download a DataSheet, you must have an active subscription or purchase a dataset from this collection. The DataSheet is included in the dataset download.";case"format_not_found":return`Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading in another format.`...
+---
+[download] ...ase"not_authorised":return`You are not authorized for the ${n}. Please contact your administrator to get access.`;case"require_subscription":return"You need to have an active plan to download the Dataset";case"collection_datasheet_paywall":return"To download a DataSheet, you must have an active subscription or purchase a dataset from this collection. The DataSheet is included in the dataset download.";case"format_not_found":return`Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading in another format.`;case"something_went_wrong":return"Something went wrong. Please try...
+---
+[download] ...urn"You need to have an active plan to download the Dataset";case"collection_datasheet_paywall":return"To download a DataSheet, you must have an active subscription or purchase a dataset from this collection. The DataSheet is included in the dataset download.";case"format_not_found":return`Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading in another format.`;case"something_went_wrong":return"Something went wrong. Please try again later.";case"invalid_session":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset";case"daily_...
+---
+[download] ... DataSheet, you must have an active subscription or purchase a dataset from this collection. The DataSheet is included in the dataset download.";case"format_not_found":return`Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading in another format.`;case"something_went_wrong":return"Something went wrong. Please try again later.";case"invalid_session":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset";case"daily_limit_exceeded":return j?"Your institution has reached its daily download limit. Please try again tomorrow.":"You ha...
+---
+[download] ...fetch the ${_.toUpperCase()}. Please try downloading in another format.`;case"something_went_wrong":return"Something went wrong. Please try again later.";case"invalid_session":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset";case"daily_limit_exceeded":return j?"Your institution has reached its daily download limit. Please try again tomorrow.":"You have reached your daily download limit. Please try again tomorrow.";case"session_limit_exceeded":return"You have reached the download limit for this session. Please try again after some time.";case"subscription_...
+---
+[download] ...":return"Something went wrong. Please try again later.";case"invalid_session":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset";case"daily_limit_exceeded":return j?"Your institution has reached its daily download limit. Please try again tomorrow.":"You have reached your daily download limit. Please try again tomorrow.";case"session_limit_exceeded":return"You have reached the download limit for this session. Please try again after some time.";case"subscription_paused":if(g)return g;return v?"Your subscription is paused because the renewal payment failed. Pa...
+---
+[download] ...ion":return"Session Expired";case"user_not_logged_in":return"Please sign in to download the dataset";case"daily_limit_exceeded":return j?"Your institution has reached its daily download limit. Please try again tomorrow.":"You have reached your daily download limit. Please try again tomorrow.";case"session_limit_exceeded":return"You have reached the download limit for this session. Please try again after some time.";case"subscription_paused":if(g)return g;return v?"Your subscription is paused because the renewal payment failed. Pay now to renew it.":"Your subscription is paused because the renewal paym...
+---
+[download] ...case"daily_limit_exceeded":return j?"Your institution has reached its daily download limit. Please try again tomorrow.":"You have reached your daily download limit. Please try again tomorrow.";case"session_limit_exceeded":return"You have reached the download limit for this session. Please try again after some time.";case"subscription_paused":if(g)return g;return v?"Your subscription is paused because the renewal payment failed. Pay now to renew it.":"Your subscription is paused because the renewal payment failed. Ask your organisation owner to pay the renewal.";case"network_error":return"Download fail...
+---
+[download] ...f(g)return g;return v?"Your subscription is paused because the renewal payment failed. Pay now to renew it.":"Your subscription is paused because the renewal payment failed. Ask your organisation owner to pay the renewal.";case"network_error":return"Download failed. Your firewall or a browser extension may be blocking it. Please disable them and retry.";default:return""}})(),handleCloseModal:()=>{i(),"invalid_session"===e&&window.location.reload()},...(()=>{switch(e){case"dataset_deleted":return{btnOne:"Cancel",btnTwo:"Go to new dataset",handleBtnOneClick:i,handleBtnTwoClick:()=>w.push(`/datasets/${p....
+---
+[PARQUET] ...nTwoClick:()=>h("order_payment")};case"require_subscription":case"collection_datasheet_paywall":return{btnOne:"Cancel",btnTwo:"Explore Plans",handleBtnOneClick:i,handleBtnTwoClick:D};case"format_not_found":return{btnOne:"CSV",btnTwo:"XLSX",btnThree:"PARQUET",handleBtnOneClick:()=>{h(null),m("csv"),y("csv")},handleBtnTwoClick:()=>{h(null),m("xlsx"),y("xlsx")},handleBtnThreeClick:()=>{h(null),m("parquet"),y("parquet")},isFormats:!0};case"invalid_session":case"user_not_logged_in":return{btnOne:"Register",btnTwo:"Sign in with e-mail / institution",handleBtnOneClick:()=>{w.push(`https://dataful.in/auth/re...
+---
+[PARQUET] ...eBtnOneClick:i,handleBtnTwoClick:D};case"format_not_found":return{btnOne:"CSV",btnTwo:"XLSX",btnThree:"PARQUET",handleBtnOneClick:()=>{h(null),m("csv"),y("csv")},handleBtnTwoClick:()=>{h(null),m("xlsx"),y("xlsx")},handleBtnThreeClick:()=>{h(null),m("parquet"),y("parquet")},isFormats:!0};case"invalid_session":case"user_not_logged_in":return{btnOne:"Register",btnTwo:"Sign in with e-mail / institution",handleBtnOneClick:()=>{w.push(`https://dataful.in/auth/registration?return_to=${x}`)},handleBtnTwoClick:()=>{w.push(`https://dataful.in/auth/login?return_to=${x}`)},isIpLogin:!0};default:return{}}})(),isI...
+---
+[PARQUET] ...i,handleBtnTwoClick:D};case"format_not_found":return{btnOne:"CSV",btnTwo:"XLSX",btnThree:"PARQUET",handleBtnOneClick:()=>{h(null),m("csv"),y("csv")},handleBtnTwoClick:()=>{h(null),m("xlsx"),y("xlsx")},handleBtnThreeClick:()=>{h(null),m("parquet"),y("parquet")},isFormats:!0};case"invalid_session":case"user_not_logged_in":return{btnOne:"Register",btnTwo:"Sign in with e-mail / institution",handleBtnOneClick:()=>{w.push(`https://dataful.in/auth/registration?return_to=${x}`)},handleBtnTwoClick:()=>{w.push(`https://dataful.in/auth/login?return_to=${x}`)},isIpLogin:!0};default:return{}}})(),isIpLogin:"inval...
+---
+[PARQUET] ...ion_name:g?.title||y.university}),!s[n.id]||new Date(s[n.id].end_date)<new Date?i("order_payment"):await o(e)):i("require_subscription"):i("invalid_session")}else i("user_not_logged_in")};if("buybox"===c){let[e,...a]=n.geojson_updated_at?["geojson","parquet"]:["csv","xlsx","parquet"];return(0,t.jsxs)("div",{className:"buyboxDownload",children:[(0,t.jsxs)("button",{className:"download-button",disabled:d,onClick:()=>f(e),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"Download ",e.toUpperCase()]}),(0,t.jsx)("div",{className:"bb-fmt-row",children:a.map(e=>(0,t.jsxs)("button",{className:"download-button",disab...
+---
+[PARQUET] ...ersity}),!s[n.id]||new Date(s[n.id].end_date)<new Date?i("order_payment"):await o(e)):i("require_subscription"):i("invalid_session")}else i("user_not_logged_in")};if("buybox"===c){let[e,...a]=n.geojson_updated_at?["geojson","parquet"]:["csv","xlsx","parquet"];return(0,t.jsxs)("div",{className:"buyboxDownload",children:[(0,t.jsxs)("button",{className:"download-button",disabled:d,onClick:()=>f(e),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"Download ",e.toUpperCase()]}),(0,t.jsx)("div",{className:"bb-fmt-row",children:a.map(e=>(0,t.jsxs)("button",{className:"download-button",disabled:d,onClick:()=>f(e),ch...
+---
+[PARQUET] ...seEnter:()=>p(!0),onMouseLeave:()=>p(!1),children:n.geojson_updated_at?(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)("button",{onClick:()=>f("geojson"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"GEOJSON"]},"geojson"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"PARQUET"]},"parquet")]}):(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)("button",{onClick:()=>f("csv"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"CSV"]},"csv"),(0,t.jsxs)("button",{onClick:()=>f("xlsx"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"XLSX"]},"xlsx"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),ch...
+---
+[PARQUET] ...geojson_updated_at?(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)("button",{onClick:()=>f("geojson"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"GEOJSON"]},"geojson"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"PARQUET"]},"parquet")]}):(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)("button",{onClick:()=>f("csv"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"CSV"]},"csv"),(0,t.jsxs)("button",{onClick:()=>f("xlsx"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"XLSX"]},"xlsx"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"PARQUET"]},"...
+---
+[PARQUET] ...ted_at?(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)("button",{onClick:()=>f("geojson"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"GEOJSON"]},"geojson"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"PARQUET"]},"parquet")]}):(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)("button",{onClick:()=>f("csv"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"CSV"]},"csv"),(0,t.jsxs)("button",{onClick:()=>f("xlsx"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"XLSX"]},"xlsx"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"PARQUET"]},"parquet")]})...
+---
+[PARQUET] ...ent,{children:[(0,t.jsxs)("button",{onClick:()=>f("csv"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"CSV"]},"csv"),(0,t.jsxs)("button",{onClick:()=>f("xlsx"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"XLSX"]},"xlsx"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"PARQUET"]},"parquet")]})})]})};var w=e.i(50036),b=e.i(53775),x=e.i(71836);let g=({dataset:e,setModalStage:n,collection:i,DatasheetDownloadComponent:s,datasetSheets:o})=>{let[r,d]=(0,a.useState)(!0),[c,u]=(0,a.useState)(!1),p=(0,x.p)(),{user:y,plan_id:g,is_member:f,renewal_failed:v,selectedOrganisation:C,...
+---
+[PARQUET] ...sv"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"CSV"]},"csv"),(0,t.jsxs)("button",{onClick:()=>f("xlsx"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"XLSX"]},"xlsx"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"PARQUET"]},"parquet")]})})]})};var w=e.i(50036),b=e.i(53775),x=e.i(71836);let g=({dataset:e,setModalStage:n,collection:i,DatasheetDownloadComponent:s,datasetSheets:o})=>{let[r,d]=(0,a.useState)(!0),[c,u]=(0,a.useState)(!1),p=(0,x.p)(),{user:y,plan_id:g,is_member:f,renewal_failed:v,selectedOrganisation:C,selectedOrganisationID:j,purchasedDatasets:k}=(0,l.H...
+---
+[PARQUET] ...n:[(0,t.jsx)(m,{strokeWidth:1.8}),"CSV"]},"csv"),(0,t.jsxs)("button",{onClick:()=>f("xlsx"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"XLSX"]},"xlsx"),(0,t.jsxs)("button",{onClick:()=>f("parquet"),children:[(0,t.jsx)(m,{strokeWidth:1.8}),"PARQUET"]},"parquet")]})})]})};var w=e.i(50036),b=e.i(53775),x=e.i(71836);let g=({dataset:e,setModalStage:n,collection:i,DatasheetDownloadComponent:s,datasetSheets:o})=>{let[r,d]=(0,a.useState)(!0),[c,u]=(0,a.useState)(!1),p=(0,x.p)(),{user:y,plan_id:g,is_member:f,renewal_failed:v,selectedOrganisation:C,selectedOrganisationID:j,purchasedDatasets:k}=(0,l.H)(({user:e,s...
+---
+
+== 42nr63f4on_66.js size=39845 hits=[('download', 5), ('/datasets/', 1), ('api', 0), ('PARQUET', 0), ('XLSX', 0), ('format', 47), ('21156', 0), ('52017', 2)] ==
+[download] ...ript",{type:"application/ld+json",dangerouslySetInnerHTML:{__html:JSON.stringify(e).split("<").join("\\u003c").split(">").join("\\u003e").split("&").join("\\u0026").split(p).join("\\u2028").split(b).join("\\u2029")}}),[e]);var j=e.i(62368);let v=({onDownload:e,sheets:t})=>{let[r,i]=(0,n.useState)(!1);return t.length<=1?(0,a.jsxs)("button",{className:"primaryButton",onClick:()=>e(t[0]),children:[(0,a.jsx)(j.f,{strokeWidth:1.8})," Datasheet"]}):(0,a.jsxs)("div",{className:"downloadButtonMain",onMouseEnter:()=>i(!0),onMouseLeave:()=>i(!1),children:[(0,a.jsxs)("button",{className:"primaryButton",children:...
+---
+[download] ... j=e.i(62368);let v=({onDownload:e,sheets:t})=>{let[r,i]=(0,n.useState)(!1);return t.length<=1?(0,a.jsxs)("button",{className:"primaryButton",onClick:()=>e(t[0]),children:[(0,a.jsx)(j.f,{strokeWidth:1.8})," Datasheet"]}):(0,a.jsxs)("div",{className:"downloadButtonMain",onMouseEnter:()=>i(!0),onMouseLeave:()=>i(!1),children:[(0,a.jsxs)("button",{className:"primaryButton",children:[(0,a.jsx)(j.f,{strokeWidth:1.8})," Datasheet"]}),(0,a.jsx)("div",{className:"download-dropdown",style:{display:r?"flex":"none"},children:t.map((t,n)=>(0,a.jsxs)("button",{onClick:()=>e(t),children:[(0,a.jsx)(j.f,{strokeWidth:...
+---
+[download] ...asheet"]}):(0,a.jsxs)("div",{className:"downloadButtonMain",onMouseEnter:()=>i(!0),onMouseLeave:()=>i(!1),children:[(0,a.jsxs)("button",{className:"primaryButton",children:[(0,a.jsx)(j.f,{strokeWidth:1.8})," Datasheet"]}),(0,a.jsx)("div",{className:"download-dropdown",style:{display:r?"flex":"none"},children:t.map((t,n)=>(0,a.jsxs)("button",{onClick:()=>e(t),children:[(0,a.jsx)(j.f,{strokeWidth:1.8}),t.title||`Sheet ${n+1}`]},"sheets-"+n))})]})};var w=e.i(61959);let y=function({relatedDataset:e,id:t}){let{user:n,selectedOrganisation:r}=(0,c.H)(({user:e,organisations:t})=>({user:e,selectedOrganisation:...
+---
+[download] ...b",id:`tab-${e.id}`,"aria-controls":`panel-${e.id}`,"aria-selected":j===e.id,onClick:()=>w(e.id),children:e.label},e.id))}),(0,a.jsxs)("div",{className:"tab-acts",children:[d.length>0&&(0,a.jsx)(m.f,{showIcon:!1,entity:"Datasheet",dataset:e,DatasheetDownloadComponent:v,datasetSheets:d}),(0,a.jsx)(h,{id:e.id}),(0,a.jsx)(s.f,{title:e.title,url:l,type:"dataset",className:"icon-btn"})]})]}),u&&(0,a.jsxs)("section",{id:"panel-preview",role:"tabpanel","aria-labelledby":"tab-preview",className:"detail-section tabpanel",hidden:"preview"!==j,children:[(0,a.jsx)("h2",{className:"df-visually-hidden",children:"Da...
+---
+[download] ...:[(0,a.jsx)("h2",{style:{fontSize:17,fontWeight:600,margin:"22px 0 8px"},children:"Related Articles"}),(0,a.jsx)("a",{href:e.related_articles,className:"link",children:e.related_articles})]})]}),(0,a.jsxs)("aside",{className:"det-side","aria-label":"Download this dataset",children:[M,o.length>0&&(0,a.jsxs)("div",{className:"side-under",children:[(0,a.jsx)("h3",{className:"side-h",children:"Related datasets"}),(0,a.jsx)("div",{className:"related-side",children:o.map(t=>(0,a.jsx)(y,{relatedDataset:t,id:e.id},t.id))})]})]})]})]})}],52017)},3309,e=>{"use strict";var t=e.i(18050),a=e.i(71645),n=e.i(18566);...
+---
+[52017] ...p",rotate:"_2C2jja_rotate",searchContainer:"_2C2jja_searchContainer",searchIcon:"_2C2jja_searchIcon",searchInput:"_2C2jja_searchInput",selectContainer:"_2C2jja_selectContainer",selected:"_2C2jja_selected",selectedOptions:"_2C2jja_selectedOptions"})},52017,e=>{"use strict";var t,a=e.i(18050),n=e.i(71645),r=e.i(22016);let i=({data:e,metadata_preview:t=!0,view:n,descriptions:r={}})=>{let{samples:i,columns:s}=e,l={Categorical:"Text",Numeric:"Number",Distinct:"Number of Distinct Values","Real number":"Number"};Object.keys(e.variables).map(t=>{let a={},n=[],r=!1,i=!1;if(["max_length","mean_length","media...
+---
+[52017] ...o.length>0&&(0,a.jsxs)("div",{className:"side-under",children:[(0,a.jsx)("h3",{className:"side-h",children:"Related datasets"}),(0,a.jsx)("div",{className:"related-side",children:o.map(t=>(0,a.jsx)(y,{relatedDataset:t,id:e.id},t.id))})]})]})]})]})}],52017)},3309,e=>{"use strict";var t=e.i(18050),a=e.i(71645),n=e.i(18566);e.i(1967);var r=e.i(11814),i=e.i(71836),s=e.i(33521),l=e.i(10851),o=e.i(72583),d=e.i(80463),c=e.i(11877),u=e.i(54993),h=e.i(17474);let m={src:e.i(11020).default,width:12,height:8,blurWidth:0,blurHeight:0};var f=e.i(98948);let g=({options:e=[],selectedValues:n=[],onChange:r,placehol...
+---
+
+=== URL-like strings containing api/dataset/download/fetch ===
+%MapIteratorPrototype%
+)),n7=e=>{var t;return b({api_host:
+)).href=e,n.download=l,document.body.appendChild(n),n.click(),document.body.removeChild(n),setTimeout(()=>{window.URL.revokeObjectURL(e)},6e5),u({status:
+):this.apiHost}get uiHost(){var e,t=null==(e=this.instance.config.ui_host)?void 0:e.replace(/\/$/,
+);return t||(t=this.apiHost.replace(
+)};return(0,t.jsx)(t.Fragment,{children:e?(0,t.jsx)(s,{onDownload:T,sheets:o}):!r&&c&&(0,t.jsxs)(
+)}}),[e]);var j=e.i(62368);let v=({onDownload:e,sheets:t})=>{let[r,i]=(0,n.useState)(!1);return t.length<=1?(0,a.jsxs)(
++i+t}if(this.region===nz)return this.apiHost+t;var s=nB+t;switch(e){case
+,apiEdge:
+,apiNode:
+,children:e}),(0,t.jsx)(v,{showDownloadPopup:o,setDownloadPopup:d,setDownloadItems:u,downloadItems:h})]})},
+,collection:d,DatasheetDownloadComponent:u,datasetSheets:m,variant:_}){let[w,f]=(0,a.useState)(null),{setDownloadPopup:v,setDownloadItems:C}=(0,a.useContext)(P.Q),[j,k]=(0,a.useState)(
+,dataset:e,DatasheetDownloadComponent:v,datasetSheets:d}),(0,a.jsx)(h,{id:e.id}),(0,a.jsx)(s.f,{title:e.title,url:l,type:
+,downloads_limit:0,downloads_left:0,account_type:
+,e.downloads_limit=v??0,e.downloads_left=b??0,e.account_type=_??
+,flags_api_host:null,ui_host:null,asset_host:null,token:
+,nH=/^\/static\//;class nU{constructor(e){this.Ri={},this.instance=e}get apiHost(){var e=this.instance.config.api_host.trim().replace(/\/$/,
+,onClose:i,dataset:p,setModalStage:h,setFormat:m,format:_,onDownload:y})=>{let w=(0,r.useRouter)(),b=(0,r.usePathname)(),x=(0,o.f)(b),[g,f]=(0,a.useState)(
+,{api_host:
+. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams
+/account#downloads
+/api/early_access_features/?token=
+/api/log/
+/api/product_tours/?token=
+/api/surveys/?token=
+/api/web_experiments/?token=
+/datasets
+/datasets/${e.id}
+/datasets/${e?.id}
+/datasets/${p.replaced_id}
+/datasets?organisation=
+/datasets?type=4
+/datasets?type=5
+:/https:\/\/(eu|eu-assets)(\.i)?\.posthog\.com/i.test(this.apiHost)?
+:e}get flagsApiHost(){var e=this.instance.config.flags_api_host;return e?e.trim().replace(/\/$/,
+:nz),this.Ri[this.apiHost]}Oi(e){if(nH.test(e)){var t=this.instance.config.asset_host;if(
+:t}get region(){return this.Ri[this.apiHost]||(this.Ri[this.apiHost]=/https:\/\/(app|us|us-assets)(\.i)?\.posthog\.com/i.test(this.apiHost)?
+===e)return this.flagsApiHost+t;if(
+===l(t)},e.isMapIterator=function(t){return
+Close downloads
+Daily download limit reached. Please try again tomorrow.
+Dataset you want to download is modified and replaced with a new dataset.
+Download
+Download 
+Download ${
+Download Dataset
+Download failed. Please try again.
+Download failed. Your firewall or a browser extension may be blocking it. Please disable them and retry.
+Download request expired. Please try again.
+Download this dataset
+Download timed out. Please check your network connection and try again.
+Download was interrupted. Please try again.
+Downloads
+Failed to create download file. Please try again.
+Failed to start download. Please try again.
+File not found. The download link may have expired.
+History API monitoring enabled, starting...
+History API monitoring stopped
+Large zip file detected. Consider implementing streaming download for better performance.
+Pay and Download
+Please sign in to download the dataset
+Product Tours API could not be loaded, status: 
+Sorry! We are currently unable to fetch the ${_.toUpperCase()}. Please try downloading in another format.
+Surveys API could not be loaded, status: 
+To download a DataSheet, you must have an active subscription or purchase a dataset from this collection. The DataSheet is included in the dataset download.
+Unable to process download. Please try again.
+Unsafe legacy lifecycles will not be called for components using new component APIs.\n\n
+You are not authorized to download datasheet. Please contact your organisation admin.
+You have reached the download limit for this session. Please try again after some time.
+You have reached your daily download limit. Please try again tomorrow.
+You need to have an active plan to download the Dataset
+Your institution has reached its daily download limit. Please try again tomorrow.
+Your plan has reached the maximum number of downloads
+alias matches current distinct_id - skipping api call.
+api
+api_error_
+apis-google
+buyboxDownload
+download
+download-button
+download-dropdown
+downloadButtonMain
+download_interrupted
+downloading
+http://localhost
+http://n
+http://www.w3.org/1998/Math/MathML
+http://www.w3.org/1999/xlink
+http://www.w3.org/2000/svg
+http://www.w3.org/XML/1998/namespace
+http://yandex.com/bots
+https://a
+https://a#б
+https://a/c%20d?a=1&c=3
+https://a@b
+https://api.whatsapp.com/send?text=${encodeURIComponent(
+https://app.chatwoot.com
+https://app.posthog.com
+https://checkout.razorpay.com/v1/checkout.js
+https://csr.dataful.in/
+https://dataful.in
+https://dataful.in${q.replace(
+https://dataful.in/auth/login?return_to=${o}
+https://dataful.in/auth/login?return_to=${x}
+https://dataful.in/auth/registration?return_to=${o}
+https://dataful.in/auth/registration?return_to=${x}
+https://distcrimes.dataful.in/
+https://factlymedia.com/
+https://factlymedia.com/teams
+https://github.com/factly
+https://github.com/zloirock/core-js
+https://github.com/zloirock/core-js/blob/v3.38.1/LICENSE
+https://gopie.ai/
+https://insights.dataful.in
+https://kratos.dataful.in/self-service/logout/browser
+https://mande-server.dataful.in/ip/ipaddress/downloads/collections/
+https://mande-server.dataful.in/ip/ipaddress/downloads/datasets/
+https://mande-server.dataful.in/ip/ipaddress/session
+https://mande-server.dataful.in/public/address
+https://mande-server.dataful.in/public/bookmarks/collections
+https://mande-server.dataful.in/public/bookmarks/datasets
+https://mande-server.dataful.in/public/collections
+https://mande-server.dataful.in/public/collections/
+https://mande-server.dataful.in/public/datasets
+https://mande-server.dataful.in/public/download/
+https://mande-server.dataful.in/public/downloads
+https://mande-server.dataful.in/public/filters
+https://mande-server.dataful.in/public/institution
+https://mande-server.dataful.in/public/ip-address
+https://mande-server.dataful.in/public/kavach/organisations
+https://mande-server.dataful.in/public/kavach/profile
+https://mande-server.dataful.in/public/kavach/sessions/getActiveSessionsById
+https://mande-server.dataful.in/public/kavach/sessions/revokeAllSessions
+https://mande-server.dataful.in/public/kavach/sessions/revokeSessionByID/${e}
+https://mande-server.dataful.in/public/members
+https://mande-server.dataful.in/public/memberships
+https://mande-server.dataful.in/public/orders
+https://mande-server.dataful.in/public/payments
+https://mande-server.dataful.in/public/plans
+https://mande-server.dataful.in/public/sessions/logout
+https://mande-server.dataful.in/public/sessions/whoami
+https://mande-server.dataful.in/public/subscription
+https://mande-server.dataful.in/public/suggestions/collections
+https://mande-server.dataful.in/public/university
+https://ph.dataful.in
+https://react.dev/errors/
+https://sentry.io/organizations/
+https://tagore.ai/
+https://twitter.com/Dataful_factly
+https://twitter.com/share?text=${encodeURIComponent(e)}-&url=${encodeURIComponent(r)}
+https://us.i.posthog.com
+https://us.posthog.com
+https://www.facebook.com/sharer.php?u=${encodeURIComponent(r)}
+https://www.instagram.com/dataful_factly/
+https://www.linkedin.com/showcase/dataful-factly/
+https://www.youtube.com/@Dataful_factly
+https://x
+https://те�т

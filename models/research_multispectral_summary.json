@@ -1,0 +1,175 @@
+{
+  "available": true,
+  "csv_signature": {
+    "size": 509048,
+    "mtime_ns": 1796938633735611400,
+    "sha256_12": "edb8af6d03e1"
+  },
+  "source": {
+    "slug": "mendeley_multispectral",
+    "title": "Multispectral Images of Adulterated Turmeric Powder [Calibration Data]",
+    "doi": "10.17632/b7cwddkcjm.3",
+    "licence": "CC0 1.0",
+    "completeness": "complete"
+  },
+  "classifier_trained": false,
+  "classifier_decision_reason": "Supervised training is intentionally disabled: 0 of 1,236 images have class labels, no specimen mapping exists across the 124 UUID folders, and band wavelengths (nm) are unstated.",
+  "total_images": 1236,
+  "unique_folders": 124,
+  "complete_10band_folders": 120,
+  "incomplete_folders": [
+    {
+      "folder_id": "20c357bf-9d3d-46d5-adb8-e24355ee5ff7",
+      "present_count": 9,
+      "missing_bands": [
+        "MSI_3"
+      ]
+    },
+    {
+      "folder_id": "57889bf2-5322-4166-96c2-4ac0056673b6",
+      "present_count": 9,
+      "missing_bands": [
+        "MSI_6"
+      ]
+    },
+    {
+      "folder_id": "60b7a975-066f-4f19-af8f-8345ade2ed38",
+      "present_count": 9,
+      "missing_bands": [
+        "MSI_4"
+      ]
+    },
+    {
+      "folder_id": "9a98e8db-d0f1-4554-b9d7-867569474637",
+      "present_count": 9,
+      "missing_bands": [
+        "MSI_2"
+      ]
+    }
+  ],
+  "non_empty_labels": 0,
+  "duplicate_images": 129,
+  "exe_inventory_count": 0,
+  "uniform_resolution": "1280 x 1024 JPEG",
+  "pixel_stats_computed": true,
+  "bands": [
+    {
+      "band": "MSI_0",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 124,
+      "duplicate_count": 13,
+      "size_kb_mean": 30.28,
+      "size_kb_min": 16.96,
+      "size_kb_max": 31.29,
+      "luminance_mean": 1.05,
+      "luminance_std": 0.09
+    },
+    {
+      "band": "MSI_1",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 124,
+      "duplicate_count": 14,
+      "size_kb_mean": 39.03,
+      "size_kb_min": 37.3,
+      "size_kb_max": 42.2,
+      "luminance_mean": 1.91,
+      "luminance_std": 0.1
+    },
+    {
+      "band": "MSI_2",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 123,
+      "duplicate_count": 12,
+      "size_kb_mean": 40.04,
+      "size_kb_min": 37.71,
+      "size_kb_max": 42.54,
+      "luminance_mean": 2.12,
+      "luminance_std": 0.12
+    },
+    {
+      "band": "MSI_3",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 123,
+      "duplicate_count": 13,
+      "size_kb_mean": 54.26,
+      "size_kb_min": 52.74,
+      "size_kb_max": 56.24,
+      "luminance_mean": 4.52,
+      "luminance_std": 0.16
+    },
+    {
+      "band": "MSI_4",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 123,
+      "duplicate_count": 12,
+      "size_kb_mean": 46.1,
+      "size_kb_min": 30.38,
+      "size_kb_max": 47.73,
+      "luminance_mean": 3.59,
+      "luminance_std": 0.29
+    },
+    {
+      "band": "MSI_5",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 124,
+      "duplicate_count": 13,
+      "size_kb_mean": 51.61,
+      "size_kb_min": 49.96,
+      "size_kb_max": 54.11,
+      "luminance_mean": 4.52,
+      "luminance_std": 0.19
+    },
+    {
+      "band": "MSI_6",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 123,
+      "duplicate_count": 13,
+      "size_kb_mean": 78.31,
+      "size_kb_min": 75.45,
+      "size_kb_max": 81.16,
+      "luminance_mean": 26.61,
+      "luminance_std": 0.64
+    },
+    {
+      "band": "MSI_7",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 124,
+      "duplicate_count": 13,
+      "size_kb_mean": 80.61,
+      "size_kb_min": 78.27,
+      "size_kb_max": 83.35,
+      "luminance_mean": 26.72,
+      "luminance_std": 0.71
+    },
+    {
+      "band": "MSI_8",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 124,
+      "duplicate_count": 13,
+      "size_kb_mean": 66.73,
+      "size_kb_min": 65.42,
+      "size_kb_max": 68.26,
+      "luminance_mean": 13.83,
+      "luminance_std": 0.41
+    },
+    {
+      "band": "MSI_9",
+      "wavelength_nm": "Not stated in metadata",
+      "image_count": 124,
+      "duplicate_count": 13,
+      "size_kb_mean": 44.88,
+      "size_kb_min": 43.01,
+      "size_kb_max": 51.96,
+      "luminance_mean": 2.43,
+      "luminance_std": 0.17
+    }
+  ],
+  "missing_metadata": [
+    "No class labels or adulteration percentages exist anywhere in filenames, folders, or public API metadata (0 of 1,236 rows labeled).",
+    "No specimen ID mapping connects UUID folder names to specific physical turmeric batches.",
+    "No optical band wavelengths (nm) or camera filter specifications accompany MSI_0 through MSI_9.",
+    "4 of 124 folders have 9 images instead of 10 (1 missing band each).",
+    "129 exact SHA-256 duplicate JPEG records exist across captures; 32 identical Acquisition_v141.exe binaries remain inert and unexecuted."
+  ],
+  "disclaimer": "External research datasets are NOT TCS3200 frequency counts. No conversions are applied and existing TCS3200 screening is unchanged. Reference-only."
+}
