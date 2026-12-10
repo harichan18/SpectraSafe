@@ -1192,8 +1192,6 @@
       }
 
       state.lastRefreshedAt = new Date();
-      document.getElementById("last-refreshed-time").textContent =
-        state.lastRefreshedAt.toLocaleTimeString();
     } catch (err) {
       if (err && err.name === "AbortError" && seq !== state.requestSeq) {
         return;
