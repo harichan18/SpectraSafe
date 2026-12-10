@@ -541,56 +541,6 @@ canvas {
   font-size: 0.75rem;
 }
 
-.sys-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.sys-card {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.sys-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.sys-head strong {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-
-.sys-card p {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--text);
-  word-break: break-word;
-}
-
-.sys-card small {
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  word-break: break-all;
-}
-
 .history-actions {
   display: flex;
   flex-wrap: wrap;
@@ -817,10 +767,7 @@ tbody tr:hover {
 }
 
 @media (max-width: 1080px) {
-  .live-layout {
-    grid-template-columns: 1fr;
-  }
-  .sys-grid, .stats-grid {
+  .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -836,7 +783,7 @@ tbody tr:hover {
   .controls-row {
     justify-content: flex-start;
   }
-  .rgb-cards, .viz-split, .sys-grid, .stats-grid {
+  .rgb-cards, .viz-split, .stats-grid {
     grid-template-columns: 1fr;
   }
   .history-actions {

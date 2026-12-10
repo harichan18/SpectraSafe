@@ -85,18 +85,10 @@
     if (banner) banner.hidden = true;
   }
 
-  function markBackendUnavailable(reasonText) {
+  function markBackendUnavailable(_reasonText) {
     updatePill("pill-esp32", "status-esp32", "UNKNOWN");
     updatePill("pill-mqtt", "status-mqtt", "UNKNOWN");
     updatePill("pill-receiver", "status-receiver", "UNKNOWN");
-
-    document.getElementById("diag-esp32-state").textContent = "UNKNOWN";
-    document.getElementById("diag-esp32-detail").textContent = "Backend API unreachable";
-    document.getElementById("diag-mqtt-state").textContent = "UNKNOWN";
-    document.getElementById("diag-mqtt-detail").textContent = reasonText;
-    document.getElementById("diag-rx-state").textContent = "UNKNOWN";
-    document.getElementById("diag-rx-detail").textContent = "Backend API unreachable";
-    document.getElementById("diag-db-state").textContent = "UNREACHABLE";
   }
 
   function switchView(viewName) {
@@ -129,34 +121,10 @@
     const esp32 = c.esp32 || {};
     const mqtt = c.mqtt_broker || {};
     const rx = c.python_receiver || {};
-    const db = c.database || {};
-    const ml = c.ml_model || {};
 
     updatePill("pill-esp32", "status-esp32", esp32.status);
     updatePill("pill-mqtt", "status-mqtt", mqtt.status);
     updatePill("pill-receiver", "status-receiver", rx.status);
-
-    document.getElementById("diag-esp32-state").textContent = esp32.status || "UNKNOWN";
-    document.getElementById("diag-esp32-detail").textContent = esp32.detail || "No updates yet";
-    document.getElementById("diag-esp32-time").textContent = formatTimestamp(esp32.updated_at);
-
-    document.getElementById("diag-mqtt-state").textContent = mqtt.status || "DISCONNECTED";
-    document.getElementById("diag-mqtt-detail").textContent = mqtt.detail || "—";
-    document.getElementById("diag-mqtt-host").textContent = `${mqtt.host || "—"}:${mqtt.port || 8883} (TLS)`;
-
-    document.getElementById("diag-rx-state").textContent = rx.status || "STOPPED";
-    document.getElementById("diag-rx-detail").textContent = rx.detail || "—";
-    document.getElementById("diag-rx-time").textContent = formatTimestamp(rx.updated_at);
-
-    document.getElementById("diag-db-state").textContent = db.status || "UNKNOWN";
-    document.getElementById("diag-db-detail").textContent = `Stored scans: ${db.total_scans ?? 0}`;
-    document.getElementById("diag-db-path").textContent = db.db_path || "—";
-
-    document.getElementById("diag-ml-state").textContent = ml.loaded ? "READY" : "MISSING";
-    document.getElementById("diag-ml-detail").textContent = ml.loaded
-      ? `${ml.model_type} (k=${ml.n_neighbors}, mode=${ml.dataset_mode})`
-      : (ml.error || "Run train_knn.py to generate model");
-    document.getElementById("diag-ml-meta").textContent = ml.validation_status || "NOT_LAB_VALIDATED";
   }
 
   function renderNormalizedSwatch(scan) {
@@ -239,34 +207,6 @@
 
   function renderStatistics(stats) {
     state.stats = stats || null;
-    if (!stats || !stats.total_scans) {
-      document.getElementById("stats-breakdown-badge").textContent = "No scans yet";
-      document.getElementById("stat-avg-rgb").textContent = "—";
-      document.getElementById("stat-range-r").textContent = "—";
-      document.getElementById("stat-range-g").textContent = "—";
-      document.getElementById("stat-range-b").textContent = "—";
-      document.getElementById("stat-range-split").textContent = "0 In / 0 Out";
-      document.getElementById("stat-label-summary").textContent = "No classifications yet";
-      return;
-    }
-
-    const avg = stats.averages || {};
-    const rng = stats.ranges || {};
-    const fmtRange = (pair) =>
-      pair && pair[0] !== null && pair[1] !== null ? `${pair[0]} – ${pair[1]}` : "—";
-
-    document.getElementById("stats-breakdown-badge").textContent = `${stats.total_scans} Total Scan(s)`;
-    document.getElementById("stat-avg-rgb").textContent =
-      `R:${avg.red ?? "—"} / G:${avg.green ?? "—"} / B:${avg.blue ?? "—"}`;
-    document.getElementById("stat-range-r").textContent = fmtRange(rng.red);
-    document.getElementById("stat-range-g").textContent = fmtRange(rng.green);
-    document.getElementById("stat-range-b").textContent = fmtRange(rng.blue);
-    document.getElementById("stat-range-split").textContent =
-      `${stats.in_distribution_count ?? 0} In / ${stats.out_of_range_count ?? 0} Out`;
-
-    const breakdown = stats.label_breakdown || {};
-    const parts = Object.entries(breakdown).map(([k, v]) => `${k}: ${v}`);
-    document.getElementById("stat-label-summary").textContent = parts.length ? parts.join(" | ") : "—";
   }
 
   function prepareCanvas(canvas, logicalHeight) {
