@@ -33,7 +33,10 @@ def test_dashboard_and_empty_api_responses(tmp_path: Path, trained_model_path: P
 
     fav_res = client.get("/favicon.ico")
     assert fav_res.status_code in (200, 204)
-    assert "Experimental screening only — not laboratory validated." in html
+    assert "Live Sensor Readings" in html
+    assert 'class="disclaimer-bar"' not in html
+    assert 'id="prediction-card"' not in html
+    assert 'id="latest-validation-badge"' not in html
     assert 'id="api-error-banner"' in html
     assert 'id="refresh-btn"' in html
     assert 'id="auto-poll-btn"' in html

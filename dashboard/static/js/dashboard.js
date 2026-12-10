@@ -163,8 +163,8 @@
     const swatch = document.getElementById("color-swatch");
     const hexLabel = document.getElementById("swatch-hex");
     if (!scan) {
-      swatch.style.background = "#111827";
-      hexLabel.textContent = "#000000";
+      swatch.style.background = "#18181B";
+      hexLabel.textContent = "#A1A1AA";
       return;
     }
     const maxCh = Math.max(Number(scan.red), Number(scan.green), Number(scan.blue), 1);
@@ -194,9 +194,6 @@
       document.getElementById("val-red").textContent = "—";
       document.getElementById("val-green").textContent = "—";
       document.getElementById("val-blue").textContent = "—";
-      document.getElementById("latest-validation-badge").textContent = "NOT_LAB_VALIDATED";
-      document.getElementById("prediction-text").textContent = "—";
-      document.getElementById("ood-warning-box").hidden = true;
       document.getElementById("delta-sub").textContent = "Need at least 2 scans to compute deltas.";
       document.getElementById("delta-r").textContent = "—";
       document.getElementById("delta-g").textContent = "—";
@@ -214,31 +211,6 @@
     document.getElementById("val-red").textContent = formatChannelVal(s.red);
     document.getElementById("val-green").textContent = formatChannelVal(s.green);
     document.getElementById("val-blue").textContent = formatChannelVal(s.blue);
-
-    document.getElementById("latest-validation-badge").textContent = s.validation_status || "NOT_LAB_VALIDATED";
-    document.getElementById("prediction-text").textContent = s.prediction || "—";
-
-    const distBadge = document.getElementById("dist-badge");
-    const oodBox = document.getElementById("ood-warning-box");
-    if (s.in_distribution) {
-      distBadge.className = "badge badge-ok";
-      distBadge.textContent = "IN TRAINING RANGE";
-      oodBox.hidden = true;
-    } else {
-      distBadge.className = "badge badge-danger";
-      distBadge.textContent = "OUT OF RANGE";
-      oodBox.hidden = false;
-    }
-
-    document.getElementById("prediction-confidence").textContent =
-      s.confidence !== null && s.confidence !== undefined
-        ? `${(Number(s.confidence) * 100).toFixed(1)}%`
-        : "N/A (Uncalibrated demo / OOD)";
-    document.getElementById("prediction-distance").textContent =
-      s.nearest_distance !== null && s.nearest_distance !== undefined ? String(s.nearest_distance) : "—";
-    document.getElementById("prediction-zscore").textContent =
-      s.max_abs_z !== null && s.max_abs_z !== undefined ? String(s.max_abs_z) : "—";
-    document.getElementById("prediction-mqtt-status").textContent = s.mqtt_status || "—";
 
     renderNormalizedSwatch(s);
 
@@ -325,8 +297,8 @@
     const demoRef = refStats.Adulterated || null;
 
     if (!latest && !safeRef && !demoRef) {
-      ctx.fillStyle = "#9aa7b8";
-      ctx.font = "13px Segoe UI, sans-serif";
+      ctx.fillStyle = "#A1A1AA";
+      ctx.font = "13px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
       ctx.textAlign = "left";
       ctx.fillText("Waiting for scan or training reference data.", 24, h / 2);
       return;
@@ -350,10 +322,10 @@
     });
     const maxVal = Math.max(1200, ...(values.length ? values : [1200])) * 1.15;
 
-    ctx.strokeStyle = "#243040";
+    ctx.strokeStyle = "#27272A";
     ctx.lineWidth = 1;
-    ctx.fillStyle = "#9aa7b8";
-    ctx.font = "11px Segoe UI, sans-serif";
+    ctx.fillStyle = "#A1A1AA";
+    ctx.font = "11px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     ctx.textAlign = "right";
     for (let i = 0; i <= 4; i++) {
       const y = pad.top + (plotH * i) / 4;
@@ -386,21 +358,21 @@
         ctx.fillStyle = b.color;
         ctx.fillRect(bx, by, barW, bh);
 
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "10px Segoe UI, sans-serif";
+        ctx.fillStyle = "#FAFAFA";
+        ctx.font = "10px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(formatCompactTick(b.val), bx + barW / 2, Math.max(pad.top + 8, by - 4));
       });
 
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "12px Segoe UI, sans-serif";
+      ctx.fillStyle = "#A1A1AA";
+      ctx.font = "12px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(`${ch.key} Channel`, cx, h - 12);
     });
 
     ctx.textAlign = "left";
-    ctx.font = "11px Segoe UI, sans-serif";
-    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "11px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillStyle = "#FAFAFA";
     ctx.fillText("Current Scan (R/G/B) | Safe Mean (Amber) | Demo Mean (Slate)", pad.left, 15);
   }
 
@@ -411,8 +383,8 @@
 
     const series = (state.stats && state.stats.recent_series) || [];
     if (!series.length) {
-      ctx.fillStyle = "#9aa7b8";
-      ctx.font = "13px Segoe UI, sans-serif";
+      ctx.fillStyle = "#A1A1AA";
+      ctx.font = "13px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
       ctx.textAlign = "left";
       ctx.fillText("No scan history available yet for trend chart.", 24, h / 2);
       return;
@@ -428,10 +400,10 @@
     });
     maxVal *= 1.12;
 
-    ctx.strokeStyle = "#243040";
+    ctx.strokeStyle = "#27272A";
     ctx.lineWidth = 1;
-    ctx.fillStyle = "#9aa7b8";
-    ctx.font = "11px Segoe UI, sans-serif";
+    ctx.fillStyle = "#A1A1AA";
+    ctx.font = "11px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     ctx.textAlign = "right";
     for (let i = 0; i <= 4; i++) {
       const y = pad.top + (plotH * i) / 4;
@@ -471,8 +443,8 @@
       });
     });
 
-    ctx.fillStyle = "#9aa7b8";
-    ctx.font = "10px Segoe UI, sans-serif";
+    ctx.fillStyle = "#A1A1AA";
+    ctx.font = "10px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     ctx.textAlign = "center";
     const labelIndices = series.length === 1
       ? [0]
@@ -485,16 +457,16 @@
     });
 
     let lx = pad.left;
-    ctx.font = "11px Segoe UI, sans-serif";
+    ctx.font = "11px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     ctx.textAlign = "left";
     channels.forEach((ch) => {
       ctx.fillStyle = ch.color;
       ctx.fillRect(lx, 8, 10, 10);
-      ctx.fillStyle = "#e2e8f0";
+      ctx.fillStyle = "#FAFAFA";
       ctx.fillText(ch.label, lx + 14, 17);
       lx += 62;
     });
-    ctx.fillStyle = "#9aa7b8";
+    ctx.fillStyle = "#A1A1AA";
     ctx.fillText(`(${series.length} scan${series.length === 1 ? "" : "s"})`, lx + 4, 17);
   }
 
@@ -528,7 +500,7 @@
         const td = document.createElement("td");
         td.textContent = val;
         if (idx === 6 && !s.in_distribution) {
-          td.style.color = "#fca5a5";
+          td.style.color = "#F87171";
           td.style.fontWeight = "600";
         }
         tr.appendChild(td);
@@ -1011,7 +983,7 @@
       detailEl.textContent = data.calibration_message || "Trigger an ESP32 scan first.";
       document.getElementById("rec-raw-rgb").textContent = "—";
       document.getElementById("rec-norm-rgb").textContent = "—";
-      document.getElementById("rec-preview-swatch").style.background = "#111827";
+      document.getElementById("rec-preview-swatch").style.background = "#18181B";
       document.getElementById("rec-preview-hex").textContent = "Uncalibrated";
       document.getElementById("rec-comparisons-tbody").innerHTML =
         '<tr><td colspan="6" class="table-empty">No live reading available yet.</td></tr>';
@@ -1054,7 +1026,7 @@
         ? `${rec.approx_preview_hex} (Calibrated XYZ -> approx sRGB)`
         : `${rec.approx_preview_hex} (Relative normalized preview — not sRGB)`;
     } else {
-      swatch.style.background = "#111827";
+      swatch.style.background = "#18181B";
       hexEl.textContent = "Unavailable";
     }
 

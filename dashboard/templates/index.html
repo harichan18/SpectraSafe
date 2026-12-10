@@ -4,21 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpectraSafe — Turmeric Optical Screening &amp; Colour Calibration</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,sans-serif' font-weight='800' font-size='38' fill='%230f141b'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='800' font-size='38' fill='%230f141b'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
 </head>
 <body>
-  <div class="disclaimer-bar" role="alert">
-    <span class="badge badge-warn">NOT LAB VALIDATED</span>
-    <span>Experimental screening only — not laboratory validated. Do not use for food safety certification or lab colorimetry.</span>
-  </div>
-
   <div id="api-error-banner" class="error-banner" role="alert" hidden>
     <div class="error-banner-text">
+      <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
       <strong>Connection Error:</strong>
       <span id="api-error-message">Unable to reach Flask API.</span>
     </div>
-    <button id="error-retry-btn" class="btn btn-danger-outline" type="button">Retry Now</button>
+    <button id="error-retry-btn" class="btn btn-secondary" type="button">Retry Now</button>
   </div>
 
   <header class="topbar">
@@ -50,7 +46,8 @@
         <span class="meta-stat">Latest Scan: <strong id="overview-latest-time">—</strong></span>
         <span class="meta-stat">Refreshed: <strong id="last-refreshed-time">Never</strong></span>
         <button id="auto-poll-btn" class="btn btn-secondary" type="button" aria-pressed="true">Auto: 1s ON</button>
-        <button id="refresh-btn" class="btn btn-secondary" type="button">
+        <button id="refresh-btn" class="btn btn-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
           <span id="refresh-spinner" class="spinner" aria-hidden="true" hidden></span>
           <span id="refresh-label">Refresh</span>
         </button>
@@ -59,9 +56,9 @@
   </header>
 
   <nav class="view-tabs" aria-label="Module Navigation">
-    <button id="tab-turmeric" class="tab-btn is-active" type="button" data-view="turmeric">Turmeric Screening</button>
-    <button id="tab-calibration" class="tab-btn" type="button" data-view="calibration">Colour Calibration</button>
-    <button id="tab-recognition" class="tab-btn" type="button" data-view="recognition">Colour Recognition</button>
+    <button id="tab-turmeric" class="tab-btn is-active" type="button" data-view="turmeric"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>Turmeric Screening</button>
+    <button id="tab-calibration" class="tab-btn" type="button" data-view="calibration"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg>Colour Calibration</button>
+    <button id="tab-recognition" class="tab-btn" type="button" data-view="recognition"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>Colour Recognition</button>
   </nav>
 
   <!-- =================================================================== -->
@@ -71,10 +68,9 @@
     <section class="panel panel-wide" aria-labelledby="live-readings-heading">
       <div class="panel-header">
         <div>
-          <h2 id="live-readings-heading">Live Sensor Readings &amp; Experimental Prediction</h2>
+          <h2 id="live-readings-heading">Live Sensor Readings</h2>
           <p class="panel-sub" id="latest-scan-meta">Waiting for ESP32 scan telemetry...</p>
         </div>
-        <span class="badge badge-neutral" id="latest-validation-badge">NOT_LAB_VALIDATED</span>
       </div>
 
       <div id="empty-scan-notice" class="empty-notice">
@@ -99,37 +95,6 @@
             <strong class="rgb-value" id="val-blue">—</strong>
             <span class="rgb-unit">TCS3200 raw frequency count</span>
           </article>
-        </div>
-
-        <div class="prediction-card" id="prediction-card">
-          <div class="prediction-top">
-            <span class="prediction-kicker">Experimental ML Output</span>
-            <span class="badge" id="dist-badge">—</span>
-          </div>
-          <div class="prediction-title" id="prediction-text">—</div>
-          <div id="ood-warning-box" class="ood-warning" hidden>
-            <strong>OUT OF TRAINING RANGE — CALIBRATION REQUIRED</strong>
-            <span>Reading lies outside the verified KNN training feature envelope. Do not rely on class separation.</span>
-          </div>
-          <div class="prediction-metrics">
-            <div>
-              <span class="metric-label">Confidence</span>
-              <strong id="prediction-confidence">N/A (Uncalibrated demo model)</strong>
-            </div>
-            <div>
-              <span class="metric-label">Scaled 1-NN Distance</span>
-              <strong id="prediction-distance">—</strong>
-            </div>
-            <div>
-              <span class="metric-label">Max |z-score|</span>
-              <strong id="prediction-zscore">—</strong>
-            </div>
-            <div>
-              <span class="metric-label">MQTT Result Status</span>
-              <strong id="prediction-mqtt-status">—</strong>
-            </div>
-          </div>
-          <p class="scientific-note">Experimental screening only — not laboratory validated.</p>
         </div>
       </div>
     </section>
@@ -257,14 +222,14 @@
           <p class="panel-sub" id="history-count-sub">Deduplicated scan archive stored in SQLite</p>
         </div>
         <div class="history-actions">
-          <input type="search" id="search-input" placeholder="Search scan ID or device..." aria-label="Search scans" />
+          <div class="search-wrap"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="search-input" placeholder="Search scan ID or device..." aria-label="Search scans" /></div>
           <select id="dist-filter" aria-label="Filter by training range">
             <option value="">All Readings</option>
             <option value="true">In Training Range</option>
             <option value="false">Out of Range</option>
           </select>
           <button id="clear-filters-btn" class="btn btn-secondary" type="button">Clear</button>
-          <a class="btn btn-primary" href="/api/scans/export" download="spectrasafe_scan_history.csv">Export CSV</a>
+          <a class="btn btn-secondary" href="/api/scans/export" download="spectrasafe_scan_history.csv"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</a>
         </div>
       </div>
 
@@ -305,7 +270,7 @@
         </div>
         <div class="history-actions">
           <span class="badge badge-ok" id="base-cal-badge">COMPLETE</span>
-          <button id="base-reset-btn" class="btn btn-secondary" type="button">Reset to Default (1773 / 1419 / 1575)</button>
+          <button id="base-reset-btn" class="btn btn-danger-outline" type="button">Reset to Default (1773 / 1419 / 1575)</button>
         </div>
       </div>
 
@@ -338,7 +303,7 @@
         </div>
       </div>
 
-      <div class="stats-grid stats-grid-2" style="margin-top: 12px;">
+      <div class="stats-grid stats-grid-2">
         <div class="stat-card">
           <span class="metric-label">Sensor Stability Status</span>
           <strong id="base-stability-status">WAITING_FOR_SCAN</strong>
@@ -351,7 +316,7 @@
         </div>
       </div>
 
-      <form id="base-config-form" class="cal-form" style="margin-top: 14px;">
+      <form id="base-config-form" class="cal-form">
         <div class="form-row-4">
           <label>
             <span>Baseline Red</span>
@@ -390,7 +355,7 @@
           <select id="cal-session-select" aria-label="Select calibration session"></select>
           <input type="text" id="cal-session-input" placeholder="Session ID (e.g. cal_session_01)" aria-label="Calibration session ID" />
           <button id="cal-new-session-btn" class="btn btn-secondary" type="button">New Session</button>
-          <a id="cal-export-link" class="btn btn-primary" href="/api/calibration/export" download="spectrasafe_calibration_samples.csv">Export Calibration CSV</a>
+          <a id="cal-export-link" class="btn btn-secondary" href="/api/calibration/export" download="spectrasafe_calibration_samples.csv"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export Calibration CSV</a>
         </div>
       </div>
 
@@ -477,7 +442,7 @@
         <p class="form-hint">Enter Chart L*, a*, b* only if using a physical reference colour chart; leave blank otherwise.</p>
 
         <div class="cal-capture-actions">
-          <button id="cal-capture-btn" class="btn btn-secondary" type="button">Add Latest Live Scan</button>
+          <button id="cal-capture-btn" class="btn btn-secondary" type="button"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Add Latest Live Scan</button>
           <button id="cal-autocapture-btn" class="btn btn-secondary" type="button" aria-pressed="false">Auto-Capture Live: OFF</button>
           <button id="cal-clear-buffer-btn" class="btn btn-secondary" type="button">Clear Buffer</button>
           <button id="cal-save-sample-btn" class="btn btn-primary" type="submit">Save Swatch / Sample</button>
