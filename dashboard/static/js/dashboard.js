@@ -115,7 +115,6 @@
 
   function renderStatus(data) {
     document.getElementById("overview-total-scans").textContent = String(data.total_scans ?? 0);
-    document.getElementById("overview-latest-time").textContent = formatTimestamp(data.latest_scan_time);
 
     const c = data.components || {};
     const esp32 = c.esp32 || {};

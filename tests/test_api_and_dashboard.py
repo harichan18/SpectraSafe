@@ -42,6 +42,7 @@ def test_dashboard_and_empty_api_responses(tmp_path: Path, trained_model_path: P
     assert 'id="auto-poll-btn"' in html
     assert 'id="clear-filters-btn"' in html
     assert 'id="last-refreshed-time"' not in html
+    assert 'id="overview-latest-time"' not in html
     assert 'id="stats-heading"' not in html
     assert 'id="sys-status-heading"' not in html
 
