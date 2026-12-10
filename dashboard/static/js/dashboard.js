@@ -18,6 +18,8 @@
     lastRenderedRowId: 0,
     lastRefreshedAt: null,
     isRefreshing: false,
+    lastBarChartKey: "",
+    lastTrendChartKey: "",
 
     // Calibration & Recognition state
     calibrationSessionId: "cal_session_01",
@@ -44,6 +46,19 @@
     return parsed.toLocaleString();
   }
 
+  function formatDateOnly(isoStr) {
+    if (!isoStr) return "—";
+    const parsed = new Date(isoStr);
+    if (Number.isNaN(parsed.getTime())) return isoStr;
+    return parsed.toLocaleDateString();
+  }
+
+  function setTextIfChanged(el, text) {
+    if (el && el.textContent !== text) {
+      el.textContent = text;
+    }
+  }
+
   function pillClassForStatus(statusText) {
     const s = String(statusText || "").toUpperCase();
     if (["ONLINE", "CONNECTED", "RUNNING", "HEALTHY"].includes(s)) return "ok";
@@ -55,9 +70,12 @@
     const pill = document.getElementById(pillId);
     const label = document.getElementById(textId);
     if (!pill || !label) return;
-    pill.classList.remove("ok", "warn", "err");
-    pill.classList.add(pillClassForStatus(statusValue));
-    label.textContent = statusValue || "UNKNOWN";
+    const nextClass = pillClassForStatus(statusValue);
+    if (!pill.classList.contains(nextClass)) {
+      pill.classList.remove("ok", "warn", "err");
+      pill.classList.add(nextClass);
+    }
+    setTextIfChanged(label, statusValue || "UNKNOWN");
   }
 
   function setLoadingState(loading) {
@@ -104,8 +122,8 @@
     });
 
     if (target === "turmeric") {
-      drawBarChart();
-      drawTrendChart();
+      drawBarChart(true);
+      drawTrendChart(true);
     } else if (target === "calibration") {
       refreshCalibrationView();
     } else if (target === "recognition") {
@@ -114,7 +132,8 @@
   }
 
   function renderStatus(data) {
-    document.getElementById("overview-total-scans").textContent = String(data.total_scans ?? 0);
+    setTextIfChanged(document.getElementById("overview-total-scans"), String(data.total_scans ?? 0));
+    setTextIfChanged(document.getElementById("overview-latest-time"), formatDateOnly(data.latest_scan_time));
 
     const c = data.components || {};
     const esp32 = c.esp32 || {};
@@ -211,9 +230,13 @@
   function prepareCanvas(canvas, logicalHeight) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cssWidth = Math.max(320, Math.floor(canvas.parentElement ? canvas.parentElement.clientWidth - 20 : 560));
-    canvas.width = Math.floor(cssWidth * dpr);
-    canvas.height = Math.floor(logicalHeight * dpr);
-    canvas.style.height = `${logicalHeight}px`;
+    const targetW = Math.floor(cssWidth * dpr);
+    const targetH = Math.floor(logicalHeight * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+      canvas.style.height = `${logicalHeight}px`;
+    }
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssWidth, logicalHeight);
@@ -225,15 +248,21 @@
     return String(Math.round(num));
   }
 
-  function drawBarChart() {
+  function drawBarChart(force = false) {
     const canvas = document.getElementById("rgb-bar-chart");
     if (!canvas || document.getElementById("view-turmeric").hidden) return;
-    const { ctx, w, h } = prepareCanvas(canvas, 240);
+    const cssWidth = Math.max(320, Math.floor(canvas.parentElement ? canvas.parentElement.clientWidth - 20 : 560));
 
     const latest = state.latestScan;
     const refStats = (state.stats && state.stats.training_reference_stats) || {};
     const safeRef = refStats.Safe || null;
     const demoRef = refStats.Adulterated || null;
+
+    const chartKey = `${cssWidth}|${latest ? `${latest.id}:${latest.red}:${latest.green}:${latest.blue}` : "none"}|${Boolean(safeRef)}|${Boolean(demoRef)}`;
+    if (!force && state.lastBarChartKey === chartKey) return;
+    state.lastBarChartKey = chartKey;
+
+    const { ctx, w, h } = prepareCanvas(canvas, 240);
 
     if (!latest && !safeRef && !demoRef) {
       ctx.fillStyle = "#A1A1AA";
@@ -315,12 +344,17 @@
     ctx.fillText("Current Scan (R/G/B) | Safe Mean (Amber) | Demo Mean (Slate)", pad.left, 15);
   }
 
-  function drawTrendChart() {
+  function drawTrendChart(force = false) {
     const canvas = document.getElementById("rgb-trend-chart");
     if (!canvas || document.getElementById("view-turmeric").hidden) return;
-    const { ctx, w, h } = prepareCanvas(canvas, 315);
-
+    const cssWidth = Math.max(320, Math.floor(canvas.parentElement ? canvas.parentElement.clientWidth - 20 : 560));
     const series = (state.stats && state.stats.recent_series) || [];
+    const lastPt = series.length ? series[series.length - 1] : null;
+    const chartKey = `${cssWidth}|${series.length}|${series[0]?.scan_id ?? ""}|${lastPt ? `${lastPt.scan_id}:${lastPt.red}:${lastPt.green}:${lastPt.blue}` : "none"}`;
+    if (!force && state.lastTrendChartKey === chartKey) return;
+    state.lastTrendChartKey = chartKey;
+
+    const { ctx, w, h } = prepareCanvas(canvas, 315);
     if (!series.length) {
       ctx.fillStyle = "#A1A1AA";
       ctx.font = "13px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
@@ -413,8 +447,14 @@
     const tbody = document.getElementById("scans-tbody");
     const sub = document.getElementById("history-count-sub");
     if (sub) {
-      sub.textContent = `Showing ${scans.length} of ${totalCount ?? scans.length} deduplicated scan(s) in SQLite`;
+      setTextIfChanged(sub, `Showing ${scans.length} of ${totalCount ?? scans.length} deduplicated scan(s) in SQLite`);
     }
+
+    const renderKey = !scans || !scans.length
+      ? "empty"
+      : `${totalCount ?? scans.length}|${scans.map((s) => `${s.id}:${s.mqtt_status}`).join(",")}`;
+    if (tbody.dataset.renderKey === renderKey) return;
+    tbody.dataset.renderKey = renderKey;
 
     if (!scans || !scans.length) {
       tbody.innerHTML = '<tr><td colspan="9" class="table-empty">No matching scan records found.</td></tr>';
@@ -649,6 +689,12 @@
 
   function renderCalibrationSamplesTable(samples) {
     const tbody = document.getElementById("cal-samples-tbody");
+    const renderKey = !samples || !samples.length
+      ? "empty"
+      : samples.map((s) => `${s.calibration_session_id}:${s.sample_id}:${s.repeat_count}:${s.created_at}`).join("|");
+    if (tbody.dataset.renderKey === renderKey) return;
+    tbody.dataset.renderKey = renderKey;
+
     if (!samples || !samples.length) {
       tbody.innerHTML = '<tr><td colspan="11" class="table-empty">No calibration samples saved in this session yet.</td></tr>';
       return;
@@ -1003,37 +1049,49 @@
 
     const compTbody = document.getElementById("rec-comparisons-tbody");
     const refs = rec.references || [];
-    if (!refs.length) {
-      compTbody.innerHTML = '<tr><td colspan="6" class="table-empty">No optional swatch palette recorded — using automatic baseline relative analysis.</td></tr>';
-    } else {
-      compTbody.innerHTML = "";
-      refs.forEach((item) => {
-        const tr = document.createElement("tr");
-        const refValStr = item.lab
-          ? `Lab(${item.lab.L}, ${item.lab.a}, ${item.lab.b})`
-          : (item.norm_rgb ? `Norm(${item.norm_rgb.red}, ${item.norm_rgb.green}, ${item.norm_rgb.blue})` : "—");
-        const distStr = item.delta_e_2000 !== null && item.delta_e_2000 !== undefined
-          ? `ΔE ${item.delta_e_2000}`
-          : String(item.relative_distance ?? "—");
-        [
-          item.sample_id,
-          item.colour_family,
-          item.shade_name,
-          refValStr,
-          item.lab_source,
-          distStr,
-        ].forEach((val) => {
-          const td = document.createElement("td");
-          td.textContent = val;
-          tr.appendChild(td);
+    const compKey = !refs.length
+      ? "empty"
+      : refs.map((item) => `${item.sample_id}:${item.delta_e_2000 ?? item.relative_distance ?? ""}`).join("|");
+    if (compTbody.dataset.renderKey !== compKey) {
+      compTbody.dataset.renderKey = compKey;
+      if (!refs.length) {
+        compTbody.innerHTML = '<tr><td colspan="6" class="table-empty">No optional swatch palette recorded — using automatic baseline relative analysis.</td></tr>';
+      } else {
+        compTbody.innerHTML = "";
+        refs.forEach((item) => {
+          const tr = document.createElement("tr");
+          const refValStr = item.lab
+            ? `Lab(${item.lab.L}, ${item.lab.a}, ${item.lab.b})`
+            : (item.norm_rgb ? `Norm(${item.norm_rgb.red}, ${item.norm_rgb.green}, ${item.norm_rgb.blue})` : "—");
+          const distStr = item.delta_e_2000 !== null && item.delta_e_2000 !== undefined
+            ? `ΔE ${item.delta_e_2000}`
+            : String(item.relative_distance ?? "—");
+          [
+            item.sample_id,
+            item.colour_family,
+            item.shade_name,
+            refValStr,
+            item.lab_source,
+            distStr,
+          ].forEach((val) => {
+            const td = document.createElement("td");
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          compTbody.appendChild(tr);
         });
-        compTbody.appendChild(tr);
-      });
+      }
     }
   }
 
   function renderRecognitionHistory(history) {
     const tbody = document.getElementById("rec-history-tbody");
+    const renderKey = !history || !history.length
+      ? "empty"
+      : history.map((r) => `${r.id ?? r.created_at}:${r.scan_id ?? ""}`).join("|");
+    if (tbody.dataset.renderKey === renderKey) return;
+    tbody.dataset.renderKey = renderKey;
+
     if (!history || !history.length) {
       tbody.innerHTML = '<tr><td colspan="11" class="table-empty">No colour recognition measurements recorded yet.</td></tr>';
       return;
@@ -1156,7 +1214,10 @@
     const seq = ++state.requestSeq;
     const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
-    setLoadingState(true);
+    const showBusyIndicator = trigger !== "poll";
+    if (showBusyIndicator) {
+      setLoadingState(true);
+    }
 
     const search = document.getElementById("search-input").value.trim();
     const distFilter = document.getElementById("dist-filter").value;
@@ -1207,7 +1268,9 @@
       if (state.activeController === controller) {
         state.activeController = null;
         state.activeTrigger = null;
-        setLoadingState(false);
+        if (state.isRefreshing) {
+          setLoadingState(false);
+        }
         scheduleNextPoll();
       }
     }
@@ -1305,8 +1368,8 @@
   });
 
   window.addEventListener("resize", () => {
-    drawBarChart();
-    drawTrendChart();
+    drawBarChart(true);
+    drawTrendChart(true);
   });
 
   window.__spectrasafeDashboard = {
