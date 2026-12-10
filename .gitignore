@@ -1,0 +1,40 @@
+# Environment & Secret Files (NEVER COMMIT)
+.env
+.env.local
+.env.*.local
+firmware/config.h
+**/config.h
+SpectraSafe/SpectraSafe.ino
+*.key
+*.p12
+*.pfx
+
+# Browser / Test Artifacts
+.playwright-mcp/
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime Databases & Logs
+database/*.db
+database/*.db-wal
+database/*.db-shm
+database/*.sqlite
+database/*.sqlite3
+logs/
+*.log
+
+# OS / IDE Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

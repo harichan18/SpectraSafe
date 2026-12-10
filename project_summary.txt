@@ -1,0 +1,98 @@
+SpectraSafe Project - File Tree Structure with Sizes and Types
+================================================================
+
+TOP-LEVEL DIRECTORY (d:\SpectraSafe):
+  .cursorrules                    [896 bytes] - Text configuration
+  .env                            [804 bytes] - Environment variables
+  .env.example                    [803 bytes] - Environment template
+  .gitignore                      [438 bytes] - Git ignore rules
+  LOVABLE.md                      [896 bytes] - Project notes
+  README.md                       [10,099 bytes] - Project overview
+  Start_SpectraSafe.bat           [432 bytes] - Startup script
+  analyze_dataset.py              [4,700 bytes] - Dataset analysis script
+  confusion_matrix.png            [60,031 bytes] - Image (confusion matrix)
+  train_knn.py                    [23,115 bytes] - KNN training script
+  certificates/                   [Directory]
+    emqxsl-ca.crt                 [1,317 bytes] - CA certificate
+  dashboard/                      [Directory]
+    static/                       [Directory]
+      css/styles.css              [15,334 bytes] - CSS stylesheet
+      js/dashboard.js             [59,463 bytes] - JavaScript dashboard
+    templates/                    [Directory]
+      index.html                  [31,424 bytes] - HTML template
+  database/                       [Directory]
+    spectrasafe.db                [71,744 bytes] - SQLite database
+  dataset/                        [Directory]
+    safe.csv                      [1,803 bytes] - Safe dataset CSV
+    adulterated_demo.csv          [2,439 bytes] - Demo dataset CSV
+    real/                         [Directory]
+      README.md                   [1,944 bytes] - Dataset README
+      collection_template.csv     [31 bytes] - Collection template
+  docs/                           [Directory]
+    DEPLOYMENT_GUIDE.md           [4,505 bytes] - Deployment documentation
+    HARDWARE_WIRING.md            [3,640 bytes] - Hardware wiring guide
+    ML_VALIDATION.md              [6,871 bytes] - ML validation report
+    MQTT_CONFIGURATION.md         [6,484 bytes] - MQTT configuration guide
+    SYSTEM_ARCHITECTURE.md        [12,259 bytes] - System architecture diagram
+  firmware/                       [Directory]
+    config.example.h              [1,264 bytes] - Config example header
+    config.h                      [916 bytes] - Firmware config
+    spectrasafe_mqtt.ino          [15,006 bytes] - Arduino firmware
+  models/                         [Directory]
+    model_metadata.json           [2,451 bytes] - Model metadata JSON
+    spectrasafe_knn.joblib        [14,336 bytes] - Trained KNN model
+  python/                         [Directory]
+    __init__.py                   [78 bytes] - Python package init
+    app.py                        [28,185 bytes] - Main Flask/Python app
+    colour_calibration.py         [41,882 bytes] - Colour calibration module
+    config.py                     [3,308 bytes] - Python config
+    data_collector.py             [12,116 bytes] - Data collection module
+    database.py                   [33,892 bytes] - Python database interface
+    ml_engine.py                  [8,394 bytes] - ML engine module
+    mqtt_receiver.py              [24,000 bytes] - MQTT receiver module
+    run_system.py                 [1,802 bytes] - System runner script
+    utils.py                      [6,157 bytes] - Utility functions
+  requirements.txt                [348 bytes] - Python dependencies
+  results/                        [Directory]
+    3d_color_space.png            [486,410 bytes] - 3D color space visualization
+    confusion_matrix.png          [60,055 bytes] - Confusion matrix image
+    feature_correlations.png      [76,995 bytes] - Feature correlation plot
+    feature_relationships.png     [216,698 bytes] - Feature relationships plot
+    rgb_distributions.png         [412,109 bytes] - RGB distribution histogram
+  tests/                          [Directory]
+    conftest.py                   [1,005 bytes] - Test configuration
+    test_api_and_dashboard.py     [6,910 bytes] - API and dashboard tests
+    test_colour_calibration.py    [19,012 bytes] - Colour calibration tests
+    test_data_collector.py        [2,221 bytes] - Data collector tests
+    test_database.py              [2,473 bytes] - Database tests
+    test_ml_engine.py             [2,898 bytes] - ML engine tests
+    test_mqtt_receiver.py         [7,823 bytes] - MQTT receiver tests
+    test_validation_and_parsing.py [3,024 bytes] - Validation and parsing tests
+
+FILE TYPES DISTRIBUTION:
+  Python (.py):                  11 files, total ~225K
+  Images (.png):                  7 files, total ~974K
+  Documentation (.md):           7 files, total ~34K
+  Arduino (.ino):                 2 files, total ~30K
+  CSS (.css):                     1 file, ~15K
+  JavaScript (.js):               1 file, ~59K
+  SQLite (.db):                   1 file, ~72K
+  CSV (.csv):                     3 files, total ~4.6K
+  JSON (.json):                   1 file, ~2.5K
+  Joblib (.joblib):               1 file, ~14K
+  Header (.h):                    1 file, ~1.3K
+  Configuration (.h,.cfg):        2 files, ~2.2K
+  Batch (.bat):                   1 file, ~432 bytes
+  Text config (.env, .gitignore): 4 files, total ~2.1K
+
+KEY DIRECTORIES BY SIZE:
+  results/     : ~1.8M - Machine learning visualization results
+  python/      : ~225K - Python source code and modules
+  dashboard/   : ~106K - Web dashboard assets
+  database/    : ~72K - SQLite database
+  models/      : ~17K - Trained models and metadata
+  firmware/    : ~17K - Embedded firmware source
+  dataset/     : ~4.6K - CSV datasets
+  tests/       : ~38K - Test suite
+
+TOTAL PROJECT SIZE (excluding .venv, __pycache__, build artifacts): ~3.1M across 97 files

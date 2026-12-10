@@ -1,0 +1,116 @@
+{
+  "model_type": "KNeighborsClassifier",
+  "n_neighbors": 5,
+  "metric": "euclidean",
+  "feature_names": [
+    "R",
+    "G",
+    "B"
+  ],
+  "classes": [
+    "Adulterated",
+    "Safe"
+  ],
+  "dataset_mode": "demo",
+  "has_sample_id": false,
+  "is_lab_validated": false,
+  "validation_status": "NOT_LAB_VALIDATED",
+  "dataset_sources": [
+    "dataset/safe.csv",
+    "dataset/adulterated_demo.csv"
+  ],
+  "total_rows": 198,
+  "metrics": {
+    "k": 5,
+    "test_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "labels": [
+      "Adulterated",
+      "Safe"
+    ],
+    "test_size": 40,
+    "train_size": 158
+  },
+  "distribution_stats": {
+    "feature_stats": {
+      "R": {
+        "min": 804.0,
+        "max": 1044.0,
+        "mean": 925.0759493670886,
+        "std": 118.95901561567581,
+        "p01": 804.0,
+        "p99": 1043.0
+      },
+      "G": {
+        "min": 616.0,
+        "max": 796.0,
+        "mean": 707.0949367088608,
+        "std": 89.02735946806888,
+        "p01": 616.0,
+        "p99": 796.0
+      },
+      "B": {
+        "min": 696.0,
+        "max": 847.0,
+        "mean": 773.2215189873418,
+        "std": 74.01134222157786,
+        "p01": 697.14,
+        "p99": 847.0
+      }
+    },
+    "class_stats": {
+      "Adulterated": {
+        "R": {
+          "mean": 804.6025641025641,
+          "std": 0.4893675559998028,
+          "min": 804.0,
+          "max": 805.0
+        },
+        "G": {
+          "mean": 616.9358974358975,
+          "std": 0.4624279178684983,
+          "min": 616.0,
+          "max": 618.0
+        },
+        "B": {
+          "mean": 698.2692307692307,
+          "std": 0.5921078583977174,
+          "min": 696.0,
+          "max": 699.0
+        }
+      },
+      "Safe": {
+        "R": {
+          "mean": 1042.5375,
+          "std": 0.5230618988226919,
+          "min": 1042.0,
+          "max": 1044.0
+        },
+        "G": {
+          "mean": 795.0,
+          "std": 0.806225774829855,
+          "min": 794.0,
+          "max": 796.0
+        },
+        "B": {
+          "mean": 846.3,
+          "std": 0.45825756949558405,
+          "min": 846.0,
+          "max": 847.0
+        }
+      }
+    },
+    "train_1nn_distance": {
+      "p95": 0.0,
+      "p99": 0.00840625651468685,
+      "max": 0.00840625651468685
+    },
+    "ood_thresholds": {
+      "max_scaled_nn_distance": 1.5,
+      "max_abs_z_score": 3.0
+    }
+  },
+  "trained_at_utc": "2026-12-10T17:10:19+00:00"
+}

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpectraSafe — Turmeric Optical Screening &amp; Colour Calibration</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,sans-serif' font-weight='800' font-size='38' fill='%230f141b'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="disclaimer-bar" role="alert">
+    <span class="badge badge-warn">NOT LAB VALIDATED</span>
+    <span>Experimental screening only — not laboratory validated. Do not use for food safety certification or lab colorimetry.</span>
+  </div>
+
+  <div id="api-error-banner" class="error-banner" role="alert" hidden>
+    <div class="error-banner-text">
+      <strong>Connection Error:</strong>
+      <span id="api-error-message">Unable to reach Flask API.</span>
+    </div>
+    <button id="error-retry-btn" class="btn btn-danger-outline" type="button">Retry Now</button>
+  </div>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div>
+        <h1>SpectraSafe</h1>
+        <p class="subtitle">IoT TCS3200 Optical Screening, Calibration &amp; Cloud Telemetry</p>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <div class="status-pills" aria-label="Live connection states">
+        <div class="pill" id="pill-esp32">
+          <span class="dot"></span>
+          <span>ESP32: <strong id="status-esp32">UNKNOWN</strong></span>
+        </div>
+        <div class="pill" id="pill-mqtt">
+          <span class="dot"></span>
+          <span>EMQX TLS: <strong id="status-mqtt">DISCONNECTED</strong></span>
+        </div>
+        <div class="pill" id="pill-receiver">
+          <span class="dot"></span>
+          <span>Receiver: <strong id="status-receiver">STOPPED</strong></span>
+        </div>
+      </div>
+      <div class="controls-row">
+        <span class="meta-stat">Total Scans: <strong id="overview-total-scans">0</strong></span>
+        <span class="meta-stat">Latest Scan: <strong id="overview-latest-time">—</strong></span>
+        <span class="meta-stat">Refreshed: <strong id="last-refreshed-time">Never</strong></span>
+        <button id="auto-poll-btn" class="btn btn-secondary" type="button" aria-pressed="true">Auto: 1s ON</button>
+        <button id="refresh-btn" class="btn btn-secondary" type="button">
+          <span id="refresh-spinner" class="spinner" aria-hidden="true" hidden></span>
+          <span id="refresh-label">Refresh</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="view-tabs" aria-label="Module Navigation">
+    <button id="tab-turmeric" class="tab-btn is-active" type="button" data-view="turmeric">Turmeric Screening</button>
+    <button id="tab-calibration" class="tab-btn" type="button" data-view="calibration">Colour Calibration</button>
+    <button id="tab-recognition" class="tab-btn" type="button" data-view="recognition">Colour Recognition</button>
+  </nav>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 1: EXISTING TURMERIC SCREENING DASHBOARD                       -->
+  <!-- =================================================================== -->
+  <main id="view-turmeric" class="dashboard-grid">
+    <section class="panel panel-wide" aria-labelledby="live-readings-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="live-readings-heading">Live Sensor Readings &amp; Experimental Prediction</h2>
+          <p class="panel-sub" id="latest-scan-meta">Waiting for ESP32 scan telemetry...</p>
+        </div>
+        <span class="badge badge-neutral" id="latest-validation-badge">NOT_LAB_VALIDATED</span>
+      </div>
+
+      <div id="empty-scan-notice" class="empty-notice">
+        No scans recorded in SQLite yet. Press the ESP32 push button (GPIO 32) or run
+        <code>.venv\Scripts\python.exe -m python.mqtt_receiver --simulate</code> to test end-to-end ingestion.
+      </div>
+
+      <div class="live-layout" id="live-content" hidden>
+        <div class="rgb-cards">
+          <article class="rgb-card rgb-red">
+            <span class="rgb-label">Red Channel (S2=L, S3=L)</span>
+            <strong class="rgb-value" id="val-red">—</strong>
+            <span class="rgb-unit">TCS3200 raw frequency count</span>
+          </article>
+          <article class="rgb-card rgb-green">
+            <span class="rgb-label">Green Channel (S2=H, S3=H)</span>
+            <strong class="rgb-value" id="val-green">—</strong>
+            <span class="rgb-unit">TCS3200 raw frequency count</span>
+          </article>
+          <article class="rgb-card rgb-blue">
+            <span class="rgb-label">Blue Channel (S2=L, S3=H)</span>
+            <strong class="rgb-value" id="val-blue">—</strong>
+            <span class="rgb-unit">TCS3200 raw frequency count</span>
+          </article>
+        </div>
+
+        <div class="prediction-card" id="prediction-card">
+          <div class="prediction-top">
+            <span class="prediction-kicker">Experimental ML Output</span>
+            <span class="badge" id="dist-badge">—</span>
+          </div>
+          <div class="prediction-title" id="prediction-text">—</div>
+          <div id="ood-warning-box" class="ood-warning" hidden>
+            <strong>OUT OF TRAINING RANGE — CALIBRATION REQUIRED</strong>
+            <span>Reading lies outside the verified KNN training feature envelope. Do not rely on class separation.</span>
+          </div>
+          <div class="prediction-metrics">
+            <div>
+              <span class="metric-label">Confidence</span>
+              <strong id="prediction-confidence">N/A (Uncalibrated demo model)</strong>
+            </div>
+            <div>
+              <span class="metric-label">Scaled 1-NN Distance</span>
+              <strong id="prediction-distance">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Max |z-score|</span>
+              <strong id="prediction-zscore">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">MQTT Result Status</span>
+              <strong id="prediction-mqtt-status">—</strong>
+            </div>
+          </div>
+          <p class="scientific-note">Experimental screening only — not laboratory validated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="rgb-viz-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="rgb-viz-heading">RGB Channel Comparison &amp; Color Preview</h2>
+          <p class="panel-sub">Latest scan compared with training cluster reference means</p>
+        </div>
+      </div>
+      <div class="viz-split">
+        <div class="swatch-box">
+          <div class="color-swatch" id="color-swatch" aria-label="Normalized color preview"></div>
+          <div class="swatch-caption">
+            <strong>Normalized Preview</strong>
+            <span id="swatch-hex">#000000</span>
+            <small>Proportional normalization of raw TCS3200 counts (not calibrated sRGB).</small>
+          </div>
+        </div>
+        <div class="comparison-box" id="scan-delta-box">
+          <h3>Successive Scan Comparison</h3>
+          <p class="delta-sub" id="delta-sub">Need at least 2 scans to compute deltas.</p>
+          <div class="delta-grid">
+            <div><span>&Delta; Red</span><strong id="delta-r">—</strong></div>
+            <div><span>&Delta; Green</span><strong id="delta-g">—</strong></div>
+            <div><span>&Delta; Blue</span><strong id="delta-b">—</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="rgb-bar-chart" width="560" height="240" aria-label="RGB bar chart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="rgb-history-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="rgb-history-heading">Historical RGB Trend (Last 20 Scans)</h2>
+          <p class="panel-sub">Chronological sensor channel counts</p>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="rgb-trend-chart" width="560" height="315" aria-label="Historical RGB line chart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel panel-wide" aria-labelledby="stats-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="stats-heading">Scan Telemetry Statistics</h2>
+          <p class="panel-sub">Live database summary across all stored scans</p>
+        </div>
+        <span class="badge badge-neutral" id="stats-breakdown-badge">No scans yet</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="metric-label">Average RGB</span>
+          <strong id="stat-avg-rgb">—</strong>
+          <small>Mean R / G / B across recorded scans</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Red Range (Min – Max)</span>
+          <strong id="stat-range-r">—</strong>
+          <small>Observed Red channel bounds</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Green Range (Min – Max)</span>
+          <strong id="stat-range-g">—</strong>
+          <small>Observed Green channel bounds</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Blue Range (Min – Max)</span>
+          <strong id="stat-range-b">—</strong>
+          <small>Observed Blue channel bounds</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Training Range Split</span>
+          <strong id="stat-range-split">0 In / 0 Out</strong>
+          <small id="stat-label-summary">No classifications yet</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-wide" aria-labelledby="sys-status-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="sys-status-heading">System Infrastructure Status</h2>
+          <p class="panel-sub">Actual runtime state read from SQLite &amp; ML artifact (no simulated status)</p>
+        </div>
+      </div>
+      <div class="sys-grid">
+        <div class="sys-card">
+          <div class="sys-head"><span>ESP32 Edge Node</span><strong id="diag-esp32-state">—</strong></div>
+          <p id="diag-esp32-detail">—</p>
+          <small id="diag-esp32-time">—</small>
+        </div>
+        <div class="sys-card">
+          <div class="sys-head"><span>EMQX Cloud Broker</span><strong id="diag-mqtt-state">—</strong></div>
+          <p id="diag-mqtt-detail">—</p>
+          <small id="diag-mqtt-host">—</small>
+        </div>
+        <div class="sys-card">
+          <div class="sys-head"><span>Python MQTT Receiver</span><strong id="diag-rx-state">—</strong></div>
+          <p id="diag-rx-detail">—</p>
+          <small id="diag-rx-time">—</small>
+        </div>
+        <div class="sys-card">
+          <div class="sys-head"><span>SQLite Storage</span><strong id="diag-db-state">—</strong></div>
+          <p id="diag-db-detail">—</p>
+          <small id="diag-db-path">—</small>
+        </div>
+        <div class="sys-card">
+          <div class="sys-head"><span>KNN ML Engine</span><strong id="diag-ml-state">—</strong></div>
+          <p id="diag-ml-detail">—</p>
+          <small id="diag-ml-meta">—</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-wide" aria-labelledby="history-heading">
+      <div class="panel-header history-header">
+        <div>
+          <h2 id="history-heading">Scan History</h2>
+          <p class="panel-sub" id="history-count-sub">Deduplicated scan archive stored in SQLite</p>
+        </div>
+        <div class="history-actions">
+          <input type="search" id="search-input" placeholder="Search scan ID or device..." aria-label="Search scans" />
+          <select id="dist-filter" aria-label="Filter by training range">
+            <option value="">All Readings</option>
+            <option value="true">In Training Range</option>
+            <option value="false">Out of Range</option>
+          </select>
+          <button id="clear-filters-btn" class="btn btn-secondary" type="button">Clear</button>
+          <a class="btn btn-primary" href="/api/scans/export" download="spectrasafe_scan_history.csv">Export CSV</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scan ID</th>
+              <th>Device</th>
+              <th>Timestamp (Local)</th>
+              <th>Red</th>
+              <th>Green</th>
+              <th>Blue</th>
+              <th>Experimental Prediction</th>
+              <th>Validation Status</th>
+              <th>MQTT Status</th>
+            </tr>
+          </thead>
+          <tbody id="scans-tbody">
+            <tr>
+              <td colspan="9" class="table-empty">Loading scan history...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 2: COLOUR CALIBRATION MODE (AUTOMATIC SENSOR BASELINE)         -->
+  <!-- =================================================================== -->
+  <section id="view-calibration" class="dashboard-grid" hidden>
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2>SENSOR BASELINE CALIBRATION</h2>
+          <p class="panel-sub">Automatic relative TCS3200 normalization (Raw / Baseline). Not laboratory white or CIE XYZ/Lab calibration.</p>
+        </div>
+        <div class="history-actions">
+          <span class="badge badge-ok" id="base-cal-badge">COMPLETE</span>
+          <button id="base-reset-btn" class="btn btn-secondary" type="button">Reset to Default (1773 / 1419 / 1575)</button>
+        </div>
+      </div>
+
+      <div id="base-feedback-box" class="cal-feedback" hidden></div>
+
+      <div class="stats-grid stats-grid-4">
+        <div class="stat-card">
+          <span class="metric-label">Baseline Red / Green / Blue</span>
+          <strong id="base-active-triplet">1773 / 1419 / 1575</strong>
+          <small>
+            R: <strong id="base-val-r">1773</strong> |
+            G: <strong id="base-val-g">1419</strong> |
+            B: <strong id="base-val-b">1575</strong>
+          </small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Live Raw RGB</span>
+          <strong id="base-live-raw">—</strong>
+          <small id="base-live-scan-id">Waiting for live scan...</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Normalized RGB (Raw / Baseline)</span>
+          <strong id="base-live-norm">—</strong>
+          <small id="base-live-median">Median filter: —</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Baseline Deviation (%)</span>
+          <strong id="base-live-dev">—</strong>
+          <small id="base-tol-label">Tolerance: &plusmn;5.0%</small>
+        </div>
+      </div>
+
+      <div class="stats-grid stats-grid-2" style="margin-top: 12px;">
+        <div class="stat-card">
+          <span class="metric-label">Sensor Stability Status</span>
+          <strong id="base-stability-status">WAITING_FOR_SCAN</strong>
+          <small id="base-stability-detail">Monitoring per-channel variation around baseline.</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Baseline Calibration Status</span>
+          <strong id="base-cal-status-text">COMPLETE (Default Sensor Baseline Active)</strong>
+          <small>Manual dark/white capture is optional; normalization works automatically on startup.</small>
+        </div>
+      </div>
+
+      <form id="base-config-form" class="cal-form" style="margin-top: 14px;">
+        <div class="form-row-4">
+          <label>
+            <span>Baseline Red</span>
+            <input type="number" step="0.1" min="1" id="base-input-r" value="1773" required />
+          </label>
+          <label>
+            <span>Baseline Green</span>
+            <input type="number" step="0.1" min="1" id="base-input-g" value="1419" required />
+          </label>
+          <label>
+            <span>Baseline Blue</span>
+            <input type="number" step="0.1" min="1" id="base-input-b" value="1575" required />
+          </label>
+          <label>
+            <span>Stability Tolerance (&plusmn;%)</span>
+            <input type="number" step="0.5" min="0.5" max="100" id="base-input-tol" value="5" required />
+          </label>
+        </div>
+        <div class="cal-capture-actions" style="align-items: center;">
+          <label class="inline-check">
+            <input type="checkbox" id="base-input-rolling" />
+            <span>Enable optional rolling baseline correction (tight &plusmn;2.5% baseline lock only; never updates on arbitrary objects)</span>
+          </label>
+          <button id="base-save-btn" class="btn btn-primary" type="submit">Save Baseline</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2>Optional Reference Swatch Palette &amp; Advanced Calibration</h2>
+          <p class="panel-sub">Not required for baseline normalization. Capture repeated swatch scans here only if building a named shade palette or CIE Lab chart model.</p>
+        </div>
+        <div class="history-actions">
+          <select id="cal-session-select" aria-label="Select calibration session"></select>
+          <input type="text" id="cal-session-input" placeholder="Session ID (e.g. cal_session_01)" aria-label="Calibration session ID" />
+          <button id="cal-new-session-btn" class="btn btn-secondary" type="button">New Session</button>
+          <a id="cal-export-link" class="btn btn-primary" href="/api/calibration/export" download="spectrasafe_calibration_samples.csv">Export Calibration CSV</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="metric-label">Optional Dark Ref</span>
+          <strong id="cal-dark-status">Optional</strong>
+          <small id="cal-dark-median">—</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Optional White Ref</span>
+          <strong id="cal-white-status">Optional</strong>
+          <small id="cal-white-median">—</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Measured Swatches</span>
+          <strong id="cal-swatch-count">0 Swatch(es)</strong>
+          <small id="cal-chart-count">0 / 4 with Chart CIE Lab</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Optional CIE XYZ/Lab Status</span>
+          <strong id="cal-ccm-status">RELATIVE_BASELINE_ONLY</strong>
+          <small id="cal-ccm-message">Baseline normalization active; CIE matrix optional.</small>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Matrix Fit Residual (&Delta;E2000)</span>
+          <strong id="cal-fit-residual">—</strong>
+          <small id="cal-fit-cond">No CIE chart matrix fitted</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>1. Optional Repeated Swatch / Reference Capture</h2>
+          <p class="panel-sub" id="cal-live-scan-banner">Latest live ESP32 scan: waiting...</p>
+        </div>
+      </div>
+
+      <div id="cal-feedback-box" class="cal-feedback" hidden></div>
+
+      <form id="cal-sample-form" class="cal-form">
+        <div class="form-row">
+          <label>
+            <span>Reference / Sample Type</span>
+            <select id="cal-sample-type">
+              <option value="dark_reference">Dark Reference (Optional)</option>
+              <option value="white_reference">Matte White Reference (Optional)</option>
+              <option value="swatch" selected>Known Colour Swatch</option>
+            </select>
+          </label>
+          <label>
+            <span>Sample ID</span>
+            <input type="text" id="cal-sample-id" placeholder="e.g. PINK_ROSE_01" required />
+          </label>
+        </div>
+
+        <div class="form-row" id="cal-swatch-fields">
+          <label>
+            <span>Colour Family</span>
+            <input type="text" id="cal-colour-family" placeholder="e.g. Pink, Red, Green, Blue, Yellow, Orange" />
+          </label>
+          <label>
+            <span>Shade Name</span>
+            <input type="text" id="cal-shade-name" placeholder="e.g. Rose Pink" />
+          </label>
+        </div>
+
+        <div class="form-row-3" id="cal-chart-lab-fields">
+          <label>
+            <span>Chart L* (optional)</span>
+            <input type="number" step="0.01" min="0" max="100" id="cal-ref-l" placeholder="e.g. 65.5" />
+          </label>
+          <label>
+            <span>Chart a* (optional)</span>
+            <input type="number" step="0.01" id="cal-ref-a" placeholder="e.g. 38.2" />
+          </label>
+          <label>
+            <span>Chart b* (optional)</span>
+            <input type="number" step="0.01" id="cal-ref-b" placeholder="e.g. 5.1" />
+          </label>
+        </div>
+        <p class="form-hint">Enter Chart L*, a*, b* only if using a physical reference colour chart; leave blank otherwise.</p>
+
+        <div class="cal-capture-actions">
+          <button id="cal-capture-btn" class="btn btn-secondary" type="button">Add Latest Live Scan</button>
+          <button id="cal-autocapture-btn" class="btn btn-secondary" type="button" aria-pressed="false">Auto-Capture Live: OFF</button>
+          <button id="cal-clear-buffer-btn" class="btn btn-secondary" type="button">Clear Buffer</button>
+          <button id="cal-save-sample-btn" class="btn btn-primary" type="submit">Save Swatch / Sample</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>2. Buffered Repeated Measurements</h2>
+          <p class="panel-sub" id="cal-buffer-summary">0 readings buffered — median R/G/B computed automatically</p>
+        </div>
+      </div>
+
+      <div class="stats-grid stats-grid-3">
+        <div class="stat-card">
+          <span class="metric-label">Repeat Count</span>
+          <strong id="cal-buf-count">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Median RGB</span>
+          <strong id="cal-buf-median">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="metric-label">Latest Buffered</span>
+          <strong id="cal-buf-latest">—</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap cal-buffer-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Source Scan ID</th>
+              <th>Raw Red</th>
+              <th>Raw Green</th>
+              <th>Raw Blue</th>
+            </tr>
+          </thead>
+          <tbody id="cal-buffer-tbody">
+            <tr><td colspan="5" class="table-empty">Press the ESP32 scan button and click "Add Latest Live Scan" (or enable Auto-Capture).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2>Saved Reference Swatches &amp; Samples</h2>
+          <p class="panel-sub">Stored in SQLite table <code>calibration_samples</code> (isolated from turmeric ML datasets)</p>
+        </div>
+        <div class="history-actions">
+          <select id="cal-type-filter" aria-label="Filter calibration samples">
+            <option value="">All Sample Types</option>
+            <option value="dark_reference">Dark Reference</option>
+            <option value="white_reference">Matte White Reference</option>
+            <option value="swatch">Colour Swatches</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sample ID</th>
+              <th>Session</th>
+              <th>Type</th>
+              <th>Colour Family</th>
+              <th>Shade Name</th>
+              <th>Latest Raw RGB</th>
+              <th>Repeats</th>
+              <th>Median RGB</th>
+              <th>Chart Lab (L*, a*, b*)</th>
+              <th>Timestamp</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cal-samples-tbody">
+            <tr><td colspan="11" class="table-empty">No optional calibration samples recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 3: COLOUR RECOGNITION PAGE / SECTION                           -->
+  <!-- =================================================================== -->
+  <section id="view-recognition" class="dashboard-grid" hidden>
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2>Live Colour Recognition (Baseline-Normalized Relative Analysis)</h2>
+          <p class="panel-sub" id="rec-scan-meta">Evaluating latest live ESP32 reading against active sensor baseline (1773 / 1419 / 1575)</p>
+        </div>
+        <div class="history-actions">
+          <label class="inline-check">
+            <input type="checkbox" id="rec-use-median" />
+            <span>Median filter (last 3 scans)</span>
+          </label>
+          <select id="rec-session-select" aria-label="Optional palette session"></select>
+          <button id="rec-autolog-btn" class="btn btn-secondary" type="button" aria-pressed="false">Auto-Log Scans: OFF</button>
+          <button id="rec-save-history-btn" class="btn btn-primary" type="button">Record Current Measurement</button>
+        </div>
+      </div>
+
+      <div id="rec-status-notice" class="ood-warning" hidden>
+        <strong id="rec-status-title">BASELINE DEVIATION NOTICE</strong>
+        <span id="rec-status-detail">Reading deviates from sensor baseline tolerance.</span>
+      </div>
+
+      <div class="rec-layout">
+        <div class="rec-readings-col">
+          <div class="stat-card">
+            <span class="metric-label">Live Raw Sensor Counts (Unmodified)</span>
+            <strong id="rec-raw-rgb">—</strong>
+            <small id="rec-raw-scan-id">Scan ID: —</small>
+          </div>
+          <div class="stat-card">
+            <span class="metric-label">Baseline-Normalized RGB (Raw / Baseline)</span>
+            <strong id="rec-norm-rgb">—</strong>
+            <small id="rec-norm-status">—</small>
+          </div>
+          <div class="stat-card">
+            <span class="metric-label">Relative Channel Ratios &amp; Baseline Deviation</span>
+            <strong id="rec-rel-ratios">—</strong>
+            <small id="rec-dev-summary">—</small>
+          </div>
+          <div class="swatch-box">
+            <div class="color-swatch" id="rec-preview-swatch" aria-label="Approximate relative colour preview"></div>
+            <div class="swatch-caption">
+              <strong>Approximate Relative Preview</strong>
+              <span id="rec-preview-hex">—</span>
+              <small>Proportional preview from baseline-normalized RGB (not absolute calibrated sRGB).</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="prediction-card">
+          <div class="prediction-top">
+            <span class="prediction-kicker">Relative Colour Analysis Result</span>
+            <span class="badge badge-ok" id="rec-cal-badge">SENSOR_BASELINE_COMPLETE</span>
+          </div>
+          <div class="prediction-title" id="rec-family-shade">—</div>
+          <div class="prediction-metrics">
+            <div>
+              <span class="metric-label">Approximate Colour Family</span>
+              <strong id="rec-colour-family">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Closest Available Shade</span>
+              <strong id="rec-closest-shade">UNKNOWN / UNCALIBRATED</strong>
+            </div>
+            <div>
+              <span class="metric-label">CIE Lab (Only if Chart Calibrated)</span>
+              <strong id="rec-approx-lab">Uncalibrated (Relative Mode)</strong>
+            </div>
+            <div>
+              <span class="metric-label">&Delta;E 2000 / Palette Distance</span>
+              <strong id="rec-delta-e">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Sensor Stability / Reliability</span>
+              <strong id="rec-reliability">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Calibration Status</span>
+              <strong id="rec-cal-status">SENSOR_BASELINE_COMPLETE</strong>
+            </div>
+          </div>
+          <p class="scientific-note">Sensor baseline calibration provides relative normalization only — not absolute CIE colorimetry.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2>Optional Reference Palette Comparison</h2>
+          <p class="panel-sub">Shows nearest measured swatch only when a swatch palette has been recorded</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sample ID</th>
+              <th>Colour Family</th>
+              <th>Shade Name</th>
+              <th>Reference Values</th>
+              <th>Source</th>
+              <th>Distance</th>
+            </tr>
+          </thead>
+          <tbody id="rec-comparisons-tbody">
+            <tr><td colspan="6" class="table-empty">No optional swatch palette recorded — using automatic baseline relative analysis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2>Colour Recognition Measurement History</h2>
+          <p class="panel-sub">Recorded evaluations stored in SQLite table <code>colour_recognition_history</code></p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Scan ID</th>
+              <th>Session</th>
+              <th>Raw RGB</th>
+              <th>Normalized RGB</th>
+              <th>Approx Lab</th>
+              <th>Colour Family</th>
+              <th>Closest Shade</th>
+              <th>&Delta;E 2000</th>
+              <th>Reliability</th>
+              <th>Calibration Status</th>
+            </tr>
+          </thead>
+          <tbody id="rec-history-tbody">
+            <tr><td colspan="11" class="table-empty">No colour recognition measurements recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
