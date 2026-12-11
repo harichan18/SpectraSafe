@@ -91,7 +91,7 @@ def create_app(
     @app.after_request
     def _disable_api_caching(response: Response) -> Response:
         if (
-            request.path in {"/", "/calibration", "/colour-recognition", "/india"}
+            request.path in {"/", "/calibration", "/india"}
             or request.path.startswith("/api/")
             or request.path.startswith("/static/")
         ):
@@ -102,7 +102,6 @@ def create_app(
 
     @app.get("/")
     @app.get("/calibration")
-    @app.get("/colour-recognition")
     @app.get("/india")
     def index() -> str:
         return render_template("index.html")

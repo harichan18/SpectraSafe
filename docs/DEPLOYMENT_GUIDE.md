@@ -64,7 +64,7 @@ Open `.env` and replace `EMQX_PASSWORD=CHANGE_ME` with your actual EMQX password
 This generates:
 - `models/spectrasafe_knn.joblib`
 - `models/model_metadata.json`
-- `confusion_matrix.png` and `results/confusion_matrix.png`
+- `results/confusion_matrix.png`
 
 ---
 

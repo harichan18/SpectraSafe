@@ -4,7 +4,8 @@
 .env.*.local
 firmware/config.h
 **/config.h
-SpectraSafe/SpectraSafe.ino
+**/SpectraSafe.ino
+archive/
 *.key
 *.p12
 *.pfx

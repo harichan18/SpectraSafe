@@ -21,14 +21,9 @@
     lastBarChartKey: "",
     lastTrendChartKey: "",
 
-    // Calibration & Recognition state
+    // Calibration state
     calibrationSessionId: "cal_session_01",
     userPinnedSession: false,
-    calibrationBuffer: [],
-    autoCaptureEnabled: false,
-    lastCapturedScanId: null,
-    autoLogRecognition: false,
-    lastAutoLoggedScanId: null,
     calibrationSessions: [],
     activeCalibration: null,
 
@@ -118,7 +113,7 @@
   }
 
   function switchView(viewName) {
-    const valid = ["turmeric", "calibration", "recognition", "india"];
+    const valid = ["turmeric", "calibration", "india"];
     const target = valid.includes(viewName) ? viewName : "turmeric";
     state.activeView = target;
 
@@ -137,8 +132,6 @@
       drawTrendChart(true);
     } else if (target === "calibration") {
       refreshCalibrationView();
-    } else if (target === "recognition") {
-      refreshRecognitionView();
     } else if (target === "india") {
       refreshIndiaView();
     }
@@ -229,10 +222,6 @@
       document.getElementById("delta-g").textContent = "—";
       document.getElementById("delta-b").textContent = "—";
     }
-
-    updateCalibrationLiveBanner();
-    handleAutoCaptureIfEnabled(s);
-    handleAutoLogRecognitionIfEnabled(s);
   }
 
   function renderStatistics(stats) {
@@ -503,138 +492,8 @@
   // =====================================================================
   // COLOUR CALIBRATION LOGIC
   // =====================================================================
-  function setCalibrationFeedback(message, isError = false) {
-    const box = document.getElementById("cal-feedback-box");
-    if (!box) return;
-    if (!message) {
-      box.hidden = true;
-      return;
-    }
-    box.textContent = message;
-    box.classList.toggle("is-error", isError);
-    box.hidden = false;
-  }
-
-  function updateCalibrationLiveBanner() {
-    const el = document.getElementById("cal-live-scan-banner");
-    if (!el) return;
-    if (!state.latestScan) {
-      el.textContent = "Latest live ESP32 scan: waiting...";
-      return;
-    }
-    const s = state.latestScan;
-    el.textContent = `Latest live ESP32 scan: ${s.scan_id} -> R:${s.red}, G:${s.green}, B:${s.blue}`;
-  }
-
-  function syncCalibrationTypeFields() {
-    const typeSel = document.getElementById("cal-sample-type");
-    if (!typeSel) return;
-    const st = typeSel.value;
-    const isSwatch = st === "swatch";
-    const fam = document.getElementById("cal-colour-family");
-    const shade = document.getElementById("cal-shade-name");
-    const sid = document.getElementById("cal-sample-id");
-
-    fam.disabled = !isSwatch;
-    shade.disabled = !isSwatch;
-    ["cal-ref-l", "cal-ref-a", "cal-ref-b"].forEach((id) => {
-      const inp = document.getElementById(id);
-      if (inp) inp.disabled = !isSwatch;
-    });
-
-    if (st === "dark_reference") {
-      fam.value = "Dark";
-      shade.value = "Dark Reference";
-      if (!sid.value || sid.value.startsWith("WHITE_")) sid.value = "DARK_REF_01";
-    } else if (st === "white_reference") {
-      fam.value = "White";
-      shade.value = "Matte White Reference";
-      if (!sid.value || sid.value.startsWith("DARK_")) sid.value = "WHITE_REF_01";
-    } else {
-      if (fam.value === "Dark" || fam.value === "White") fam.value = "";
-      if (shade.value === "Dark Reference" || shade.value === "Matte White Reference") shade.value = "";
-      if (sid.value === "DARK_REF_01" || sid.value === "WHITE_REF_01") sid.value = "";
-    }
-  }
-
-  function computeArrayMedian(values) {
-    const sorted = [...values].sort((a, b) => a - b);
-    const mid = Math.floor(sorted.length / 2);
-    return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-  }
-
-  function renderCalibrationBuffer() {
-    const countEl = document.getElementById("cal-buf-count");
-    const medEl = document.getElementById("cal-buf-median");
-    const latestEl = document.getElementById("cal-buf-latest");
-    const sumEl = document.getElementById("cal-buffer-summary");
-    const tbody = document.getElementById("cal-buffer-tbody");
-
-    const buf = state.calibrationBuffer;
-    countEl.textContent = String(buf.length);
-    sumEl.textContent = `${buf.length} reading(s) buffered — median R/G/B computed automatically`;
-
-    if (!buf.length) {
-      medEl.textContent = "—";
-      latestEl.textContent = "—";
-      tbody.innerHTML = '<tr><td colspan="5" class="table-empty">Press the ESP32 scan button and click "Add Latest Live Scan" (or enable Auto-Capture).</td></tr>';
-      return;
-    }
-
-    const mr = computeArrayMedian(buf.map((x) => x.red));
-    const mg = computeArrayMedian(buf.map((x) => x.green));
-    const mb = computeArrayMedian(buf.map((x) => x.blue));
-    const last = buf[buf.length - 1];
-    medEl.textContent = `R:${mr.toFixed(1)} / G:${mg.toFixed(1)} / B:${mb.toFixed(1)}`;
-    latestEl.textContent = `R:${last.red} / G:${last.green} / B:${last.blue}`;
-
-    tbody.innerHTML = "";
-    buf.forEach((item, idx) => {
-      const tr = document.createElement("tr");
-      [String(idx + 1), item.scan_id || "manual", String(item.red), String(item.green), String(item.blue)].forEach((val) => {
-        const td = document.createElement("td");
-        td.textContent = val;
-        tr.appendChild(td);
-      });
-      tbody.appendChild(tr);
-    });
-  }
-
-  function captureLatestLiveScanIntoBuffer(isAuto = false) {
-    if (!state.latestScan) {
-      if (!isAuto) setCalibrationFeedback("No live ESP32 scan available yet.", true);
-      return;
-    }
-    const s = state.latestScan;
-    if (state.calibrationBuffer.some((x) => x.scan_id === s.scan_id)) {
-      if (!isAuto) {
-        setCalibrationFeedback(
-          `Scan '${s.scan_id}' is already buffered. Press the ESP32 button for a new repeated reading.`,
-          true
-        );
-      }
-      return;
-    }
-    state.calibrationBuffer.push({
-      scan_id: s.scan_id,
-      red: Number(s.red),
-      green: Number(s.green),
-      blue: Number(s.blue),
-    });
-    state.lastCapturedScanId = s.scan_id;
-    setCalibrationFeedback(`Buffered ${s.scan_id} (R:${s.red}, G:${s.green}, B:${s.blue}).`, false);
-    renderCalibrationBuffer();
-  }
-
-  function handleAutoCaptureIfEnabled(scan) {
-    if (!state.autoCaptureEnabled || state.activeView !== "calibration" || !scan) return;
-    if (scan.scan_id === state.lastCapturedScanId) return;
-    captureLatestLiveScanIntoBuffer(true);
-  }
-
   function renderSessionSelectors(sessions, activeSessionId) {
     const calSelect = document.getElementById("cal-session-select");
-    const recSelect = document.getElementById("rec-session-select");
     const sidInput = document.getElementById("cal-session-input");
     const exportLink = document.getElementById("cal-export-link");
 
@@ -648,7 +507,7 @@
     }
 
     const key = `${sessionIds.join("|")}::${state.calibrationSessionId}`;
-    [calSelect, recSelect].forEach((sel) => {
+    [calSelect].forEach((sel) => {
       if (!sel || sel.dataset.renderKey === key) return;
       sel.dataset.renderKey = key;
       sel.innerHTML = "";
@@ -752,7 +611,7 @@
             await refreshCalibrationView();
           }
         } catch (err) {
-          setCalibrationFeedback(`Failed to delete sample: ${err.message}`, true);
+          console.error(`Failed to delete sample: ${err.message}`);
         }
       });
       actionTd.appendChild(delBtn);
@@ -908,273 +767,6 @@
     renderSessionSelectors(state.calibrationSessions, sessData.active_session_id);
     renderCalibrationSummary(samplesData.calibration || sessData.calibration);
     renderCalibrationSamplesTable(samplesData.samples || []);
-  }
-
-  async function saveCalibrationSample(event) {
-    event.preventDefault();
-    const sidInput = document.getElementById("cal-session-input").value.trim() || state.calibrationSessionId;
-    state.calibrationSessionId = sidInput;
-
-    const sampleType = document.getElementById("cal-sample-type").value;
-    const sampleId = document.getElementById("cal-sample-id").value.trim();
-    const colourFamily = document.getElementById("cal-colour-family").value.trim();
-    const shadeName = document.getElementById("cal-shade-name").value.trim();
-    const refL = document.getElementById("cal-ref-l").value.trim();
-    const refA = document.getElementById("cal-ref-a").value.trim();
-    const refB = document.getElementById("cal-ref-b").value.trim();
-
-    if (!state.calibrationBuffer.length) {
-      setCalibrationFeedback("Buffer at least 1 live reading before saving.", true);
-      return;
-    }
-
-    const payload = {
-      calibration_session_id: sidInput,
-      sample_id: sampleId,
-      sample_type: sampleType,
-      colour_family: colourFamily,
-      shade_name: shadeName,
-      readings: state.calibrationBuffer.map((x) => [x.red, x.green, x.blue]),
-      source_scan_ids: state.calibrationBuffer.map((x) => x.scan_id).filter(Boolean),
-    };
-    if (refL !== "" || refA !== "" || refB !== "") {
-      payload.ref_l = refL;
-      payload.ref_a = refA;
-      payload.ref_b = refB;
-    }
-
-    try {
-      const res = await fetch("/api/calibration/samples", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setCalibrationFeedback(data.error || `HTTP ${res.status}`, true);
-        return;
-      }
-      state.calibrationBuffer = [];
-      renderCalibrationBuffer();
-      setCalibrationFeedback(`Saved '${sampleId}' (${data.sample.repeat_count} repeat(s)) to '${sidInput}'.`, false);
-      await refreshCalibrationView();
-    } catch (err) {
-      setCalibrationFeedback(`Save failed: ${err.message}`, true);
-    }
-  }
-
-  // =====================================================================
-  // COLOUR RECOGNITION LOGIC
-  // =====================================================================
-  function renderRecognitionPayload(data) {
-    const rec = data.recognition;
-    const notice = document.getElementById("rec-status-notice");
-    const titleEl = document.getElementById("rec-status-title");
-    const detailEl = document.getElementById("rec-status-detail");
-    const metaEl = document.getElementById("rec-scan-meta");
-
-    if (!data.has_scan || !rec) {
-      metaEl.textContent = "Waiting for live ESP32 scan telemetry...";
-      notice.hidden = false;
-      titleEl.textContent = data.calibration_status || "NO SCAN DATA";
-      detailEl.textContent = data.calibration_message || "Trigger an ESP32 scan first.";
-      document.getElementById("rec-raw-rgb").textContent = "—";
-      document.getElementById("rec-norm-rgb").textContent = "—";
-      document.getElementById("rec-preview-swatch").style.background = "#18181B";
-      document.getElementById("rec-preview-hex").textContent = "Uncalibrated";
-      document.getElementById("rec-comparisons-tbody").innerHTML =
-        '<tr><td colspan="6" class="table-empty">No live reading available yet.</td></tr>';
-      return;
-    }
-
-    metaEl.textContent = `Scan ID: ${rec.scan_id} | Received: ${formatTimestamp(data.received_at)} | Session: ${data.active_session_id || "None"}`;
-    document.getElementById("rec-raw-rgb").textContent =
-      `R:${rec.raw_rgb.red} / G:${rec.raw_rgb.green} / B:${rec.raw_rgb.blue}`;
-    document.getElementById("rec-raw-scan-id").textContent = `Scan ID: ${rec.scan_id}`;
-
-    if (rec.normalized_rgb) {
-      const n = rec.normalized_rgb;
-      document.getElementById("rec-norm-rgb").textContent =
-        `R:${n.red.toFixed(3)} / G:${n.green.toFixed(3)} / B:${n.blue.toFixed(3)}`;
-      document.getElementById("rec-norm-status").textContent = `${rec.stability_status || rec.normalization_status}: ${rec.stability_warning || rec.normalization_message}`;
-    } else {
-      document.getElementById("rec-norm-rgb").textContent = "Unavailable";
-      document.getElementById("rec-norm-status").textContent = `${rec.normalization_status}: ${rec.normalization_message}`;
-    }
-
-    const ratios = rec.relative_ratios;
-    const devs = rec.deviation_percent;
-    document.getElementById("rec-rel-ratios").textContent = ratios
-      ? `R:${ratios.red.toFixed(3)} | G:${ratios.green.toFixed(3)} | B:${ratios.blue.toFixed(3)}`
-      : "—";
-    if (devs) {
-      const fmtD = (v) => `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
-      document.getElementById("rec-dev-summary").textContent =
-        `Deviation vs baseline: R ${fmtD(devs.red)}, G ${fmtD(devs.green)}, B ${fmtD(devs.blue)}`;
-    } else {
-      document.getElementById("rec-dev-summary").textContent = "—";
-    }
-
-    const swatch = document.getElementById("rec-preview-swatch");
-    const hexEl = document.getElementById("rec-preview-hex");
-    if (rec.approx_preview_hex) {
-      swatch.style.background = rec.approx_preview_hex;
-      hexEl.textContent = rec.cie_calibrated
-        ? `${rec.approx_preview_hex} (Calibrated XYZ -> approx sRGB)`
-        : `${rec.approx_preview_hex} (Relative normalized preview — not sRGB)`;
-    } else {
-      swatch.style.background = "#18181B";
-      hexEl.textContent = "Unavailable";
-    }
-
-    const calBadge = document.getElementById("rec-cal-badge");
-    const isCalibratedCie = rec.cie_calibrated === true;
-    const isBaselineActive = rec.calibration_status && rec.calibration_status.startsWith("SENSOR_BASELINE");
-    calBadge.className = isCalibratedCie || isBaselineActive ? "badge badge-ok" : "badge badge-warn";
-    calBadge.textContent = rec.calibration_status || "SENSOR_BASELINE_COMPLETE";
-
-    document.getElementById("rec-family-shade").textContent = `${rec.colour_family} — ${rec.closest_shade}`;
-    document.getElementById("rec-colour-family").textContent = rec.colour_family;
-    document.getElementById("rec-closest-shade").textContent = rec.closest_shade;
-    document.getElementById("rec-approx-lab").textContent = rec.approx_lab
-      ? `L*:${rec.approx_lab.L}  a*:${rec.approx_lab.a}  b*:${rec.approx_lab.b}`
-      : "Uncalibrated (Relative Mode)";
-
-    if (rec.delta_e_2000 !== null && rec.delta_e_2000 !== undefined) {
-      document.getElementById("rec-delta-e").textContent = `ΔE2000: ${rec.delta_e_2000}`;
-    } else if (rec.relative_palette_distance !== null && rec.relative_palette_distance !== undefined) {
-      document.getElementById("rec-delta-e").textContent = `Palette dist: ${rec.relative_palette_distance}`;
-    } else {
-      document.getElementById("rec-delta-e").textContent = "— (No CIE chart)";
-    }
-
-    document.getElementById("rec-reliability").textContent = rec.reliability;
-    document.getElementById("rec-cal-status").textContent = rec.calibration_status;
-
-    if (rec.stability_status === "SATURATED" || rec.stability_status === "OUTSIDE_BASELINE_TOLERANCE" || rec.stability_status === "NOISY_READINGS") {
-      notice.hidden = false;
-      titleEl.textContent = `${rec.stability_status}`;
-      detailEl.textContent = rec.stability_warning || rec.calibration_message;
-    } else {
-      notice.hidden = true;
-    }
-
-    const compTbody = document.getElementById("rec-comparisons-tbody");
-    const refs = rec.references || [];
-    const compKey = !refs.length
-      ? "empty"
-      : refs.map((item) => `${item.sample_id}:${item.delta_e_2000 ?? item.relative_distance ?? ""}`).join("|");
-    if (compTbody.dataset.renderKey !== compKey) {
-      compTbody.dataset.renderKey = compKey;
-      if (!refs.length) {
-        compTbody.innerHTML = '<tr><td colspan="6" class="table-empty">No optional swatch palette recorded — using automatic baseline relative analysis.</td></tr>';
-      } else {
-        compTbody.innerHTML = "";
-        refs.forEach((item) => {
-          const tr = document.createElement("tr");
-          const refValStr = item.lab
-            ? `Lab(${item.lab.L}, ${item.lab.a}, ${item.lab.b})`
-            : (item.norm_rgb ? `Norm(${item.norm_rgb.red}, ${item.norm_rgb.green}, ${item.norm_rgb.blue})` : "—");
-          const distStr = item.delta_e_2000 !== null && item.delta_e_2000 !== undefined
-            ? `ΔE ${item.delta_e_2000}`
-            : String(item.relative_distance ?? "—");
-          [
-            item.sample_id,
-            item.colour_family,
-            item.shade_name,
-            refValStr,
-            item.lab_source,
-            distStr,
-          ].forEach((val) => {
-            const td = document.createElement("td");
-            td.textContent = val;
-            tr.appendChild(td);
-          });
-          compTbody.appendChild(tr);
-        });
-      }
-    }
-  }
-
-  function renderRecognitionHistory(history) {
-    const tbody = document.getElementById("rec-history-tbody");
-    const renderKey = !history || !history.length
-      ? "empty"
-      : history.map((r) => `${r.id ?? r.created_at}:${r.scan_id ?? ""}`).join("|");
-    if (tbody.dataset.renderKey === renderKey) return;
-    tbody.dataset.renderKey = renderKey;
-
-    if (!history || !history.length) {
-      tbody.innerHTML = '<tr><td colspan="11" class="table-empty">No colour recognition measurements recorded yet.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = "";
-    history.forEach((row) => {
-      const tr = document.createElement("tr");
-      const normStr =
-        row.norm_red !== null ? `${Number(row.norm_red).toFixed(3)}, ${Number(row.norm_green).toFixed(3)}, ${Number(row.norm_blue).toFixed(3)}` : "—";
-      const labStr =
-        row.approx_l !== null ? `${Number(row.approx_l).toFixed(1)}, ${Number(row.approx_a).toFixed(1)}, ${Number(row.approx_b).toFixed(1)}` : "—";
-      [
-        formatTimestamp(row.created_at),
-        row.scan_id || "manual",
-        row.calibration_session_id,
-        `${row.raw_red}, ${row.raw_green}, ${row.raw_blue}`,
-        normStr,
-        labStr,
-        row.colour_family,
-        row.closest_shade,
-        row.delta_e_2000 !== null ? String(row.delta_e_2000) : "—",
-        row.reliability,
-        row.calibration_status,
-      ].forEach((val) => {
-        const td = document.createElement("td");
-        td.textContent = val;
-        tr.appendChild(td);
-      });
-      tbody.appendChild(tr);
-    });
-  }
-
-  async function refreshRecognitionView(signal) {
-    const sid = state.calibrationSessionId;
-    const useMedian = Boolean(document.getElementById("rec-use-median")?.checked);
-    const [sessData, recData, histData] = await Promise.all([
-      fetchJsonNoStore(`/api/calibration/sessions?session_id=${encodeURIComponent(sid)}`, signal),
-      fetchJsonNoStore(`/api/colour/recognize-latest?session_id=${encodeURIComponent(sid)}&use_median=${useMedian}`, signal),
-      fetchJsonNoStore(`/api/colour/history?limit=50`, signal),
-    ]);
-    state.calibrationSessions = sessData.sessions || [];
-    renderSessionSelectors(state.calibrationSessions, sessData.active_session_id);
-    renderRecognitionPayload(recData);
-    renderRecognitionHistory(histData.history || []);
-  }
-
-  async function recordCurrentRecognitionMeasurement() {
-    const useMedian = Boolean(document.getElementById("rec-use-median")?.checked);
-    try {
-      const res = await fetch("/api/colour/recognize", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          calibration_session_id: state.calibrationSessionId,
-          use_median: useMedian,
-          save_history: true,
-        }),
-      });
-      if (res.ok) {
-        await refreshRecognitionView();
-      }
-    } catch (err) {
-      console.error("Failed to record colour recognition:", err);
-    }
-  }
-
-  function handleAutoLogRecognitionIfEnabled(scan) {
-    if (!state.autoLogRecognition || state.activeView !== "recognition" || !scan) return;
-    if (scan.scan_id === state.lastAutoLoggedScanId) return;
-    state.lastAutoLoggedScanId = scan.scan_id;
-    recordCurrentRecognitionMeasurement();
   }
 
   // =====================================================================
@@ -1723,8 +1315,6 @@
 
       if (state.activeView === "calibration") {
         await refreshCalibrationView(controller.signal);
-      } else if (state.activeView === "recognition") {
-        await refreshRecognitionView(controller.signal);
       } else if (state.activeView === "india") {
         updateIndiaReadyHint();
         if (trigger === "manual") {
@@ -1803,8 +1393,8 @@
     state.searchTimerId = setTimeout(() => refreshAll({ trigger: "filter" }), SEARCH_DEBOUNCE_MS);
   });
 
-  // View tab listeners (tab-turmeric, tab-calibration, tab-recognition, tab-india)
-  ["turmeric", "calibration", "recognition", "india"].forEach((view) => {
+  // View tab listeners (tab-turmeric, tab-calibration, tab-india)
+  ["turmeric", "calibration", "india"].forEach((view) => {
     const btn = document.getElementById(`tab-${view}`);
     if (btn) btn.addEventListener("click", () => switchView(view));
   });
@@ -1841,24 +1431,8 @@
   // Baseline Calibration UI listeners
   document.getElementById("base-config-form")?.addEventListener("submit", saveBaselineConfig);
   document.getElementById("base-reset-btn")?.addEventListener("click", resetBaselineConfig);
-  document.getElementById("rec-use-median")?.addEventListener("change", () => refreshRecognitionView());
 
-  // Calibration UI listeners
-  document.getElementById("cal-sample-type")?.addEventListener("change", syncCalibrationTypeFields);
-  document.getElementById("cal-capture-btn")?.addEventListener("click", () => captureLatestLiveScanIntoBuffer(false));
-  document.getElementById("cal-autocapture-btn")?.addEventListener("click", () => {
-    state.autoCaptureEnabled = !state.autoCaptureEnabled;
-    const btn = document.getElementById("cal-autocapture-btn");
-    btn.textContent = state.autoCaptureEnabled ? "Auto-Capture Live: ON" : "Auto-Capture Live: OFF";
-    btn.setAttribute("aria-pressed", state.autoCaptureEnabled ? "true" : "false");
-    btn.classList.toggle("btn-primary", state.autoCaptureEnabled);
-  });
-  document.getElementById("cal-clear-buffer-btn")?.addEventListener("click", () => {
-    state.calibrationBuffer = [];
-    renderCalibrationBuffer();
-    setCalibrationFeedback("");
-  });
-  document.getElementById("cal-sample-form")?.addEventListener("submit", saveCalibrationSample);
+  // Calibration Session UI listeners
   document.getElementById("cal-session-select")?.addEventListener("change", (e) => {
     state.userPinnedSession = true;
     state.calibrationSessionId = e.target.value;
@@ -1870,27 +1444,9 @@
     state.userPinnedSession = true;
     state.calibrationSessionId = newId;
     document.getElementById("cal-session-input").value = newId;
-    state.calibrationBuffer = [];
-    renderCalibrationBuffer();
-    setCalibrationFeedback(`Prepared new session '${newId}'. Capture Dark, White, and Swatch samples to populate it.`);
     refreshCalibrationView();
   });
   document.getElementById("cal-type-filter")?.addEventListener("change", () => refreshCalibrationView());
-
-  // Colour Recognition UI listeners
-  document.getElementById("rec-session-select")?.addEventListener("change", (e) => {
-    state.userPinnedSession = true;
-    state.calibrationSessionId = e.target.value;
-    refreshRecognitionView();
-  });
-  document.getElementById("rec-save-history-btn")?.addEventListener("click", recordCurrentRecognitionMeasurement);
-  document.getElementById("rec-autolog-btn")?.addEventListener("click", () => {
-    state.autoLogRecognition = !state.autoLogRecognition;
-    const btn = document.getElementById("rec-autolog-btn");
-    btn.textContent = state.autoLogRecognition ? "Auto-Log Scans: ON" : "Auto-Log Scans: OFF";
-    btn.setAttribute("aria-pressed", state.autoLogRecognition ? "true" : "false");
-    btn.classList.toggle("btn-primary", state.autoLogRecognition);
-  });
 
   window.addEventListener("resize", () => {
     drawBarChart(true);
@@ -1911,10 +1467,9 @@
     }),
   };
 
-  // Detect URL path /calibration, /colour-recognition, or /india
+  // Detect URL path /calibration or /india
   const path = window.location.pathname.toLowerCase();
   if (path.includes("calibration")) state.activeView = "calibration";
-  else if (path.includes("colour") || path.includes("recognition")) state.activeView = "recognition";
   else if (path.includes("india")) state.activeView = "india";
 
   const initialAutoBtn = document.getElementById("auto-poll-btn");
@@ -1922,7 +1477,6 @@
     initialAutoBtn.textContent = state.autoPollEnabled ? "Auto: 1s ON" : "Auto: PAUSED";
   }
 
-  syncCalibrationTypeFields();
   switchView(state.activeView);
   refreshAll({ trigger: "init" });
 })();

@@ -246,7 +246,7 @@ def test_calibration_api_end_to_end_and_turmeric_isolation(tmp_path: Path, train
 
     # Routes render cleanly
     assert client.get("/calibration").status_code == 200
-    assert client.get("/colour-recognition").status_code == 200
+    assert client.get("/india").status_code == 200
 
     # Insert one live ESP32 scan (simulating MQTT input)
     db = SpectraSafeDatabase(db_path)

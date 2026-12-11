@@ -113,12 +113,17 @@ def test_ui_contract_includes_reference_swatches_and_controls(tmp_path: Path, tr
         "india-legend-gap",
         "tab-turmeric",
         "tab-calibration",
-        "tab-recognition",
     ):
         assert f'id="{element_id}"' in html, f"missing id={element_id}"
 
+    assert 'id="tab-recognition"' not in html
+    assert 'id="view-recognition"' not in html
+    assert 'id="cal-sample-form"' not in html
+    assert 'id="cal-buffer-tbody"' not in html
+
     assert "Approximate Reference Similarity" in html
     assert "India Spice Intelligence" in html
+    assert "Value Screening" in html
 
 
 def test_exact_state_spice_and_ut_lookups(tmp_path: Path, trained_model_path: Path):
