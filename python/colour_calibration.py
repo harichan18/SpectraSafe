@@ -39,8 +39,8 @@ RAW_SATURATION_LIMIT = 100000.0
 
 # Default TCS3200 sensor baseline reference counts (automatic relative baseline)
 RED_BASELINE = 1773.0
-GREEN_BASELINE = 1419.0
-BLUE_BASELINE = 1575.0
+GREEN_BASELINE = 1315.0
+BLUE_BASELINE = 4090.0
 DEFAULT_BASELINE_TOLERANCE_PCT = 5.0
 ROLLING_LOCK_TOLERANCE_PCT = 2.5
 ROLLING_EMA_ALPHA = 0.1
@@ -913,7 +913,7 @@ def recognize_colour_with_baseline(
 ) -> dict[str, Any]:
     """
     Automatic baseline-first colour analysis:
-    1. Always normalizes raw_rgb by active sensor baseline (1773 / 1419 / 1575 default).
+    1. Always normalizes raw_rgb by active sensor baseline (1773 / 1315 / 4090 default).
     2. Applies median filtering if repeated_readings are supplied.
     3. Computes relative ratios and approximate relative colour family.
     4. Uses CIELAB + Delta E 2000 ONLY if valid chart-calibrated CCM exists;

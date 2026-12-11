@@ -5,7 +5,7 @@ Uses ``dataset/regional/india_states_spice_rgb.csv`` (imported cleanly into SQLi
 - Validates all required columns (State_UT, Type, Spice, Variety_or_Basis, Source_Type, R, G, B, Hex).
 - Calculates all dataset counts dynamically from the imported file (never hardcoded).
 - Normalizes live TCS3200 frequency counts using default/active hardware baseline
-  (RED=1773, GREEN=1419, BLUE=1575).
+  (RED=1773, GREEN=1315, BLUE=4090).
 - Performs an explicit exploratory relative-chromaticity comparison between normalized
   TCS3200 proportions and normalized 8-bit CSV RGB proportions, clearly stating
   sensor-response assumptions and refusing comparison when outside physical sensor limits.
@@ -500,7 +500,7 @@ def _build_comparison_payload(
         "adulteration_probability": None,
         "comparison_method": "Normalized channel-proportion (chromaticity) Euclidean comparison",
         "assumptions": [
-            "Live TCS3200 raw counts are divided by the active hardware baseline (default 1773 / 1419 / 1575) and converted to unit-sum RGB proportions.",
+            "Live TCS3200 raw counts are divided by the active hardware baseline (default 1773 / 1315 / 4090) and converted to unit-sum RGB proportions.",
             "CSV reference values are 8-bit sRGB counts (0-255) converted to unit-sum RGB proportions.",
             "Scalar brightness differences cancel out, assuming TCS3200 photodiode curves roughly track sRGB channel balance under local illumination.",
         ],

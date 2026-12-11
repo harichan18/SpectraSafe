@@ -19,8 +19,11 @@ if __name__ == "__main__" and __package__ is None:
 from flask import Flask, Response, jsonify, render_template, request
 
 from python.colour_calibration import (
+    BLUE_BASELINE,
     CALIBRATION_DISCLAIMER,
     DEFAULT_MAX_MATCH_DELTA_E,
+    GREEN_BASELINE,
+    RED_BASELINE,
     build_session_calibration,
     compute_repeated_summary,
     maybe_update_rolling_baseline,
@@ -363,7 +366,7 @@ def create_app(
                 blue_baseline=b_b,
                 tolerance_percent=tol,
                 rolling_enabled=rolling,
-                is_default=(r_b == 1773.0 and g_b == 1419.0 and b_b == 1575.0),
+                is_default=(r_b == RED_BASELINE and g_b == GREEN_BASELINE and b_b == BLUE_BASELINE),
             )
         except (TypeError, ValueError) as exc:
             return jsonify({"error": str(exc)}), 400
@@ -556,7 +559,7 @@ def create_app(
                     "baseline": baseline,
                     "active_session_id": requested_sid,
                     "calibration_status": "SENSOR_BASELINE_COMPLETE",
-                    "calibration_message": "Sensor baseline initialized (1773 / 1419 / 1575). Waiting for live scan.",
+                    "calibration_message": f"Sensor baseline initialized ({int(RED_BASELINE)} / {int(GREEN_BASELINE)} / {int(BLUE_BASELINE)}). Waiting for live scan.",
                     "recognition": None,
                     "disclaimer": CALIBRATION_DISCLAIMER,
                 }

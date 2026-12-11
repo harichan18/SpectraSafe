@@ -637,7 +637,7 @@
     badge.textContent = b.status || "COMPLETE";
     badge.className = "badge badge-ok";
     statusText.textContent = b.is_default
-      ? "COMPLETE (Default Sensor Baseline 1773 / 1419 / 1575 Active)"
+      ? `COMPLETE (Default Sensor Baseline ${formatChannelVal(b.red_baseline)} / ${formatChannelVal(b.green_baseline)} / ${formatChannelVal(b.blue_baseline)} Active)`
       : "COMPLETE (Custom Sensor Baseline Active)";
 
     // Sync editable form fields only when user is not actively typing in them
@@ -742,7 +742,10 @@
         setBaselineFeedback(data.error || `HTTP ${res.status}`, true);
         return;
       }
-      setBaselineFeedback("Restored default sensor baseline (R:1773, G:1419, B:1575, ±5.0%).", false);
+      setBaselineFeedback(
+        `Restored default sensor baseline (R:${data.baseline.red_baseline}, G:${data.baseline.green_baseline}, B:${data.baseline.blue_baseline}, ±${data.baseline.tolerance_percent}%).`,
+        false
+      );
       await refreshCalibrationView();
     } catch (err) {
       setBaselineFeedback(`Failed to reset baseline: ${err.message}`, true);

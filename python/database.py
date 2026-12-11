@@ -237,6 +237,29 @@ class SpectraSafeDatabase:
                     utc_now_iso(),
                 ),
             )
+            # Safely migrate an untouched legacy default (1773 / 1419 / 1575) -> new permanent defaults,
+            # or promote manually pre-entered 1773 / 1315 / 4090 to is_default=1 while preserving custom baselines.
+            existing_base = conn.execute(
+                "SELECT red_baseline, green_baseline, blue_baseline, is_default FROM baseline_config WHERE id = 1;"
+            ).fetchone()
+            if existing_base is not None:
+                eb_r = float(existing_base["red_baseline"])
+                eb_g = float(existing_base["green_baseline"])
+                eb_b = float(existing_base["blue_baseline"])
+                if eb_r == 1773.0 and eb_g == 1419.0 and eb_b == 1575.0 and int(existing_base["is_default"]) == 1:
+                    conn.execute(
+                        """
+                        UPDATE baseline_config
+                        SET red_baseline = ?, green_baseline = ?, blue_baseline = ?,
+                            is_default = 1, updated_at = ?
+                        WHERE id = 1;
+                        """,
+                        (RED_BASELINE, GREEN_BASELINE, BLUE_BASELINE, utc_now_iso()),
+                    )
+                elif eb_r == RED_BASELINE and eb_g == GREEN_BASELINE and eb_b == BLUE_BASELINE and int(existing_base["is_default"]) == 0:
+                    conn.execute(
+                        "UPDATE baseline_config SET is_default = 1 WHERE id = 1;"
+                    )
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS india_spice_references (
@@ -823,7 +846,7 @@ class SpectraSafeDatabase:
     # AUTOMATIC SENSOR BASELINE CONFIGURATION (NO RAW DATA MUTATION)
     # =====================================================================
     def get_baseline_config(self) -> dict[str, Any]:
-        """Return active sensor baseline configuration (seeded with 1773/1419/1575)."""
+        """Return active sensor baseline configuration (seeded with 1773/1315/4090)."""
         with self._connect() as conn:
             row = conn.execute("SELECT * FROM baseline_config WHERE id = 1;").fetchone()
             if row is None:
@@ -895,7 +918,7 @@ class SpectraSafeDatabase:
         return self.get_baseline_config()
 
     def reset_baseline_config(self) -> dict[str, Any]:
-        """Restore default sensor baseline values (1773 / 1419 / 1575, ±5%)."""
+        """Restore default sensor baseline values (1773 / 1315 / 4090, ±5%)."""
         return self.set_baseline_config(
             red_baseline=RED_BASELINE,
             green_baseline=GREEN_BASELINE,

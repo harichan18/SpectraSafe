@@ -362,12 +362,12 @@ def test_calibration_api_end_to_end_and_turmeric_isolation(tmp_path: Path, train
 def test_automatic_baseline_cases_a_b_c_and_rolling_safety():
     baseline = get_default_baseline_dict()
     assert RED_BASELINE == 1773.0
-    assert GREEN_BASELINE == 1419.0
-    assert BLUE_BASELINE == 1575.0
+    assert GREEN_BASELINE == 1315.0
+    assert BLUE_BASELINE == 4090.0
     assert baseline["status"] == "COMPLETE"
 
-    # Case A: Exact baseline R=1773, G=1419, B=1575 -> 1.000, 1.000, 1.000
-    case_a = recognize_colour_with_baseline((1773, 1419, 1575), baseline_cfg=baseline, scan_id="case_a")
+    # Case A: Exact baseline R=1773, G=1315, B=4090 -> 1.000, 1.000, 1.000
+    case_a = recognize_colour_with_baseline((1773, 1315, 4090), baseline_cfg=baseline, scan_id="case_a")
     assert case_a["normalized_rgb"] == {"red": 1.0, "green": 1.0, "blue": 1.0}
     assert case_a["deviation_percent"] == {"red": 0.0, "green": 0.0, "blue": 0.0}
     assert case_a["stability_status"] == "STABLE"
@@ -376,19 +376,19 @@ def test_automatic_baseline_cases_a_b_c_and_rolling_safety():
     assert case_a["approx_lab"] is None
     assert case_a["delta_e_2000"] is None
 
-    # Case B: Small variation near baseline R=1800, G=1430, B=1580
-    case_b = recognize_colour_with_baseline((1800, 1430, 1580), baseline_cfg=baseline, scan_id="case_b")
+    # Case B: Small variation near baseline R=1800, G=1330, B=4120
+    case_b = recognize_colour_with_baseline((1800, 1330, 4120), baseline_cfg=baseline, scan_id="case_b")
     assert abs(case_b["normalized_rgb"]["red"] - (1800.0 / 1773.0)) < 1e-3
-    assert abs(case_b["normalized_rgb"]["green"] - (1430.0 / 1419.0)) < 1e-3
-    assert abs(case_b["normalized_rgb"]["blue"] - (1580.0 / 1575.0)) < 1e-3
+    assert abs(case_b["normalized_rgb"]["green"] - (1330.0 / 1315.0)) < 1e-3
+    assert abs(case_b["normalized_rgb"]["blue"] - (4120.0 / 4090.0)) < 1e-3
     assert case_b["all_within_baseline_tolerance"] is True
     assert case_b["stability_status"] == "STABLE"
 
     # Case C: Reading significantly different from baseline must NOT force baseline match
     case_c = recognize_colour_with_baseline((3200, 1100, 900), baseline_cfg=baseline, scan_id="case_c")
     assert abs(case_c["normalized_rgb"]["red"] - (3200.0 / 1773.0)) < 1e-3
-    assert abs(case_c["normalized_rgb"]["green"] - (1100.0 / 1419.0)) < 1e-3
-    assert abs(case_c["normalized_rgb"]["blue"] - (900.0 / 1575.0)) < 1e-3
+    assert abs(case_c["normalized_rgb"]["green"] - (1100.0 / 1315.0)) < 1e-3
+    assert abs(case_c["normalized_rgb"]["blue"] - (900.0 / 4090.0)) < 1e-3
     assert case_c["all_within_baseline_tolerance"] is False
     assert case_c["stability_status"] == "OUTSIDE_BASELINE_TOLERANCE"
     assert case_c["colour_family"] != "Neutral / Baseline Reference"
@@ -398,9 +398,9 @@ def test_automatic_baseline_cases_a_b_c_and_rolling_safety():
 
     # Median filtering resists a single noisy outlier in repeated scans
     med_res = normalize_with_baseline(
-        (2500, 2500, 2500),
+        (2500, 2500, 4500),
         baseline=baseline,
-        repeated_readings=[(1770, 1418, 1572), (1773, 1419, 1575), (2500, 2500, 2500)],
+        repeated_readings=[(1770, 1312, 4085), (1773, 1315, 4090), (2500, 2500, 4500)],
     )
     assert med_res["median_filtered_normalized"] == {"red": 1.0, "green": 1.0, "blue": 1.0}
 
@@ -410,7 +410,7 @@ def test_automatic_baseline_cases_a_b_c_and_rolling_safety():
     assert roll_c["baseline"]["red_baseline"] == 1773.0
 
     # Rolling baseline updates gently only inside tight ±2.5% baseline lock
-    roll_b = maybe_update_rolling_baseline((1800, 1430, 1580), baseline, rolling_enabled=True)
+    roll_b = maybe_update_rolling_baseline((1800, 1330, 4120), baseline, rolling_enabled=True)
     assert roll_b["updated"] is True
     assert 1773.0 < roll_b["baseline"]["red_baseline"] < 1800.0
 
@@ -428,8 +428,8 @@ def test_baseline_api_works_on_startup_without_manual_calibration(tmp_path: Path
     b_data = b_res.get_json()
     assert b_data["baseline"]["status"] == "COMPLETE"
     assert b_data["baseline"]["red_baseline"] == 1773.0
-    assert b_data["baseline"]["green_baseline"] == 1419.0
-    assert b_data["baseline"]["blue_baseline"] == 1575.0
+    assert b_data["baseline"]["green_baseline"] == 1315.0
+    assert b_data["baseline"]["blue_baseline"] == 4090.0
     assert b_data["baseline"]["tolerance_percent"] == 5.0
 
     # Insert raw scan (must never be overwritten by normalization)
@@ -439,8 +439,8 @@ def test_baseline_api_works_on_startup_without_manual_calibration(tmp_path: Path
             "scan_id": "base_scan_1",
             "device_id": "SpectraSafe_01",
             "red": 1800,
-            "green": 1430,
-            "blue": 1580,
+            "green": 1330,
+            "blue": 4120,
             "prediction": "OUT OF TRAINING RANGE — CALIBRATION REQUIRED",
             "predicted_label": None,
             "validation_status": "NOT_LAB_VALIDATED",
@@ -468,7 +468,32 @@ def test_baseline_api_works_on_startup_without_manual_calibration(tmp_path: Path
     reset_res = client.post("/api/calibration/baseline/reset")
     assert reset_res.status_code == 200
     assert reset_res.get_json()["baseline"]["red_baseline"] == 1773.0
-    assert reset_res.get_json()["baseline"]["green_baseline"] == 1419.0
-    assert reset_res.get_json()["baseline"]["blue_baseline"] == 1575.0
+    assert reset_res.get_json()["baseline"]["green_baseline"] == 1315.0
+    assert reset_res.get_json()["baseline"]["blue_baseline"] == 4090.0
     assert reset_res.get_json()["baseline"]["is_default"] is True
+
+
+def test_legacy_default_migration_and_custom_baseline_preservation(tmp_path: Path):
+    # Legacy untouched default (1773 / 1419 / 1575 with is_default=1) migrates cleanly to 1773 / 1315 / 4090
+    legacy_db_path = tmp_path / "legacy_default.db"
+    db_legacy = SpectraSafeDatabase(legacy_db_path)
+    db_legacy.set_baseline_config(1773.0, 1419.0, 1575.0, tolerance_percent=5.0, is_default=True)
+    reopened_legacy = SpectraSafeDatabase(legacy_db_path)
+    migrated = reopened_legacy.get_baseline_config()
+    assert migrated["red_baseline"] == 1773.0
+    assert migrated["green_baseline"] == 1315.0
+    assert migrated["blue_baseline"] == 4090.0
+    assert migrated["is_default"] is True
+
+    # User-customized baseline persists untouched across restarts
+    custom_db_path = tmp_path / "custom_user.db"
+    db_custom = SpectraSafeDatabase(custom_db_path)
+    db_custom.set_baseline_config(1900.0, 1450.0, 3900.0, tolerance_percent=7.5, is_default=False)
+    reopened_custom = SpectraSafeDatabase(custom_db_path)
+    preserved = reopened_custom.get_baseline_config()
+    assert preserved["red_baseline"] == 1900.0
+    assert preserved["green_baseline"] == 1450.0
+    assert preserved["blue_baseline"] == 3900.0
+    assert preserved["tolerance_percent"] == 7.5
+    assert preserved["is_default"] is False
 

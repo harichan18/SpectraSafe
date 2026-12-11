@@ -142,9 +142,9 @@ See [docs/MQTT_CONFIGURATION.md](docs/MQTT_CONFIGURATION.md) for topic schemas a
 
 Open the **Colour Calibration** tab (`http://127.0.0.1:5000/calibration`):
 
-- **Automatic Startup Reference:** Defaults to fixed hardware baseline `RED_BASELINE = 1773`, `GREEN_BASELINE = 1419`, `BLUE_BASELINE = 1575` (`±5.0%` engineering stability tolerance) with status `COMPLETE`.
-- **Automatic Normalization:** Computes `normalized_R = raw_R / 1773`, `normalized_G = raw_G / 1419`, `normalized_B = raw_B / 1575` while preserving unmodified raw scans in SQLite.
-- **Adjustment & Reset:** Edit custom baselines/tolerance in the form or click **Reset to Default (1773 / 1419 / 1575)** at any time.
+- **Automatic Startup Reference:** Defaults to fixed hardware baseline `RED_BASELINE = 1773`, `GREEN_BASELINE = 1315`, `BLUE_BASELINE = 4090` (`±5.0%` engineering stability tolerance) with status `COMPLETE`.
+- **Automatic Normalization:** Computes `normalized_R = raw_R / 1773`, `normalized_G = raw_G / 1315`, `normalized_B = raw_B / 4090` while preserving unmodified raw scans in SQLite.
+- **Adjustment & Reset:** Edit custom baselines/tolerance in the form or click **Reset to Default (1773 / 1315 / 4090)** at any time.
 
 ---
 
@@ -155,7 +155,7 @@ Open the **India Spice Intelligence** tab (`http://127.0.0.1:5000/india`):
 1. **Select Indian State / Union Territory** (28 States + 8 Union Territories).
 2. **Select Spice** (`Turmeric Powder`, `Chilli Powder`, `Coriander Powder`, `Cumin Powder`, `Black Pepper`).
 3. **Click `SCAN SAMPLE`**:
-   - Normalizes raw TCS3200 frequency counts against active hardware baselines (`1773 / 1419 / 1575`).
+   - Normalizes raw TCS3200 frequency counts against active hardware baselines (`1773 / 1315 / 4090`).
    - Compares normalized sensor channel proportions against the selected CSV reference's 8-bit RGB proportions.
    - Displays a two-slice **Optical Match Score Pie Chart (out of 100%)** with tiered levels (**L1 High 85–100%**, **L2 Moderate 65–84.9%**, **L3 Low 40–64.9%**, **L4 Divergent 0–39.9%**), side-by-side Live vs Reference colour swatches, and `FRESH SCAN` vs `STORED SCAN` status.
 

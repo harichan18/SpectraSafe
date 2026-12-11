@@ -36,7 +36,7 @@ radiance, not reflectance, and not CIE colour coordinates. They depend on:
 
 SpectraSafe's calibration is explicitly relative only: readings are
 normalized against an automatic sensor baseline (default
-1773 / 1419 / 1575 counts) — "not laboratory white or CIE XYZ/Lab
+1773 / 1315 / 4090 counts) — "not laboratory white or CIE XYZ/Lab
 calibration" (dashboard calibration view). There is no step anywhere in
 SpectraSafe that converts TCS3200 counts to CIE L\*a\*b\*, reflectance, or
 sRGB.

@@ -81,8 +81,8 @@ def test_csv_import_validation_and_dynamic_counts(tmp_path: Path, trained_model_
     assert opts["dataset_available"] is True
     assert opts["summary"]["total_records"] == 180
     assert opts["baseline"]["red_baseline"] == 1773.0
-    assert opts["baseline"]["green_baseline"] == 1419.0
-    assert opts["baseline"]["blue_baseline"] == 1575.0
+    assert opts["baseline"]["green_baseline"] == 1315.0
+    assert opts["baseline"]["blue_baseline"] == 4090.0
 
 
 def test_ui_contract_includes_reference_swatches_and_controls(tmp_path: Path, trained_model_path: Path):
@@ -179,7 +179,7 @@ def test_missing_csv_and_missing_state_spice_combination(tmp_path: Path, trained
     assert cat_missing["dataset_available"] is False
     assert cat_missing["found"] is False
 
-    _insert_scan(db_missing, "scan_m1", 1773.0, 1419.0, 1575.0)
+    _insert_scan(db_missing, "scan_m1", 1773.0, 1315.0, 4090.0)
     scan_missing = missing_client.post(
         "/api/spice-intelligence/scan",
         json={"state": "Maharashtra", "spice": "Turmeric Powder"},
@@ -226,8 +226,8 @@ def test_fresh_scan_stale_scan_outside_tolerance_and_inconclusive_limits(
         1,
     ) == 100.0
 
-    # 2. Fresh scan within baseline tolerance (near default baseline 1773/1419/1575)
-    _insert_scan(db, "scan_within_tol", 1780.0, 1425.0, 1580.0)
+    # 2. Fresh scan within baseline tolerance (near default baseline 1773/1315/4090)
+    _insert_scan(db, "scan_within_tol", 1780.0, 1325.0, 4100.0)
     within = client.post(
         "/api/spice-intelligence/scan",
         json={"state": "Delhi", "spice": "Turmeric Powder"},
@@ -257,7 +257,7 @@ def test_fresh_scan_stale_scan_outside_tolerance_and_inconclusive_limits(
     assert outside["comparison"]["ml_confidence"] is None
 
     # 4. Sensor reading exceeding calibration limits (dark floor <= 15 or saturated >= 100000) -> INCONCLUSIVE
-    _insert_scan(db, "scan_dark_fail", 8.0, 1419.0, 1575.0)
+    _insert_scan(db, "scan_dark_fail", 8.0, 1315.0, 4090.0)
     inc = client.post(
         "/api/spice-intelligence/scan",
         json={"state": "Meghalaya", "spice": "Turmeric Powder"},
